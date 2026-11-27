@@ -2252,7 +2252,7 @@ function qAtk(cb){const pw=Math.min(15,6+eff('AGI')/30),gw=pw+24,c=28+R()*44,sp=
 function qDef(heavy,cb){const e=B.e,strong=(e.atk||10)>=30,W=Math.round(cl(1350+eff('AGI')*4-(strong?180:0)-(heavy?100:0),850,2000));let side=heavy?1:pick([0,2]);const feint=!heavy&&strong&&R()<.25;let done=0;const t0=performance.now();
  const txt=()=>side==1?'⚠ โจมตีหนักตรงกลาง! หลบซ้ายหรือขวา':`⚠ เป้าโจมตี: ฝั่ง${side==0?'ซ้าย':'ขวา'} — หลบไปอีกฝั่ง!`;
  const d=qOv(`<div class="qq"><div class="qt">🛡 DEFENSE · ศัตรูโจมตี!</div><div class="qd"><i class="zz l${side==0?' on':''}"></i><i class="zz r${side==2?' on':''}"></i><i class="zc${side==1?' on':''}"></i><span class="en">${heavy?'💢':'👊'}</span><i class="sw2"></i><i class="rg" style="--w:${W}ms"></i></div><div class="qmsg" id="q12t">${txt()}</div><div class="qbt"><button class="b" data-r="0">⬅ หลบซ้าย</button><button class="b g" data-r="1">🛡 การ์ด</button><button class="b" data-r="2">หลบขวา ➡</button></div><div class="qh">วงทองหดเข้าวงเขียว = จังหวะเพอร์เฟกต์ (สวนกลับ) · ปุ่มลูกศร ⬅ ⬇ ➡</div></div>`);
- const out=(f,perf,msg,col)=>{if(done)return;done=1;$('q12t').innerHTML=`<span class="qres" style="font-size:26px;color:${col}">${msg}</span>`;setTimeout(()=>{qClose();cb(f,perf)},380)};
+ const out=(f,perf,msg,col)=>{if(done)return;done=1;if(!$('q12t'))return;$('q12t').innerHTML=`<span class="qres" style="font-size:26px;color:${col}">${msg}</span>`;setTimeout(()=>{qClose();cb(f,perf)},380)};
  const press=r=>{if(done)return;const t=(performance.now()-t0)/W,perf=t>=.62&&t<=1;
   if(side==1){if(r==1)return out(.7,0,'กันได้บางส่วน','#ffd34d');try{sfx(perf?1400:900,.1,'triangle')}catch(_){}return out(0,perf,perf?'PERFECT DODGE!':'หลบได้!',perf?'#ffd34d':'#4fd6a0')}
   if(r==1)return out(.45,0,'BLOCK','#9be7ff');
@@ -3595,7 +3595,7 @@ main .w2{width:auto!important;max-width:100%!important}
 .hero30 .tg span{padding:2px 8px;font:700 10.5px 'Chakra Petch',Kanit;background:#00000055;border:1px solid #9be7ff55;border-radius:999px;color:#cfe8ff}
 .pw30{margin-top:6px;height:6px;background:#020814;border-radius:3px;overflow:hidden}.pw30 i{display:block;height:100%;background:linear-gradient(90deg,#4fc3ff,#b27cff)}
 /* story hub */
-.act30{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.act30{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:12px}.act30 button{padding:10px 2px!important;font-size:11.5px!important}
 .act30 button{position:relative;padding:12px 6px;text-align:center;font:800 13px 'Chakra Petch',Kanit;color:#cfe3ff;background:linear-gradient(160deg,#0e2f68,#06173a);border:1px solid #3a7fd0;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .act30 button small{display:block;font:500 10.5px Kanit;color:#9fc4ea;margin-top:2px}
 .act30 button.on{color:#fff;background:linear-gradient(160deg,#4f9bff,#6a22c4);border-color:#fff;box-shadow:0 0 16px #8f6bff88}
@@ -3750,13 +3750,13 @@ let STT='ep',ACT=0;window.q30sx=k=>{STT=k;snd(800,.04,'square');render()};window
 window.q30cont=()=>{const c=S.vnc;if(!c)return;Q2.vnOpen(c.ep,c.i)};
 const q2e0=window.q2ep;window.q2ep=i=>{if(S.vnc&&S.vnc.ep==i)return q30cont();q2e0(i)};
 const actOf=i=>Q2.EP[i].act||1;
-function vStory(rel){const EP=Q2.EP,vne=S.vne||{},dn=EP.filter((e,i)=>vne[i]).length;const acts=[[1,'ACT 1','จุดเริ่มต้น'],[2,'ACT 2','สงครามตะวันออก'],[3,'ACT 3','สงครามระบบ'],[4,'ACT 4','โลกกว้าง']];
+function vStory(rel){const EP=Q2.EP,vne=S.vne||{},dn=EP.filter((e,i)=>vne[i]).length;const acts=[[1,'ACT 1','จุดเริ่มต้น'],[2,'ACT 2','สงครามตะวันออก'],[3,'ACT 3','สงครามระบบ'],[4,'ACT 4','โลกกว้าง'],[5,'ACT 5','ทัวร์โลก']];
  if(!ACT){ACT=EP.findIndex((e,i)=>!vne[i]);ACT=ACT<0?2:actOf(ACT)}
  let h=`<div class="seg30">${[['ep','📖','ตอน'],['ch','👥','ตัวละคร'],['mem','📔','ความทรงจำ'],['rel','💞','ความสัมพันธ์']].map(t=>`<button class="${STT==t[0]?'on':''}" onclick="q30sx('${t[0]}')"><i style="font-style:normal;font-size:16px">${t[1]}</i>${t[2]}</button>`).join('')}</div>`;
  if(STT=='ep'){h+=`<div class="prg30"><span>STORY ${dn}/${EP.length}</span><div class="bb"><i style="width:${dn/EP.length*100}%"></i></div><span>${Math.round(dn/EP.length*100)}%</span></div>`;
   if(S.vnc&&EP[S.vnc.ep])h+=`<div class="cont30" onclick="q30cont()"><i>▶</i><div><b>เล่นต่อ · EP ${S.vnc.ep+1} ${e2(EP[S.vnc.ep].t)}</b><small>ระบบบันทึกจุดที่คุณออกไว้</small></div></div>`;
   h+=`<div class="act30">${acts.map(a=>{const has=EP.some(e=>(e.act||1)==a[0]);return `<button class="${ACT==a[0]?'on':''}" ${has?'':'disabled'} onclick="q30ac(${a[0]})">${a[1]}<small>${has?a[2]:'🔒 เร็วๆ นี้'}</small></button>`}).join('')}</div>`;
-  h+=EP.map((e,i)=>{if(actOf(i)!=ACT)return '';const d=vne[i],lk=S.lv<e.lv||(i>0&&!vne[i-1]),cur=!d&&!lk,cc=d?'#ffd34d':lk?'#5b6b85':ACT==2?'#ff5a5a':ACT==4?'#64d2ff':'#4fc3ff',rs=S.vnc&&S.vnc.ep==i;
+  h+=EP.map((e,i)=>{if(actOf(i)!=ACT)return '';const d=vne[i],lk=S.lv<e.lv||(i>0&&!vne[i-1]),cur=!d&&!lk,cc=d?'#ffd34d':lk?'#5b6b85':ACT==2?'#ff5a5a':ACT==4?'#64d2ff':ACT==5?'#ffd34d':'#4fc3ff',rs=S.vnc&&S.vnc.ep==i;
    return `<div class="epc30${d?' dn':''}${lk?' lk':''}" style="border-color:${cc}88"><div class="th" style="color:${cc};background:radial-gradient(circle,${cc}33,transparent 70%)"><small>EP</small>${String(i+1).padStart(2,'0')}</div><div class="bd"><span class="st" style="background:${cc}22;color:${cc}">${d?'CLEAR ✓':lk?'LOCKED':rs?'IN PROGRESS':'NEW'}</span><h3>${lk?'🔒 ':''}${e2(e.t)}</h3><div class="sm">${e2(e.sub||'')}${lk?` · ปลดล็อก Lv ${e.lv}${i>0&&!vne[i-1]?' + จบตอนก่อนหน้า':''}`:''}</div><div class="bt"><button class="b${d?' g':''}" ${lk?'disabled':''} onclick="q2ep(${i})">${rs?'▶ เล่นต่อ':d?'↻ เล่นซ้ำ':'▶ เล่นตอนนี้'}</button></div></div></div>`}).join('');
   if(ACT==3||!EP.some(e=>(e.act||1)==3))h+=ACT==2&&vne[EP.length-1]?`<div class="qp" style="--tc:#b27cff;text-align:center"><h2>ACT 3 · สงครามระบบ</h2><div class="sm">ผู้เล่นทั้ง 7 คนกำลังเคลื่อนไหว… โปรดรออัปเดตถัดไป</div></div>`:''}
  if(STT=='ch'){const C2=Q2.CH2;h+=`<div class="sm" style="margin-bottom:10px">ตัวละครจะปลดล็อกเมื่อจบตอนที่พบกันครั้งแรก</div><div class="chg30">`+PRF.map(([k,ep,d])=>{const c=C2[k];if(!c)return '';const ok=ep==0||vne[ep-1]||vne[ep];const rv=(S.rel||{})[k];const nm=typeof c.n=='function'?c.n():c.n;return `<div class="chc30${ok?'':' lk'}" style="--c:${c.c}"><div class="ic">${c.i}</div><b>${ok?e2(nm):'???'}</b><small>${ok?d:'ยังไม่พบในเนื้อเรื่อง'}</small>${ok&&rv!=null?`<div class="rl"><i style="width:${Math.min(100,rv)}%"></i></div>`:''}</div>`}).join('')+'</div>'}
@@ -6164,7 +6164,7 @@ const NQ=[
 NQ.forEach(([x,s,g,cp])=>{if(!Q.some(q=>q.x==x))Q.push({x,s,g,cp})});
 /* ===== patch notes + version ===== */
 const pn60=window.q27pn;window.q27pn=()=>{pn60&&pn60();setTimeout(()=>{const p=document.querySelector('.pt27');if(!p||p.querySelector('.v60n'))return;p.querySelectorAll('.nw').forEach(x=>x.remove());const sw=p.querySelector('.swh');if(!sw)return;sw.insertAdjacentHTML('afterend',`<div class="v35n v60n"><h3>v6.0<small>ART REWORK</small><span class="nw">NEW</span></h3><ul>${['ภาพจริงแบบพิกเซลอาร์ตแทนอิโมจิในทุกฉากใหญ่: Conviction, Hatred (สายเลือดคิม), One and Only, Perfect Copy, Existential Terror, Unconscious State, Oni, ท่าไม้ตาย 3 สาย และฉากบอส','อนิเมชันฉากใหม่: ซูมกล้อง แฟลช เส้นฟัน แถบภาพยนตร์ ประกายไฟ ฝน และสายตาเร็ว','หน้าเปิดเกมมีภาพเมืองกังบุกยามฝนตก','การ์ดทุกใบมีหน้าต่างภาพประกอบตามประเภท','ไอคอนเวกเตอร์ใหม่กว่า 100 แบบแทนอิโมจิทั่วทั้งเกม','ภาพตัวละคร: ตัวเอก คู่ปรับ โดฮยอน แทซอก และหน้าจอ VS แบบมีภาพ','การ์ดใหม่ 43 ใบ (รวมสายอัปเกรดใหม่ 4 สาย) · เควสต์ใหม่ 45 เควสต์'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`)},30)};
-const fixV=()=>{document.querySelectorAll('.tt-ver,#ttl .tt-ver').forEach(v=>{if(!/v9\.5/.test(v.textContent))v.textContent="v10.0 · ACT 4 โลกกว้าง"});document.querySelectorAll('#ttl button small').forEach(s=>{if(/v6\.0|v5\.0|v4|v2\.75/.test(s.textContent))s.textContent=s.textContent.replace(/v[\d.]+/,'v7.0')})};
+const fixV=()=>{document.querySelectorAll('.tt-ver,#ttl .tt-ver').forEach(v=>{if(!/v9\.5/.test(v.textContent))v.textContent="v11.0 · ACT 5 ทัวร์โลก"});document.querySelectorAll('#ttl button small').forEach(s=>{if(/v6\.0|v5\.0|v4|v2\.75/.test(s.textContent))s.textContent=s.textContent.replace(/v[\d.]+/,'v7.0')})};
 fixV();setTimeout(fixV,500);setTimeout(fixV,2500);
 })();
 </script>
@@ -7979,8 +7979,8 @@ new MutationObserver(()=>{const g=document.querySelector('#msh .mg2');if(!g||g.q
 new MutationObserver(()=>{const p=document.querySelector('.set2,.stg,.opt2,#set2,#q11m .sysw');if(p&&!p.querySelector('.pf8')&&/ตั้งค่า|SETTINGS|เสียง/.test(p.textContent))p.insertAdjacentHTML('beforeend',Q80.pfRow())}).observe(document.body,{childList:true,subtree:true});
 /* ---------- version & patch notes ---------- */
 const tv=document.querySelector('#ttl .tt-ver');if(tv)tv.textContent='v8.0 · MEGA UPDATE';
-const tp=$('tpn27');if(tp){const sm=tp.querySelector('small');if(sm)sm.textContent='มีอะไรใหม่ · v10.0'}
-const pn=window.q27pn;window.q27pn=function(){pn.apply(this,arguments);setTimeout(()=>{const p=document.querySelector('.pt27');if(!p||p.querySelector('.v80n'))return;p.querySelectorAll('.nw').forEach(x=>x.remove());p.querySelector('.swh').insertAdjacentHTML('afterend',`<h3 class="v80n">v10.0<small>ACT 4 · โลกกว้าง</small><span class="nw">NEW</span></h3><ul><li>ACT 4 เนื้อเรื่องใหม่ 6 ตอน: ผู้รุกรานจากญี่ปุ่นและจีน ห้าครูว์ผนึกกำลัง และ ATLAS ผู้ดูแลระบบโลก · 2 ตอนจบ</li><li>สงครามครูว์: แผนที่โซล 5 เขต ขยายอิทธิพล ท้าหัวหน้าครูว์ ผูกพันธมิตร ขับไล่ผู้รุกราน</li><li>สายวิชา 8 สาย (มวยสากล เทควันโด คาโปเอร่า เคียวคุชิน ซิสเตมา แทกยอน คาลี มวยปล้ำ) แต่ละสายมีท่าจบแอนิเมชันของตัวเอง</li><li>คนดังแห่งโซล 7 คน คุย ให้ของ ประลอง ผูกมิตร</li><li>บอสหลายเฟส พร้อมท่าไม้ตายที่ต้องหลบให้ทัน</li><li>ระบบชื่อเสียง 6 ระดับ เสียงซุบซิบตามสิ่งที่คุณทำ</li><li>เหตุการณ์โรงเรียนเปลี่ยนตามช่วงเนื้อเรื่อง · แก๊งคู่แข่งเปลี่ยนเป็นแก๊งจาก Lookism</li><li>เอนจินแอนิเมชันใหม่: ท่าจบแบบภาพยนตร์ อิมแพคเฟรม เปลี่ยนเฟสบอส ฉากเปิด ACT</li></ul><h3 class="v80n" style="opacity:.7">v9.5<small>FULL SIM 2.0</small></h3><ul><li>Full Sim อยู่บนหน้าหลักแล้ว และเลือกเริ่มเกมแบบ FULL SIM ได้จากหน้าแรก</li><li>เป้าหมายรายวัน 3 อย่าง พร้อมรางวัลและสตรีค</li><li>กระเป๋า 11 ไอเทม ร้านค้า 5 แห่ง · คลินิกหมอคิม</li><li>สุขภาพ บาดเจ็บ เป็นหวัด · ร่มกันฝน</li><li>ไต่อันดับโรงเรียน 6 ขั้น ถึงราชาโรงเรียนกังบุก</li><li>คนรู้จักมีตารางชีวิตของตัวเอง ชวนเที่ยว ให้ของขวัญ ขอฝึก ขอเงินแม่</li><li>แต่งห้อง 6 อย่าง · อีเวนต์ปฏิทิน: กีฬาสี เทศกาล ตลาดนัด คอนเสิร์ต คืนสงครามแก๊ง</li><li>สรุปบันทึกประจำวัน · ท้องฟ้าเปลี่ยนตามเวลา ฝนตก ดาว แอนิเมชันเวลาผ่าน</li></ul><h3 class="v80n">v9.0<small>FULL SIM</small></h3><ul><li>โหมด Full Sim: ใช้ชีวิตทีละนาที ไปโรงเรียน เข้าเรียนรายคาบ สอบ ชมรม ทำงาน สำรวจกังบุก 11 สถานที่</li><li>แผนที่เดินทางได้อิสระ (เดิน รถเมล์ แท็กซี่) ร้านมีเวลาเปิดปิด วันธรรมดา/วันหยุด สภาพอากาศ</li><li>พลังงานเพิ่มเป็น 5 · ความหิว ความสะอาด ความสดชื่น อารมณ์ ส่งผลต่อการพัฒนา</li><li>อีเวนต์ระหว่างทาง 16 แบบ · แม่ส่งข้อความ ค่าขนมรายสัปดาห์ ขาดเรียนมีผล</li><li>Gangstagram 2.0: ฟีด สตอรี่ แฮชแท็กมาแรง คอมเมนต์ ตอบกลับ ชาร์ตอินฟลูฯ</li><li>แฟนคาเฟ่: 6 ระดับแฟนคลับ ของขวัญจากแฟน บอร์ดแฟน สีแฟนคลับ แฟนมีต โปรเจกต์ซัพพอร์ต</li><li>เปลี่ยนชื่อ "ตาดำ" เป็น "สภาวะไร้สติ"</li></ul><h3 class="v80n">v8.0<small>MEGA UPDATE</small></h3><ul><li>โหมดเนื้อเรื่อง 8 บท อ่านแบบเว็บตูน มีทางเลือก 3 เส้นทาง (ราชา · ตำนาน · ตัวร้าย) บอสประจำบท และ 3 ตอนจบ</li><li>App Store ในมือถือ: เลือกติดตั้งหรือลบแอปเองได้ หน้าจอโล่งขึ้น</li><li>FanTalk: แฟนคลับ แบรนด์ ค่ายเพลง คนดัง และซาแซงทักแชตส่วนตัวมาทุกวัน ตอบแล้วมีผลจริง</li><li>Q-Live: ไลฟ์สดเต็มจอ ยอดวิว แชต หัวใจ ซูเปอร์แชต และคำขอจากแฟน</li><li>StarStage: ออดิชัน 3 รอบพร้อมกรรมการ · งานเดบิวต์ · CF · แฟนมีต · พรมแดง · คอนเสิร์ต · งานประกาศรางวัล</li><li>Gang HQ: ยึดกังบุก 8 เขต รายได้ทุกเช้า · ภารกิจแก๊ง 7 แบบ · ป้องกันเขตเมื่อถูกบุก · มือขวา · ตราและสีแก๊ง</li><li>หน้าต่อสู้ใหม่: เวทีพื้นหลัง ออร่าประจำตัว แถบ HP แบบเกมต่อสู้ ตัวเลขดาเมจ ประกายไฟ แบนเนอร์ FIGHT / K.O.</li><li>การ์ดใหม่ 30 ใบ · เควสใหม่ 36 เควส · มินิเกมใหม่ 6 แบบ (จังหวะ · โพสท่า · แจกลายเซ็น · หลบหมัด · ปัดป้อง · คอมโบ)</li><li>โหมดประหยัดเครื่อง · แจ้งเตือนแบบมือถือ · อนิเมชันเลเวลอัป เงินเด้ง และเปลี่ยนหน้า</li></ul>`)},80)};
+const tp=$('tpn27');if(tp){const sm=tp.querySelector('small');if(sm)sm.textContent='มีอะไรใหม่ · v11.0'}
+const pn=window.q27pn;window.q27pn=function(){pn.apply(this,arguments);setTimeout(()=>{const p=document.querySelector('.pt27');if(!p||p.querySelector('.v80n'))return;p.querySelectorAll('.nw').forEach(x=>x.remove());p.querySelector('.swh').insertAdjacentHTML('afterend',`<h3 class="v80n">v11.0<small>ACT 5 · ทัวร์นาเมนต์โลก</small><span class="nw">NEW</span></h3><ul><li>ACT 5 ทัวร์นาเมนต์โลก 6 ตอน · นักสู้ 6 ประเทศ · บอส "สถาปนิก" · ฉากภาพยนตร์ใหม่ 6 ฉาก</li><li>สวนจังหวะ (Counter) · ท่าจบผสมข้ามสาย 28 คู่ · บอสลับ 6 ตัว</li><li>แก๊ง HQ: ฐานทัพ 6 ห้อง · นิสัยลูกน้อง/ความภักดี/การทรยศ · สงครามเขต 3 วัน · สายลับ · ธุรกิจและบัญชีรายวัน</li><li>ความสัมพันธ์ 6 คน + Heart Event · งานพาร์ทไทม์ 5 มินิเกม · สอบกลางภาค/ปลายภาค · ปฏิทิน อากาศ 7 แบบ เทศกาล 14 งาน</li><li>เพลงประกอบตามฉาก + เสียงต่อยใหม่ · โหมดกราฟิกประหยัด/เต็ม · หน้าเควสใหม่</li></ul><h3 class="v80n" style="opacity:.7">v10.0<small>ACT 4 · โลกกว้าง</small></h3><ul><li>ACT 4 เนื้อเรื่องใหม่ 6 ตอน: ผู้รุกรานจากญี่ปุ่นและจีน ห้าครูว์ผนึกกำลัง และ ATLAS ผู้ดูแลระบบโลก · 2 ตอนจบ</li><li>สงครามครูว์: แผนที่โซล 5 เขต ขยายอิทธิพล ท้าหัวหน้าครูว์ ผูกพันธมิตร ขับไล่ผู้รุกราน</li><li>สายวิชา 8 สาย (มวยสากล เทควันโด คาโปเอร่า เคียวคุชิน ซิสเตมา แทกยอน คาลี มวยปล้ำ) แต่ละสายมีท่าจบแอนิเมชันของตัวเอง</li><li>คนดังแห่งโซล 7 คน คุย ให้ของ ประลอง ผูกมิตร</li><li>บอสหลายเฟส พร้อมท่าไม้ตายที่ต้องหลบให้ทัน</li><li>ระบบชื่อเสียง 6 ระดับ เสียงซุบซิบตามสิ่งที่คุณทำ</li><li>เหตุการณ์โรงเรียนเปลี่ยนตามช่วงเนื้อเรื่อง · แก๊งคู่แข่งเปลี่ยนเป็นแก๊งจาก Lookism</li><li>เอนจินแอนิเมชันใหม่: ท่าจบแบบภาพยนตร์ อิมแพคเฟรม เปลี่ยนเฟสบอส ฉากเปิด ACT</li></ul><h3 class="v80n" style="opacity:.7">v9.5<small>FULL SIM 2.0</small></h3><ul><li>Full Sim อยู่บนหน้าหลักแล้ว และเลือกเริ่มเกมแบบ FULL SIM ได้จากหน้าแรก</li><li>เป้าหมายรายวัน 3 อย่าง พร้อมรางวัลและสตรีค</li><li>กระเป๋า 11 ไอเทม ร้านค้า 5 แห่ง · คลินิกหมอคิม</li><li>สุขภาพ บาดเจ็บ เป็นหวัด · ร่มกันฝน</li><li>ไต่อันดับโรงเรียน 6 ขั้น ถึงราชาโรงเรียนกังบุก</li><li>คนรู้จักมีตารางชีวิตของตัวเอง ชวนเที่ยว ให้ของขวัญ ขอฝึก ขอเงินแม่</li><li>แต่งห้อง 6 อย่าง · อีเวนต์ปฏิทิน: กีฬาสี เทศกาล ตลาดนัด คอนเสิร์ต คืนสงครามแก๊ง</li><li>สรุปบันทึกประจำวัน · ท้องฟ้าเปลี่ยนตามเวลา ฝนตก ดาว แอนิเมชันเวลาผ่าน</li></ul><h3 class="v80n">v9.0<small>FULL SIM</small></h3><ul><li>โหมด Full Sim: ใช้ชีวิตทีละนาที ไปโรงเรียน เข้าเรียนรายคาบ สอบ ชมรม ทำงาน สำรวจกังบุก 11 สถานที่</li><li>แผนที่เดินทางได้อิสระ (เดิน รถเมล์ แท็กซี่) ร้านมีเวลาเปิดปิด วันธรรมดา/วันหยุด สภาพอากาศ</li><li>พลังงานเพิ่มเป็น 5 · ความหิว ความสะอาด ความสดชื่น อารมณ์ ส่งผลต่อการพัฒนา</li><li>อีเวนต์ระหว่างทาง 16 แบบ · แม่ส่งข้อความ ค่าขนมรายสัปดาห์ ขาดเรียนมีผล</li><li>Gangstagram 2.0: ฟีด สตอรี่ แฮชแท็กมาแรง คอมเมนต์ ตอบกลับ ชาร์ตอินฟลูฯ</li><li>แฟนคาเฟ่: 6 ระดับแฟนคลับ ของขวัญจากแฟน บอร์ดแฟน สีแฟนคลับ แฟนมีต โปรเจกต์ซัพพอร์ต</li><li>เปลี่ยนชื่อ "ตาดำ" เป็น "สภาวะไร้สติ"</li></ul><h3 class="v80n">v8.0<small>MEGA UPDATE</small></h3><ul><li>โหมดเนื้อเรื่อง 8 บท อ่านแบบเว็บตูน มีทางเลือก 3 เส้นทาง (ราชา · ตำนาน · ตัวร้าย) บอสประจำบท และ 3 ตอนจบ</li><li>App Store ในมือถือ: เลือกติดตั้งหรือลบแอปเองได้ หน้าจอโล่งขึ้น</li><li>FanTalk: แฟนคลับ แบรนด์ ค่ายเพลง คนดัง และซาแซงทักแชตส่วนตัวมาทุกวัน ตอบแล้วมีผลจริง</li><li>Q-Live: ไลฟ์สดเต็มจอ ยอดวิว แชต หัวใจ ซูเปอร์แชต และคำขอจากแฟน</li><li>StarStage: ออดิชัน 3 รอบพร้อมกรรมการ · งานเดบิวต์ · CF · แฟนมีต · พรมแดง · คอนเสิร์ต · งานประกาศรางวัล</li><li>Gang HQ: ยึดกังบุก 8 เขต รายได้ทุกเช้า · ภารกิจแก๊ง 7 แบบ · ป้องกันเขตเมื่อถูกบุก · มือขวา · ตราและสีแก๊ง</li><li>หน้าต่อสู้ใหม่: เวทีพื้นหลัง ออร่าประจำตัว แถบ HP แบบเกมต่อสู้ ตัวเลขดาเมจ ประกายไฟ แบนเนอร์ FIGHT / K.O.</li><li>การ์ดใหม่ 30 ใบ · เควสใหม่ 36 เควส · มินิเกมใหม่ 6 แบบ (จังหวะ · โพสท่า · แจกลายเซ็น · หลบหมัด · ปัดป้อง · คอมโบ)</li><li>โหมดประหยัดเครื่อง · แจ้งเตือนแบบมือถือ · อนิเมชันเลเวลอัป เงินเด้ง และเปลี่ยนหน้า</li></ul>`)},80)};
 })();
 </script>
 
@@ -10017,21 +10017,988 @@ const r0=render;render=function(){const r=r0.apply(this,arguments);try{const f=S
 </script>
 
 <style>
-/* v10.1 perf: shine uses transform (GPU) instead of left (layout) */
+/* v10.1/v11 perf: shine uses transform (GPU) instead of left (layout) */
 button.b::before,button.b::after{left:0!important;will-change:transform;backface-visibility:hidden}
 @keyframes shn{0%,60%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(340%) skewX(-20deg)}}
 @keyframes sw{0%,60%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(340%) skewX(-20deg)}}
-@media (max-width:900px){
- *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
- button.b::before{display:none}
- .pt,body::after,.pg1::after,.gc10{animation:none!important}
- .pt{display:none}
- *{-webkit-tap-highlight-color:transparent}
-}
+body.lite11 *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite11 button.b::before{display:none}
+body.lite11 .pt,body.lite11 .pt{display:none}
+body.lite11::after,body.lite11 .pg1::after,body.lite11 .gc10{animation:none!important}
+*{-webkit-tap-highlight-color:transparent}
 body.hid10 *,body.hid10 *::before,body.hid10 *::after{animation-play-state:paused!important}
 </style>
 <script>
+(function(){
+const mob=()=>matchMedia('(pointer:coarse)').matches||innerWidth<900;
+function pm(){let m='auto';try{m=localStorage.getItem('q_perf')||'auto'}catch(e){}return m}
+function ap(){const m=pm(),lite=m=='lite'||(m=='auto'&&mob());document.body.classList.toggle('lite11',lite);document.body.classList.toggle('lowfx',lite);try{if(S){S.opt=S.opt||{};S.opt.lowfx=lite?1:0}}catch(e){}window.__lite=lite}
+window.QPerf={get:pm,set:m=>{try{localStorage.setItem('q_perf',m)}catch(e){}ap()},lite:()=>!!window.__lite,apply:ap};
+if(document.body)ap();else addEventListener('DOMContentLoaded',ap);
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('hid10',document.hidden));
+})();
+</script>
+
+<style>
+/* ===== v11 UI KIT ===== */
+:root{--y1bg:#070b18;--y1p:#0d1530;--y1l:#ffffff14;--y1a:#4fc3ff;--y1g:#ffd34d;--y1r:#ff4d6d;--y1ok:#30d158;--y1t:#e8f1ff;--y1m:#8fa3c4}
+#y1sh{position:fixed;inset:0;z-index:400;background:linear-gradient(180deg,#050816,#03050e);display:flex;flex-direction:column;color:var(--y1t);font-family:Kanit,sans-serif;animation:y1in .22s ease-out}
+@keyframes y1in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#y1sh .y1h{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 14px 10px;border-bottom:1px solid var(--y1l);background:linear-gradient(90deg,#0a1a3a,#070b18)}
+#y1sh .y1h .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#4fc3ff1f;border:1px solid #4fc3ff55;box-shadow:0 0 18px #4fc3ff33 inset}
+#y1sh .y1h b{flex:1;font:700 17px Kanit;letter-spacing:.2px}#y1sh .y1h b small{display:block;font:500 11px 'Chakra Petch',Kanit;color:var(--y1m);letter-spacing:.12em}
+#y1sh .y1x{width:36px;height:36px;border-radius:50%;border:1px solid var(--y1l);background:#ffffff0d;color:#fff;font-size:16px}
+#y1sh .y1t{display:flex;gap:6px;padding:10px 12px 4px;overflow-x:auto;scrollbar-width:none}#y1sh .y1t::-webkit-scrollbar{display:none}
+#y1sh .y1t button{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid var(--y1l);background:#ffffff08;color:#b9c8e6;font:600 12.5px Kanit;white-space:nowrap}
+#y1sh .y1t button.on{background:linear-gradient(135deg,#1f7aff,#4fc3ff);color:#fff;border-color:transparent;box-shadow:0 4px 14px #1f7aff55}
+#y1sh .y1bd{flex:1;overflow-y:auto;padding:10px 12px calc(env(safe-area-inset-bottom) + 28px);-webkit-overflow-scrolling:touch}
+.y1c{background:linear-gradient(160deg,#111c3a,#0a1128);border:1px solid var(--y1l);border-radius:16px;padding:12px 13px;margin:0 0 10px;position:relative;overflow:hidden}
+.y1c.hl{border-color:#4fc3ff66;box-shadow:0 0 0 1px #4fc3ff22 inset,0 6px 24px #0a84ff22}
+.y1c h4{margin:0 0 6px;font:700 14.5px Kanit;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.y1c p{margin:0;font:400 12.5px/1.55 Kanit;color:#b9c8e6}
+.y1s{font:600 10.5px 'Chakra Petch',Kanit;letter-spacing:.14em;color:#6f86ad;margin:14px 4px 7px;text-transform:uppercase}
+.y1row{display:flex;gap:8px;align-items:center}.y1row>*{min-width:0}
+.y1gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.y1g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.y1ch{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#ffffff10;font:600 11px Kanit;color:#cfe0ff;white-space:nowrap}
+.y1bar{height:7px;border-radius:9px;background:#ffffff12;overflow:hidden}.y1bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#1f7aff,#4fc3ff);transition:width .4s}
+.y1btn{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.y1btn button,.y1b{flex:1 1 auto;min-height:38px;padding:8px 12px;border-radius:12px;border:1px solid #4fc3ff55;background:#4fc3ff14;color:#e8f6ff;font:600 13px Kanit;cursor:pointer}
+.y1btn button.p,.y1b.p{background:linear-gradient(135deg,#1f7aff,#3fb6ff);border-color:transparent;color:#fff;box-shadow:0 4px 14px #1f7aff44}
+.y1btn button.r,.y1b.r{background:linear-gradient(135deg,#d7263d,#ff5a6e);border-color:transparent;color:#fff}
+.y1btn button.g,.y1b.g{background:linear-gradient(135deg,#c99a06,#ffd34d);border-color:transparent;color:#201500}
+.y1btn button:disabled,.y1b:disabled{opacity:.4;filter:grayscale(.6)}
+.y1em{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#ffffff0d;border:1px solid var(--y1l)}
+.y1big{font:800 22px 'Chakra Petch',Kanit}.y1mut{color:var(--y1m);font-size:11.5px}
+#y1md{position:fixed;inset:0;z-index:460;background:#000b;display:grid;place-items:center;padding:20px;animation:y1in .18s}
+#y1md .bx{width:min(92vw,400px);max-height:84vh;overflow:auto;background:linear-gradient(165deg,#13214a,#0a1128);border:1px solid #4fc3ff55;border-radius:20px;padding:18px 16px;color:var(--y1t);font:400 13.5px/1.6 Kanit;box-shadow:0 20px 60px #000c,0 0 40px #0a84ff33}
+#y1md h3{margin:0 0 8px;font:700 18px Kanit;text-align:center}#y1md .ct{text-align:center}
+#y1ts{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);z-index:470;padding:9px 16px;border-radius:14px;background:#0d1838f2;border:1px solid #4fc3ff66;color:#fff;font:600 13px Kanit;box-shadow:0 8px 30px #000a;transition:opacity .3s;pointer-events:none;max-width:88vw;text-align:center}
+/* home launcher */
+.y1home{margin:4px 0 12px}
+.y1hd{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;background:linear-gradient(120deg,#0f2a5a,#0b1430 60%);border:1px solid #4fc3ff33;margin-bottom:8px;position:relative;overflow:hidden}
+.y1hd .w{font-size:30px;line-height:1}.y1hd b{display:block;font:700 14px Kanit}.y1hd small{display:block;font:400 11.5px Kanit;color:#a9bde0}
+.y1hd .fe{margin-left:auto;text-align:right}.y1hd .fe em{display:block;font:600 10px 'Chakra Petch';color:#ffd34d;letter-spacing:.12em;font-style:normal}
+.y1lg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.y1lg button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 8px;border-radius:14px;border:1px solid #ffffff12;background:linear-gradient(170deg,#132048,#0a1129);color:#dfeaff;font:600 11px Kanit;cursor:pointer}
+.y1lg button i{font-style:normal;font-size:22px;filter:drop-shadow(0 2px 6px #0008)}
+.y1lg button .nb{position:absolute;top:5px;right:7px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#ff3b5c;color:#fff;font:700 10px 'Chakra Petch';display:grid;place-items:center}
+.y1lg button:active{transform:scale(.95)}
+.gc93,.gc10{display:none!important}
+/* settings */
+.y1seg{display:flex;background:#ffffff0a;border-radius:12px;padding:3px;gap:3px}.y1seg button{flex:1;padding:8px 4px;border-radius:9px;border:0;background:transparent;color:#a9bde0;font:600 12px Kanit}.y1seg button.on{background:#1f7aff;color:#fff}
+.y1sl{width:100%;accent-color:#4fc3ff}
+.y1fsb{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:60;width:50px;height:50px;border-radius:16px;border:1px solid #4fc3ff77;background:linear-gradient(145deg,#173a7a,#0a1430);color:#fff;font-size:22px;box-shadow:0 6px 20px #000a}
+</style>
+<script>
+/* ===== v11.0 CORE: state · UI kit · audio · launcher ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const BB=()=>{try{return B}catch(e){return null}};
+const TB=()=>{try{return tab}catch(e){return null}};
+const sv=()=>{try{save()}catch(e){}};const rr=()=>{try{render()}catch(e){}};
+const rnd=Math.random,pk=a=>a[Math.floor(rnd()*a.length)],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const e2=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=n=>{n=Math.round(n||0);return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':n.toLocaleString()};
+const Y11=()=>{const y=S.y11=S.y11||{};['hq','mb','war','spy','eco','rl','job','ex','sb','fe','cs'].forEach(k=>y[k]=y[k]||{});y.v=1;return y};
+const hash=n=>{n=(n|0)*2654435761>>>0;n^=n>>>15;n=Math.imul(n,2246822507)>>>0;n^=n>>>13;return (n>>>0)/4294967296};
+const EF=k=>{try{return window.EF?window.EF(k):(S.st&&S.st[k])||10}catch(e){return (S.st&&S.st[k])||10}};
+const isFS=()=>!!(S&&S.fs9&&S.fs9.on);
+
+/* ---------- toast / modal ---------- */
+let tsT;function toast(t){let d=$('y1ts');if(!d){d=document.createElement('div');d.id='y1ts';document.body.appendChild(d)}d.innerHTML=t;d.style.opacity=1;clearTimeout(tsT);tsT=setTimeout(()=>d.style.opacity=0,2300)}
+function modal(h,body,bts,opt){const o=$('y1md');if(o)o.remove();opt=opt||{};document.body.insertAdjacentHTML('beforeend',`<div id="y1md"><div class="bx">${h?`<h3>${h}</h3>`:''}<div class="${opt.left?'':'ct'}">${body}</div><div class="y1btn">${(bts||[['ตกลง',null,'p']]).map((b,i)=>`<button class="${b[2]||''}" data-i="${i}">${b[0]}</button>`).join('')}</div></div></div>`);
+ const m=$('y1md');m.querySelectorAll('.y1btn button').forEach(btn=>btn.onclick=()=>{const b=(bts||[['ตกลง']])[+btn.dataset.i];m.remove();SFX('ui');if(b&&b[1])b[1]()});return m}
+
+/* ---------- sheet (full screen hub) ---------- */
+const SH={cur:null,tab:null,sc:{}};
+function sheet(def,t){SH.cur=def;if(t)SH.tab=t;else if(!SH.tab||!def.tabs.some(x=>x[0]==SH.tab))SH.tab=def.tabs[0][0];let d=$('y1sh');if(!d){document.body.insertAdjacentHTML('beforeend','<div id="y1sh"></div>');d=$('y1sh')}draw()}
+function draw(keep){const d=$('y1sh'),def=SH.cur;if(!d||!def)return;const bd=d.querySelector('.y1bd'),sc=bd&&keep!==false?bd.scrollTop:0;let body='';try{body=def.draw(SH.tab)}catch(e){console.log('y11 draw',e);body='<div class="y1c">⚠️ '+e2(e.message)+'</div>'}
+ d.innerHTML=`<div class="y1h"><span class="ic">${def.ic}</span><b>${def.t}<small>${def.sub||''}</small></b><button class="y1x" onclick="Y11.close()">✕</button></div>${def.tabs.length>1?`<div class="y1t">${def.tabs.map(([k,l])=>`<button class="${SH.tab==k?'on':''}" onclick="Y11.tab('${k}')">${l}</button>`).join('')}</div>`:''}<div class="y1bd">${body}</div>`;
+ const nb=d.querySelector('.y1bd');if(nb&&keep!==false)nb.scrollTop=sc}
+function close(){const d=$('y1sh');if(d)d.remove();SH.cur=null;rr();try{window.Q90&&Q90.draw&&isFS()&&Q90.draw()}catch(e){}}
+
+/* ================= AUDIO ENGINE ================= */
+const AU={x:null,on:{m:1,s:1},v:{m:.32,s:.75},scene:'',seq:null};
+try{const o=JSON.parse(localStorage.getItem('q_au')||'null');if(o){AU.on=o.on||AU.on;AU.v=o.v||AU.v}}catch(e){}
+const auSave=()=>{try{localStorage.setItem('q_au',JSON.stringify({on:AU.on,v:AU.v}))}catch(e){}};
+function A(){if(AU.x)return AU.x;if(!AU.ok)return null;try{const C=new(window.AudioContext||window.webkitAudioContext)();const mg=C.createGain(),sg=C.createGain(),cp=C.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;mg.connect(cp);sg.connect(cp);cp.connect(C.destination);
+ const L=C.sampleRate*2,nb=C.createBuffer(1,L,C.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<L;i++)nd[i]=rnd()*2-1;
+ const ir=C.createBuffer(2,C.sampleRate*1.6,C.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(rnd()*2-1)*Math.pow(1-i/d.length,2.6)}const rv=C.createConvolver();rv.buffer=ir;const rg=C.createGain();rg.gain.value=.35;rv.connect(rg);rg.connect(sg);
+ AU.x={C,mg,sg,nb,rv};vol();return AU.x}catch(e){return null}}
+function vol(){if(!AU.x)return;AU.x.mg.gain.value=AU.on.m?AU.v.m:0;AU.x.sg.gain.value=AU.on.s?AU.v.s:0}
+const muted=()=>{try{return !!(S&&S.mute)}catch(e){return false}};
+function tone(o){const X=A();if(!X)return;const{C}=X,t=C.currentTime+(o.at||0),g=C.createGain(),os=C.createOscillator();os.type=o.w||'sine';os.frequency.setValueAtTime(o.f,t);if(o.f2)os.frequency.exponentialRampToValueAtTime(Math.max(20,o.f2),t+(o.d||.2));
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(o.v||.3,t+(o.a||.005));g.gain.exponentialRampToValueAtTime(0.0001,t+(o.d||.2));let n=os;if(o.lp){const f=C.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;os.connect(f);n=f}n.connect(g);g.connect(o.out||X.sg);if(o.rv)g.connect(X.rv);os.start(t);os.stop(t+(o.d||.2)+.05)}
+function noise(o){const X=A();if(!X)return;const{C}=X,t=C.currentTime+(o.at||0),s=C.createBufferSource();s.buffer=X.nb;s.loopStart=rnd();const f=C.createBiquadFilter();f.type=o.ft||'lowpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+(o.d||.1));f.Q.value=o.q||.7;
+ const g=C.createGain();g.gain.setValueAtTime(o.v||.3,t);g.gain.exponentialRampToValueAtTime(0.0001,t+(o.d||.1));s.connect(f);f.connect(g);g.connect(o.out||X.sg);if(o.rv)g.connect(X.rv);s.start(t,rnd()*1.5);s.stop(t+(o.d||.1)+.02)}
+function SFX(k,m){if(muted()||!AU.on.s)return;const X=A();if(!X)return;if(X.C.state=='suspended')X.C.resume();m=m||1;
+ switch(k){
+ case'punch':noise({f:1800,f2:300,d:.09,v:.55*m});tone({f:150,f2:45,d:.14,v:.7*m,w:'sine'});noise({ft:'highpass',f:3000,d:.02,v:.25});break;
+ case'heavy':noise({f:900,f2:120,d:.25,v:.8*m});tone({f:110,f2:28,d:.35,v:.9*m,w:'sine'});tone({f:70,f2:30,d:.3,v:.4,w:'square',lp:300});noise({ft:'highpass',f:2500,d:.03,v:.4});break;
+ case'hurt':tone({f:220,f2:70,d:.2,v:.35,w:'sawtooth',lp:900});noise({f:700,d:.12,v:.4});break;
+ case'whoosh':noise({ft:'bandpass',f:400,f2:3200,d:.26,v:.5,q:1.4});break;
+ case'counter':tone({f:1320,d:.25,v:.22,w:'square',lp:4000,rv:1});tone({f:1980,d:.35,v:.15,w:'triangle',rv:1});noise({ft:'highpass',f:4000,d:.04,v:.5});tone({f:160,f2:40,d:.2,v:.8});break;
+ case'miss':tone({f:300,f2:120,d:.25,v:.25,w:'triangle'});break;
+ case'boom':tone({f:90,f2:22,d:1.4,v:1,w:'sine'});noise({f:2200,f2:60,d:1.6,v:.9,rv:1});noise({ft:'highpass',f:3500,d:.06,v:.6});tone({f:55,f2:30,d:1,v:.5,w:'square',lp:200});break;
+ case'charge':tone({f:220,f2:1760,d:.6,v:.18,w:'sawtooth',lp:2500});break;
+ case'ui':tone({f:880,d:.05,v:.07});break;
+ case'coin':tone({f:1318,d:.08,v:.15,w:'square',lp:5000});tone({f:1760,d:.18,v:.15,w:'square',lp:5000,at:.07});break;
+ case'up':[523,659,784,1046].forEach((f,i)=>tone({f,d:.18,v:.16,w:'triangle',at:i*.07,rv:1}));break;
+ case'bad':[392,330,262].forEach((f,i)=>tone({f,d:.22,v:.16,w:'triangle',at:i*.1}));break;
+ case'heart':[659,784,988].forEach((f,i)=>tone({f,d:.3,v:.13,w:'sine',at:i*.09,rv:1}));break;
+ case'bell':tone({f:1567,d:1.2,v:.12,w:'sine',rv:1});tone({f:2349,d:.8,v:.05,w:'sine',rv:1});break;
+ case'tick':tone({f:1200,d:.03,v:.08,w:'square',lp:3000});break;
+ case'thunder':noise({f:400,f2:60,d:2.2,v:.9,rv:1});break;
+ }}
+/* ---------- music sequencer ---------- */
+const NT=n=>440*Math.pow(2,(n-69)/12);
+const TR={
+ town:{bpm:84,sw:.12,ch:[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,65]],bs:[45,41,36,43],k:'1000001010000000',s:'0000100000001000',h:'1010101010101010',ld:[[76,0],[74,6],[72,10],[69,14]],pad:'tri',lv:.5},
+ fight:{bpm:148,sw:0,ch:[[52,55,59],[48,52,55],[50,54,57],[47,51,54]],bs:[40,36,38,35],k:'1000100010001000',s:'0000100000001000',h:'0010001000100010',bsp:'1011101010111010',ar:1,pad:'saw',lv:.42},
+ boss:{bpm:138,sw:0,ch:[[50,53,57],[46,50,53],[43,46,50],[45,49,52]],bs:[38,34,31,33],k:'1010001010100010',s:'0000100000001001',h:'1111111111111111',bsp:'1111111111111111',st:'1000001000100000',pad:'saw',lv:.4},
+ story:{bpm:66,sw:0,ch:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]],bs:[48,45,41,43],k:'0000000000000000',s:'0000000000000000',h:'0000000000000000',ld:[[79,0],[76,8],[74,12]],pad:'tri',lv:.55},
+ tour:{bpm:128,sw:0,ch:[[57,61,64],[54,57,61],[50,54,57],[52,56,59]],bs:[45,42,38,40],k:'1000100010001000',s:'0000100000001000',h:'0110011001100110',bsp:'1001001010010010',ar:1,pad:'saw',lv:.42}
+};
+function music(sc){if(sc==AU.scene)return;AU.scene=sc;if(AU.seq){clearInterval(AU.seq.iv);AU.seq.g&&AU.seq.g.gain.setTargetAtTime(0.0001,AU.x.C.currentTime,.4);AU.seq=null}
+ if(!sc||!TR[sc]||muted()||!AU.on.m)return;const X=A();if(!X)return;const C=X.C,T=TR[sc],g=C.createGain();g.gain.value=0.0001;g.gain.setTargetAtTime(T.lv,C.currentTime,1.2);g.connect(X.mg);
+ const sp=60/T.bpm/4;let step=0,nt=C.currentTime+.1;
+ const sq={g,iv:setInterval(()=>{if(document.hidden)return;while(nt<C.currentTime+.15){sched(T,step,nt,g,sp);nt+=sp*(1+(step%2?-T.sw:T.sw));step++}},30)};AU.seq=sq}
+function sched(T,st,t,out,sp){const C=AU.x.C,i=st%16,bar=Math.floor(st/16)%4,ch=T.ch[bar];
+ const pl=(f,d,v,w,a,lp)=>{const o=C.createOscillator(),gg=C.createGain();o.type=w;o.frequency.value=f;gg.gain.setValueAtTime(0.0001,t);gg.gain.exponentialRampToValueAtTime(v,t+(a||.01));gg.gain.exponentialRampToValueAtTime(0.0001,t+d);let n=o;if(lp){const fl=C.createBiquadFilter();fl.frequency.value=lp;o.connect(fl);n=fl}n.connect(gg);gg.connect(out);o.start(t);o.stop(t+d+.05)};
+ const nz=(f,d,v,hp)=>{const s=C.createBufferSource();s.buffer=AU.x.nb;const fl=C.createBiquadFilter();fl.type=hp?'highpass':'bandpass';fl.frequency.value=f;const gg=C.createGain();gg.gain.setValueAtTime(v,t);gg.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(fl);fl.connect(gg);gg.connect(out);s.start(t,rnd()*1.5);s.stop(t+d+.02)};
+ if(T.k[i]=='1'){const o=C.createOscillator(),gg=C.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);gg.gain.setValueAtTime(.9,t);gg.gain.exponentialRampToValueAtTime(0.0001,t+.22);o.connect(gg);gg.connect(out);o.start(t);o.stop(t+.25)}
+ if(T.s[i]=='1')nz(1800,.13,.35);if(T.h[i]=='1')nz(8000,.035,.12,1);
+ if(T.st&&T.st[i]=='1')ch.forEach(n=>pl(NT(n),.22,.07,'sawtooth',.005,2200));
+ const bp=T.bsp||'1000000010000000';if(bp[i]=='1')pl(NT(T.bs[bar]),sp*1.8,.28,'sawtooth',.005,520);
+ if(i==0)ch.forEach(n=>pl(NT(n+12),sp*16,.045,T.pad=='saw'?'sawtooth':'triangle',.4,T.pad=='saw'?1400:3000));
+ if(T.ar&&i%2==0)pl(NT(ch[(i/2)%ch.length]+24),sp*.9,.05,'square',.003,3500);
+ if(T.ld&&bar%2==0)T.ld.forEach(([n,s])=>{if(s==i)pl(NT(n),sp*5,.07,'triangle',.02,4000)})}
+function scene(){if(document.hidden)return;let sc='town';const b=BB();if(b&&!b.done&&b.e){sc=(b.e.boss||b.e.ph)?'boss':'fight';if(b.y11t||/WORLD/.test(b.e.s||''))sc='tour'}else if($('vn')||$('vnm'))sc='story';else if(!(S&&S.name))sc='';music(sc)}
+setInterval(()=>{try{scene()}catch(e){}},900);
+const unlock=()=>{AU.ok=1;try{const X=A();if(X&&X.C.state=='suspended')X.C.resume();AU.scene='';scene()}catch(e){}};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,unlock,{once:true,passive:true}));
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,.b,[onclick]');if(b&&!b.closest('#y1md'))SFX('ui')},{passive:true,capture:true});
+/* fight sounds */
+function hookAct(){if(window.__y11act)return;window.__y11act=1;const a0=act;act=function(k,j){const b=BB();const pre=b&&!b.done&&b.e?{eh:b.eh,hp:b.hp}:null;const r=a0.apply(this,arguments);
+ if(pre){if(k=='d')SFX('whoosh');setTimeout(()=>{const c=BB()||b;if(!c)return;const dE=pre.eh-c.eh,dP=pre.hp-c.hp;if(dE>0)SFX(dE>(c.e?c.e.hp:999)*.12?'heavy':'punch');if(dP>0)setTimeout(()=>SFX('hurt'),110)},60)}return r}}
+const fxw=()=>{if(window.FX10&&!FX10.__y11){FX10.__y11=1;const f0=FX10.finisher;FX10.finisher=function(){SFX('charge');setTimeout(()=>SFX('boom'),520);return f0.apply(this,arguments)};const p0=FX10.phase;if(p0)FX10.phase=function(){SFX('thunder');return p0.apply(this,arguments)};const u0=FX10.ult;if(u0)FX10.ult=function(){SFX('charge');return u0.apply(this,arguments)}}};
+
+/* ================= CALENDAR / WEATHER (shared) ================= */
+const MON=['มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม','มกราคม','กุมภาพันธ์'];
+const cal=d=>{d=d||S.day||1;const c=(d-1)%120,m=Math.floor(c/10),p=c%10;return{c,m,p,y:Math.floor((d-1)/120),mn:MON[m],part:p<4?'ต้น':p<7?'กลาง':'ปลาย',season:m<3?'sp':m<6?'su':m<9?'au':'wi'}};
+window.Y11={Y11,toast,modal,sheet,draw,close,tab:t=>{SH.tab=t;SFX('ui');draw(false)},SFX,music,AU,auSave,vol,cal,hash,EF,isFS,fm,e2,cl,pk,rnd,BB,rr,sv,hooks:[],homeTiles:[],__ld:1};
+const Y=window.Y11;
+
+/* ================= HOME LAUNCHER ================= */
+Y.homeTiles.push(
+ {k:'gang',i:'🏴',n:'แก๊ง HQ',o:()=>Y.openHQ&&Y.openHQ()},
+ {k:'cw',i:'🗺️',n:'สงครามครูว์',o:()=>window.Q100&&Q100.open('cw')},
+ {k:'st',i:'🥋',n:'สายวิชา',o:()=>window.Q100&&Q100.open('st')},
+ {k:'np',i:'⭐',n:'คนดัง',o:()=>window.Q100&&Q100.open('np')});
+function homeHTML(){let wh='',fe='';try{const w=Y.weather&&Y.weather();const c=cal();wh=w?`<span class="w">${w.i}</span><div><b>${w.n} · ${c.part}${c.mn}</b><small>${w.fx}</small></div>`:'';const f=Y.festival&&Y.festival();if(f)fe=`<div class="fe"><em>FESTIVAL</em><b>${f.i} ${f.n}</b></div>`;else{const ex=Y.nextExam&&Y.nextExam();if(ex)fe=`<div class="fe"><em>EXAM</em><b>📝 ${ex}</b></div>`}}catch(e){}
+ return `<div class="y1home">${wh?`<div class="y1hd" onclick="Y11.openCal&&Y11.openCal()">${wh}${fe}</div>`:''}<div class="y1lg">${Y.homeTiles.filter(t=>!t.sh||t.sh()).map(t=>{let n=0;try{n=t.nb?t.nb():0}catch(e){}return `<button onclick="Y11.tile('${t.k}')"><i>${t.i}</i>${t.n}${n?`<span class="nb">${n}</span>`:''}</button>`}).join('')}</div></div>`}
+Y.tile=k=>{const t=Y.homeTiles.find(x=>x.k==k);if(t)try{t.o()}catch(e){console.log(e)}};
+Y.homeHTML=homeHTML;
+function inject(){if(!S||!S.name)return;const m=document.querySelector('#app main');if(!m||BB())return;m.querySelectorAll('.y1home').forEach(x=>x.remove());if(TB()!='q')return;const h=m.querySelector('.hrw9');const html=homeHTML();if(h)h.insertAdjacentHTML('afterend',html);else m.insertAdjacentHTML('afterbegin',html)}
+Y.inject=inject;
+const r0=render;render=function(){const r=r0.apply(this,arguments);try{hookAct();fxw()}catch(e){}try{inject()}catch(e){console.log('y11 inj',e)}try{Y.hooks.forEach(f=>{try{f()}catch(e){console.log('y11 hook',e)}})}catch(e){}return r};
+/* Full Sim floating button */
+setInterval(()=>{try{const f=$('fs9');if(f&&S&&S.name&&!f.querySelector('.y1fsb')){f.insertAdjacentHTML('beforeend','<button class="y1fsb" onclick="Y11.openMenu()">🧭</button>')}}catch(e){}},1500);
+Y.openMenu=()=>{const tiles=Y.homeTiles;sheet({ic:'🧭',t:'เมนูทั้งหมด',sub:'QUESTISM v11',tabs:[['a','ทั้งหมด']],draw:()=>`<div class="y1lg" style="grid-template-columns:repeat(3,1fr)">${tiles.map(t=>`<button onclick="Y11.close();Y11.tile('${t.k}')"><i>${t.i}</i>${t.n}</button>`).join('')}</div>`})};
+
+/* ================= SETTINGS (graphics / audio) ================= */
+Y.homeTiles.push({k:'set',i:'⚙️',n:'ตั้งค่า v11',o:()=>sheet({ic:'⚙️',t:'ตั้งค่าเกม',sub:'GRAPHICS · AUDIO',tabs:[['g','กราฟิก'],['a','เสียง']],draw:t=>{
+ if(t=='g'){const m=window.QPerf?QPerf.get():'auto';return `<div class="y1c"><h4>🎞️ โหมดกราฟิก</h4><p>โหมดประหยัด: ปิดเบลอ อนุภาค และแอนิเมชันวนซ้ำ ลดความละเอียดเอฟเฟกต์ · โหมดเต็ม: เปิดทุกอย่าง</p><div class="y1seg" style="margin-top:10px">${[['auto','อัตโนมัติ'],['lite','ประหยัด'],['full','เต็ม']].map(([k,l])=>`<button class="${m==k?'on':''}" onclick="QPerf.set('${k}');Y11.draw()">${l}</button>`).join('')}</div><p class="y1mut" style="margin-top:8px">ตอนนี้: ${window.__lite?'⚡ ประหยัด':'✨ เต็ม'}</p></div>
+  <div class="y1c"><h4>🌦️ เอฟเฟกต์สภาพอากาศ</h4><p>ฝน หิมะ ใบไม้ และกลีบซากุระบนหน้าหลัก</p><div class="y1seg" style="margin-top:10px">${[[1,'เปิด'],[0,'ปิด']].map(([k,l])=>`<button class="${(Y11().wfx??1)==k?'on':''}" onclick="Y11.Y11().wfx=${k};Y11.sv();Y11.draw()">${l}</button>`).join('')}</div></div>`}
+ return `<div class="y1c"><h4>🎵 เพลงประกอบ</h4><div class="y1seg">${[[1,'เปิด'],[0,'ปิด']].map(([k,l])=>`<button class="${AU.on.m==k?'on':''}" onclick="Y11.AU.on.m=${k};Y11.vol();Y11.auSave();Y11.AU.scene='';Y11.draw()">${l}</button>`).join('')}</div><p style="margin-top:10px">ระดับเสียง</p><input class="y1sl" type="range" min="0" max="100" value="${Math.round(AU.v.m*100)}" oninput="Y11.AU.v.m=this.value/100;Y11.vol();Y11.auSave()"><p class="y1mut">เพลงเปลี่ยนตามฉาก: เมือง · ต่อสู้ · บอส · เนื้อเรื่อง · ทัวร์นาเมนต์</p></div>
+  <div class="y1c"><h4>🔊 เสียงเอฟเฟกต์</h4><div class="y1seg">${[[1,'เปิด'],[0,'ปิด']].map(([k,l])=>`<button class="${AU.on.s==k?'on':''}" onclick="Y11.AU.on.s=${k};Y11.vol();Y11.auSave();Y11.draw()">${l}</button>`).join('')}</div><p style="margin-top:10px">ระดับเสียง</p><input class="y1sl" type="range" min="0" max="100" value="${Math.round(AU.v.s*100)}" oninput="Y11.AU.v.s=this.value/100;Y11.vol();Y11.auSave()" onchange="Y11.SFX('heavy')"><div class="y1btn"><button onclick="Y11.SFX('punch')">👊 ต่อย</button><button onclick="Y11.SFX('heavy')">💥 หนัก</button><button onclick="Y11.SFX('counter')">⚡ สวน</button><button onclick="Y11.SFX('charge');setTimeout(()=>Y11.SFX('boom'),500)">🌋 ท่าจบ</button></div></div>`}})});
+})();
+</script>
+
+<style>
+/* counter UI */
+.ct11{display:flex;gap:6px;margin:8px 0}
+.ct11 button{flex:1;min-height:44px;border-radius:14px;border:1px solid #ffd34d88;background:linear-gradient(135deg,#3a2a00,#1a1300);color:#ffe9a0;font:700 13.5px Kanit;position:relative;overflow:hidden}
+.ct11 button.rdy{animation:ct11p 1.1s infinite;border-color:#ffd34d}
+@keyframes ct11p{50%{box-shadow:0 0 0 3px #ffd34d55,0 0 22px #ffd34d66}}
+.ct11 button.cx{border-color:#b27cff99;background:linear-gradient(135deg,#2a1450,#120a24);color:#e5d4ff}
+.ct11 button:disabled{opacity:.38;animation:none}
+.ct11 small{display:block;font:500 10px Kanit;opacity:.8}
+#ctm11{position:fixed;inset:0;z-index:480;background:radial-gradient(circle,#00000088,#000d 70%);display:grid;place-items:center;touch-action:none;user-select:none}
+#ctm11 .znx11{position:relative;width:250px;height:250px}
+#ctm11 .tgx11,#ctm11 .rgx11{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+#ctm11 .tgx11{width:110px;height:110px;border:4px solid #ffd34d;box-shadow:0 0 20px #ffd34d,inset 0 0 18px #ffd34d88}
+#ctm11 .tgx11.ok{border-width:var(--bw,14px);border-color:#ffd34d55}
+#ctm11 .rgx11{width:110px;height:110px;border:3px solid #fff;box-shadow:0 0 14px #fff}
+#ctm11 .lbx11{position:absolute;left:0;right:0;top:-54px;text-align:center;font:800 18px 'Chakra Petch',Kanit;color:#fff;letter-spacing:.1em;text-shadow:0 0 14px #ffd34d}
+#ctm11 .htx11{position:absolute;left:0;right:0;bottom:-46px;text-align:center;font:500 12.5px Kanit;color:#ffe9a0}
+#ctm11 .rsx11{position:absolute;inset:0;display:grid;place-items:center;font:900 42px 'Chakra Petch';letter-spacing:.06em;animation:ct11r .6s ease-out forwards}
+@keyframes ct11r{0%{transform:scale(2.4);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(1.05);opacity:1}}
+#cx11{position:fixed;inset:0;z-index:490;pointer-events:none}
+/* arena */
+.sb11{display:flex;gap:10px;align-items:center}
+.sb11 .bs11{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:grid;place-items:center;font-size:30px;border:1px solid #ffffff22;background:radial-gradient(circle at 30% 20%,#ffffff22,#0000)}
+.sb11.lk .bs11{filter:grayscale(1) brightness(.35)}
+.sb11 .tt11{font:700 14px Kanit}.sb11 .scx11{font:600 10px 'Chakra Petch';letter-spacing:.14em;color:#ff6b8a}
+.cxl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff0d;font:500 12.5px Kanit}
+.cxl .dx11{width:12px;height:12px;border-radius:50%}
+</style>
+<script>
+/* ===== v11.0 FIGHT: Counter · Cross-style finishers · Secret bosses ===== */
+(function(){
+const Y=window.Y11;if(!Y)return;const {SFX,toast,modal,sheet,draw,cl,rnd,BB,rr,sv,EF,e2,fm}=Y;const $=id=>document.getElementById(id);
+const X=()=>window.Q100?Q100.X():{ma:{cur:null,lv:{}},r:{w:0,l:0}};
+const ST=()=>window.Q100?Q100.ST:{};
+const learned=()=>{const x=X();return Object.keys(x.ma.lv||{}).filter(k=>(x.ma.lv[k]|0)>0&&ST()[k])};
+const intentP=()=>{const r=rnd();return r<.42?'atk':r<.6?'heavy':r<.75?'guard':r<.88?'feint':'trick'};
+
+/* ---------------- COUNTER ---------------- */
+function canCt(b){if(!b||b.done||!b.e||b.n93==null)return 0;if((b.ccd11|0)>b.t.length)return 0;return 1}
+function ctOpen(){const b=BB();if(!canCt(b))return;const it=b.in93,ult=b.ul10&&b.ul10.t<=1;
+ const w=window.Y11.weather?Y.weather():null;let win=cl(.11+EF('AGI')/1800,.1,.22);if(w&&w.ct)win*=w.ct;if(ult)win*=.75;
+ const T=ult?900:it=='heavy'?1000:1150;SFX('charge');
+ document.body.insertAdjacentHTML('beforeend',`<div id="ctm11"><div class="znx11"><div class="lbx11">${ult?'⚠ สวนท่าไม้ตาย':'⚡ COUNTER'}</div><div class="tgx11 ok" style="--bw:${Math.round(win*110)}px"></div><div class="tgx11"></div><div class="rgx11"></div><div class="htx11">แตะเมื่อวงขาวทับวงทอง</div></div></div>`);
+ const m=$('ctm11'),rg=m.querySelector('.rgx11'),t0=performance.now();let done=0;
+ const sc=t=>2.6-(t/T)*2.2;
+ const loop=()=>{if(done)return;const t=performance.now()-t0,s=sc(t);rg.style.transform=`translate(-50%,-50%) scale(${Math.max(.2,s)})`;if(s<.55)return res(9);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ const res=d=>{if(done)return;done=1;const q=d<=win*.45?2:d<=win?1:0;m.insertAdjacentHTML('beforeend',`<div class="rsx11" style="color:${q==2?'#ffd34d':q?'#9be7ff':'#ff4d6d'}">${q==2?'PERFECT!':q?'GOOD':'MISS'}</div>`);SFX(q?'counter':'miss');try{navigator.vibrate&&navigator.vibrate(q==2?[20,30,60]:q?30:[80])}catch(e){}
+  setTimeout(()=>{m.remove();apply(b,q,ult)},q==2?520:380)};
+ m.addEventListener('pointerdown',e=>{e.preventDefault();const s=sc(performance.now()-t0);res(Math.abs(s-1))})}
+function apply(b,q,ult){if(BB()!==b||b.done)return;const it=b.in93,heavy=it=='heavy'||ult,feint=it=='feint',guard=it=='guard';let msg='',dE=0,dP=0;
+ const base=Math.round((12+EF('AGI')*1.1+EF('STR')*.7+(S.lv|0)*3.2)*(window.Q100&&Q100.fm?Q100.fm():1));
+ if(feint&&q<2){dP=Math.round(b.e.atk*.8);msg=`🌀 โดนหลอก! อีกฝ่ายแค่ทำท่า — สวนพลาด −${dP}`}
+ else if(guard&&q<2){dP=Math.round(b.e.atk*.4);msg=`🛡️ อีกฝ่ายตั้งการ์ดรอ — สวนไม่เข้า −${dP}`}
+ else if(q==0){dP=Math.round(b.e.atk*(heavy?1.6:1.25));msg=`💢 จังหวะพลาด! โดนเต็มๆ −${dP}`;if(ult){b.ul10=null;b.uc10=3}}
+ else{dE=Math.round(base*(q==2?1:.65)*(heavy?2.3:1.6));if(ult){dE+=Math.round(b.e.hp*(q==2?.15:.08));b.ul10=null;b.uc10=3}
+  if(q==1)dP=Math.round(b.e.atk*.3);b.g93=Math.min(5,(b.g93|0)+(q==2?(ult?3:2):1));b.sq93=(b.sq93||[]).concat('D').slice(-3);
+  msg=`${q==2?'⚡ PERFECT COUNTER':'✨ สวนกลับ'}${ult?'ท่าไม้ตาย':''}! ${dE}${dP?` (รับ −${dP})`:''} · เกจ +${q==2?(ult?3:2):1}`;
+  try{const s=X().ma.cur;if(s){(b.us11=b.us11||[]).push(s);b.us11=b.us11.slice(-6)}}catch(e){}}
+ b.eh-=dE;b.hp-=dP;b.t.unshift(msg);b.ccd11=b.t.length+1;
+ b.in93=intentP();b.tel=b.in93=='heavy'?1:0;b.n93=b.t.length;b.e93=b.eh;b.h93=b.hp;b.ct11=(b.ct11|0)+(q?1:0);Y.Y11().cs.ct=(Y.Y11().cs.ct|0)+(q==2?1:0);
+ try{if(dE&&window.FX10){const nm=document.querySelectorAll('#app main .nm');if(nm[1]){const r=nm[1].getBoundingClientRect();FX10.hit(r.x+r.width/2,r.y-40,dE,'#ffd34d',true)}if(q==2)FX10.shake&&FX10.shake(10,300)}}catch(e){}
+ if(b.eh<=0){try{fin(1,msg)}catch(e){}return}if(b.hp<=0){try{fin(0,msg)}catch(e){}return}sv();rr()}
+Y.ctOpen=ctOpen;
+
+/* ---------------- CROSS-STYLE FINISHERS ---------------- */
+const EL={box:['สายฟ้า','⚡'],tkd:['พายุ','🌪️'],wre:['แผ่นดิน','🌋'],cap:['วังวน','🌀'],kyo:['ศิลา','🗿'],kal:['ใบมีด','🗡️'],sys:['คลื่นเงียบ','🌊'],tkk:['มังกรโบราณ','🐉']};
+const SP={'box+kyo':'หมัดเหล็กกล้าทะลวงสวรรค์','cap+tkd':'พายุหมุนแซมบ้าคู่','sys+wre':'ทุ่มคลื่นใต้พิภพ','kal+tkk':'ระบำใบมีดมังกร','box+tkd':'สายฟ้าฟาดหมุนตัว','kyo+wre':'ภูผาถล่มทลาย','cap+sys':'น้ำวนไร้เสียง','tkk+tkd':'ลมมังกรพันปี','box+kal':'หมัดกากบาทอัสนี','cap+kyo':'ศิลาหมุนกลางพายุ'};
+const cxName=(a,b)=>{const k=[a,b].sort().join('+');return SP[k]||`${EL[a][0]}${EL[b][0]}`};
+function cxPair(b){const L=learned();if(L.length<2||!b.us11)return null;const u=b.us11.slice(-4);const cur=X().ma.cur;const o=[...new Set(u)].filter(s=>s!=cur&&L.includes(s));if(!cur||!o.length||!u.includes(cur))return null;return [o[o.length-1],cur]}
+function swOpen(){const b=BB();if(!b||b.done)return;const L=learned();if(L.length<2)return toast('ต้องเรียนสายวิชาอย่างน้อย 2 สาย');if((b.sw11|0)>b.t.length)return toast('รอ 1 เทิร์นก่อนสลับอีกครั้ง');
+ const cur=X().ma.cur,i=L.indexOf(cur),nx=L[(i+1)%L.length];X().ma.cur=nx;b.sw11=b.t.length+1;const s=ST()[nx];b.t.unshift(`🔀 สลับเป็นสาย ${s.i} ${s.n}`);b.n93=b.t.length;SFX('whoosh');sv();rr()}
+Y.swOpen=swOpen;
+/* wrap Q100 hooks used by v93 fx() */
+function wrapQ(){if(!window.Q100||Q100.__y11)return;Q100.__y11=1;const s0=Q100.sig,f0=Q100.fm,n0=Q100.fin;
+ Q100.sig=()=>{const c=window.__cx11;if(c)return ['STR',c.n,'🔀'];return s0()};
+ Q100.fm=()=>{const c=window.__cx11;return (f0?f0():1)*(c?1.65:1)};
+ Q100.fin=(d,n)=>{const c=window.__cx11;if(c){crossFX(c,d);return}n0(d,n)}}
+function hookFx(){if(window.__y11fx)return;window.__y11fx=1;const a0=act;act=function(k,j){const b=BB();
+ if(k=='fx'&&b&&!b.done&&(b.g93|0)>=5){const p=cxPair(b);if(p){const A=ST()[p[0]],B2=ST()[p[1]];window.__cx11={a:p[0],b:p[1],n:cxName(p[0],p[1]),ca:A.c,cb:B2.c,ia:A.i,ib:B2.i};const C=Y.Y11().cs;C.cx=C.cx||{};C.cx[[p[0],p[1]].sort().join('+')]=1}
+  try{return a0.apply(this,arguments)}finally{const c=window.__cx11;window.__cx11=null;if(c&&b){b.us11=[];b.cx11=(b.cx11|0)+1}}}
+ const pre=b&&!b.done&&b.e?b.eh:null;const r=a0.apply(this,arguments);if(pre!=null&&k!='fx')setTimeout(()=>{const c=BB()||b;if(c&&c.eh<pre){const s=X().ma.cur;if(s){c.us11=(c.us11||[]).concat(s).slice(-6)}}},70);return r}}
+function crossFX(c,dmg){const W=innerWidth,H=innerHeight;let cv=$('cx11');if(cv)cv.remove();document.body.insertAdjacentHTML('beforeend','<canvas id="cx11"></canvas>');cv=$('cx11');const D=Math.min(1.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;const x=cv.getContext('2d');x.scale(D,D);
+ SFX('charge');setTimeout(()=>SFX('boom'),700);setTimeout(()=>SFX('heavy',1.3),760);const t0=performance.now(),T=2300,lite=window.__lite;const P=[];
+ const fr=()=>{const t=(performance.now()-t0)/T;if(t>=1){cv.remove();return}x.clearRect(0,0,W,H);const cx=W/2,cy=H*.44;
+  x.fillStyle=`rgba(0,0,0,${Math.min(.82,t*4)*(t>.9?(1-t)*10:1)})`;x.fillRect(0,0,W,H);
+  const bh=Math.min(1,t*6)*H*.11;x.fillStyle='#000';x.fillRect(0,0,W,bh);x.fillRect(0,H-bh,W,bh);
+  const p=Math.min(1,t/.3);[[c.ca,-1],[c.cb,1]].forEach(([col,s])=>{const ex=cx+s*(W*.6)*(1-p);const g=x.createLinearGradient(cx+s*W*.6,cy,ex,cy);g.addColorStop(0,col+'00');g.addColorStop(1,col);x.strokeStyle=g;x.lineWidth=14+Math.sin(t*60)*4;x.shadowColor=col;x.shadowBlur=lite?0:30;x.beginPath();x.moveTo(cx+s*W*.6,cy+s*30*(1-p));x.lineTo(ex,cy);x.stroke();x.shadowBlur=0});
+  if(t>.3){const k=(t-.3)/.7;if(P.length<(lite?40:120)&&k<.3)for(let i=0;i<10;i++){const a=rnd()*6.28,v=4+rnd()*12;P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:rnd()<.5?c.ca:c.cb,l:1})}
+   for(let i=0;i<3;i++){const r=k*(W*.9)-i*60;if(r>0){x.strokeStyle=(i%2?c.ca:c.cb);x.globalAlpha=Math.max(0,1-k)*(1-i*.25);x.lineWidth=6-i;x.beginPath();x.arc(cx,cy,r,0,6.28);x.stroke();x.globalAlpha=1}}
+   if(k<.12){x.fillStyle=`rgba(255,255,255,${1-k/.12})`;x.fillRect(0,0,W,H)}
+   P.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vx*=.96;q.vy*=.96;q.l-=.015;x.globalAlpha=Math.max(0,q.l);x.fillStyle=q.c;x.fillRect(q.x,q.y,3,3)});x.globalAlpha=1;
+   const sc=k<.15?2.2-k/.15*1.2:1;x.save();x.translate(cx,cy+H*.2);x.scale(sc,sc);x.textAlign='center';let fz=Math.min(34,W/11);x.font=`900 ${fz}px Kanit`;const mw=x.measureText(c.n).width;if(mw>W*.86){fz=fz*W*.86/mw;x.font=`900 ${fz}px Kanit`};x.lineWidth=6;x.strokeStyle='#000';x.strokeText(c.n,0,0);const g2=x.createLinearGradient(-120,0,120,0);g2.addColorStop(0,c.ca);g2.addColorStop(1,c.cb);x.fillStyle=g2;x.fillText(c.n,0,0);
+   x.font="700 12px 'Chakra Petch'";x.fillStyle='#fff';x.fillText(`CROSS FINISHER · ${c.ia} × ${c.ib}`,0,-40);if(dmg){x.font="900 30px 'Chakra Petch'";x.fillStyle='#ffd34d';x.strokeText(dmg,0,46);x.fillText(dmg,0,46)}x.restore()}
+  requestAnimationFrame(fr)};requestAnimationFrame(fr);try{FX10&&FX10.shake&&setTimeout(()=>FX10.shake(16,500),700)}catch(e){}}
+Y.crossFX=crossFX;Y.cxName=cxName;
+
+/* ---------------- in-fight buttons ---------------- */
+function fightUI(){const b=BB();const m=document.querySelector('#app main');if(!m)return;m.querySelectorAll('.ct11').forEach(e=>e.remove());if(!b||b.done||!b.e)return;if(b.n93==null)return;
+ const host=m.querySelector('.fp93')||m.querySelector('.cmd27')||m.querySelector('.acts');if(!host)return;
+ const ok=canCt(b),hv=b.in93=='heavy'||(b.ul10&&b.ul10.t<=1),L=learned(),cp=cxPair(b),sw=L.length>=2;
+ host.insertAdjacentHTML('afterend',`<div class="ct11"><button class="${ok&&hv?'rdy':''}" ${ok?'':'disabled'} onclick="Y11.ctOpen()">⚡ สวนจังหวะ<small>${ok?(b.ul10&&b.ul10.t<=1?'สวนท่าไม้ตาย!':hv?'ศัตรูจะจู่โจมหนัก — สวนเลย':'แตะให้ตรงจังหวะ'):'คูลดาวน์'}</small></button>${sw?`<button class="cx" onclick="Y11.swOpen()">🔀 สลับสาย<small>${(()=>{const s=ST()[X().ma.cur];return s?s.i+' '+s.n:'-'})()}${cp?' · ท่าผสมพร้อม!':''}</small></button>`:''}</div>`)}
+Y.hooks.push(()=>{wrapQ();hookFx();fightUI()});
+
+/* ---------------- SECRET BOSSES ---------------- */
+const SB=[
+ {id:'tom',i:'🦈',n:'ทอม ลี',e:'SHARK OF THE FIRST GENERATION',d:'นักสู้รุ่นตำนานยุคแรก หมัดเดียวเหมือนฉลามงับ',h:'ชนะการต่อสู้รวม 30 ครั้ง',ok:()=>(X().r.w|0)>=30,p:2.2,ai:'hot',col:'#4fc3ff',ph:[{at:.5,n:'ฉลามคลั่งเลือด',ai:'hot',atk:1.3,heal:.05,ult:'ขากรรไกรฉลาม'}],rw:{mo:20000,fol:800,st:{STR:3}}},
+ {id:'mask',i:'👺',n:'หน้ากากขาวเที่ยงคืน',e:'THE MIDNIGHT MASK',d:'ใครเดินผิดทางนานพอ จะได้พบเขาในตรอกตอนเที่ยงคืน',h:'คุณธรรม ≤ −40 หรือแพ้รวม 10 ครั้ง',ok:()=>{let j=0;try{j=Q93.K().j}catch(e){}return j<=-40||(X().r.l|0)>=10},p:2.0,ai:'dirty',col:'#ff2d55',ph:[{at:.6,n:'ใต้หน้ากาก',ai:'fast',atk:1.2},{at:.25,n:'ใบหน้าที่แท้จริง',ai:'boss',atk:1.3,ult:'เงาเที่ยงคืน'}],rw:{mo:15000,fol:600,st:{AGI:3},j:10}},
+ {id:'master',i:'🥋',n:'ปรมาจารย์ไร้นาม',e:'THE NAMELESS MASTER',d:'ไม่มีใครรู้ชื่อ แต่ทุกสำนักในเกาหลีเคยแพ้เขา',h:'เรียนสายวิชาครบ 6 สาย',ok:()=>learned().length>=6,p:2.6,ai:'boss',col:'#ffd60a',ph:[{at:.66,n:'ทุกสำนักในร่างเดียว',ai:'wall',atk:1.15,heal:.05},{at:.33,n:'หนึ่งเดียวกับลมหายใจ',ai:'boss',atk:1.3,heal:.05,ult:'หมัดไร้รูป'}],rw:{mo:30000,fol:1000,st:{STR:2,AGI:2,VIT:2}}},
+ {id:'dop',i:'🪞',n:'ร่างที่สอง',e:'THE SECOND BODY',d:'ร่างที่ระบบสร้างจากข้อมูลการต่อสู้ทั้งหมดของคุณ',h:'เลเวล 40 ขึ้นไป',ok:()=>(S.lv|0)>=40,p:2.8,ai:'fast',col:'#b27cff',ph:[{at:.5,n:'เรียนรู้ท่าของคุณ',ai:'boss',atk:1.3,heal:.06,ult:'ท่าจบของคุณเอง'}],rw:{mo:40000,fol:1200,st:{INT:3,AGI:2}}},
+ {id:'charles',i:'🎩',n:'ชาร์ลส์ ชเว',e:'CHAIRMAN OF THE SHADOW',d:'ประธานผู้ชักใยทุกครูว์ เขาจะปรากฏตัวเมื่อโซลทั้งเมืองเป็นของคุณ',h:'ครองครบ 5 เขตในสงครามครูว์',ok:()=>{try{return Object.keys(Q100.DS).every(k=>Q100.dS(k).o=='me')}catch(e){return false}},p:3.2,ai:'wall',col:'#e7c46a',ph:[{at:.6,n:'ไพ่ตายในแขนเสื้อ',ai:'dirty',atk:1.2,heal:.05},{at:.25,n:'ประธานลงมือเอง',ai:'boss',atk:1.35,ult:'คำสั่งประธาน'}],rw:{mo:80000,fol:3000,st:{CHA:4,INT:2}}},
+ {id:'gap',i:'👑',n:'ตำนาน คิมกัปรยง',e:'THE LEGEND OF THE FIRST GENERATION',d:'ชายผู้ไม่เคยแพ้ใคร กลับมาในฐานะความทรงจำของระบบ เพื่อทดสอบผู้ชนะทัวร์นาเมนต์โลก',h:'จบ ACT 5 และคุณธรรม ≥ 50',ok:()=>{let j=0;try{j=Q93.K().j}catch(e){}return !!(S.vfl&&S.vfl.a5done)&&j>=50},p:4.0,ai:'boss',col:'#ffffff',ph:[{at:.75,n:'ราชาแห่งยุคแรก',ai:'hot',atk:1.2,heal:.04,ult:'หมัดแห่งยุคสมัย'},{at:.45,n:'สายเลือดคิม',ai:'wall',atk:1.25,heal:.04,ult:'สายเลือดไม่เคยแพ้'},{at:.15,n:'กัปรยง',ai:'boss',atk:1.4,ult:'หมัดเดียวจบทุกอย่าง'}],rw:{mo:200000,fol:8000,st:{STR:5,AGI:5,VIT:5,INT:5,CHA:5}}}
+];
+function sbFight(id){const s=SB.find(x=>x.id==id);if(!s||!s.ok())return;const st=Y.Y11().sb;if(st['d'+id]==S.day)return toast('ท้าบอสตัวนี้ได้วันละครั้ง');st['d'+id]=S.day;sv();Y.close();
+ FX10&&FX10.ult?FX10.ult({name:s.n,col:s.col,hint:s.e}):0;setTimeout(()=>{try{Q93.fightQ({n:`${s.i} ${s.n}`,p:s.p*(1+(S.lv|0)/200),boss:1,why:'บอสลับ · '+s.e,rw:Math.round(s.rw.mo/10),tag:'y:sb:'+id,ph:JSON.parse(JSON.stringify(s.ph)),ai:s.ai,col:s.col})}catch(e){console.log(e)}},window.FX10?1500:0)}
+Y.sbFight=sbFight;
+function onWin(tag,w){const[,t,a]=tag.split(':');if(t=='sb'){const s=SB.find(x=>x.id==a);if(!s)return;const st=Y.Y11().sb;if(w){const first=!st[a];st[a]=(st[a]|0)+1;const r=s.rw;let g=[];if(first){S.mo+=r.mo;S.fol=(S.fol|0)+r.fol;Object.keys(r.st||{}).forEach(k=>{S.st=S.st||{};S.st[k]=(S.st[k]||0)+r.st[k]});if(r.j)try{Q93.J(r.j)}catch(e){}g=[`💰 ฿${fm(r.mo)}`,`👥 +${fm(r.fol)}`].concat(Object.keys(r.st||{}).map(k=>`${k} +${r.st[k]}`))}else{S.mo+=Math.round(r.mo/5);g=[`💰 ฿${fm(r.mo/5)} (ชนะซ้ำ)`]}
+  sv();setTimeout(()=>{SFX('up');modal(`${s.i} ปราบบอสลับ!`,`<b style="font-size:16px">${s.n}</b><br><small style="color:#ffd34d;letter-spacing:.14em">${s.e}</small><br><br>${first?'🏅 ได้ฉายา: <b>ผู้พิชิต'+s.n+'</b><br>':''}${g.join(' · ')}`)},900)}else{setTimeout(()=>modal(`${s.i} ${s.n}`,'"ยังไม่ถึงเวลาของเจ้า"<br><small>ฝึกให้แกร่งกว่านี้แล้วกลับมาใหม่พรุ่งนี้</small>'),900)}}}
+Y.onTag=Y.onTag||{};Y.onTag.sb=onWin;
+const f0=window.fin;window.fin=function(w,m){const b=BB();const r=f0.apply(this,arguments);try{if(b&&b.done&&b.q93&&String(b.q93).startsWith('y:')&&!b.yd11){b.yd11=1;const t=String(b.q93).split(':')[1];const h=Y.onTag[t];if(h)h(String(b.q93),!!w,b)}}catch(e){console.log('y11 fin',e)}return r};
+Y.SB=SB;
+
+/* ---------------- ARENA SHEET ---------------- */
+function arenaDraw(t){const st=Y.Y11().sb,C=Y.Y11().cs;
+ if(t=='sb')return `<div class="y1c hl"><p>บอสลับจะปรากฏเมื่อทำเงื่อนไขพิเศษ · ท้าได้วันละครั้งต่อตัว · ชนะครั้งแรกได้รางวัลใหญ่และฉายา</p></div>`+SB.map(s=>{const ok=s.ok(),w=st[s.id]|0;return `<div class="y1c ${ok?'hl':''}"><div class="sb11 ${ok?'':'lk'}"><div class="bs11" style="${ok?`box-shadow:0 0 22px ${s.col}55;border-color:${s.col}88`:''}">${ok||w?s.i:'❓'}</div><div style="flex:1"><div class="scx11">${ok||w?s.e:'??? LOCKED'}</div><div class="tt11">${ok||w?s.n:'???'}</div><p>${ok||w?s.d:'🔒 '+s.h}</p></div></div>${ok?`<div class="y1btn"><button class="r" onclick="Y11.sbFight('${s.id}')" ${st['d'+s.id]==S.day?'disabled':''}>⚔️ ท้าสู้${w?` (ชนะแล้ว ${w})`:''}</button></div>`:''}</div>`}).join('');
+ if(t=='ct')return `<div class="y1c hl"><h4>⚡ สวนจังหวะ (Counter)</h4><p>ระหว่างต่อสู้กด <b>สวนจังหวะ</b> แล้วแตะตอนวงขาวทับวงทอง<br>• PERFECT: ไม่เสีย HP สวนแรง เกจท่าจบ +2<br>• GOOD: สวนเบาลง รับดาเมจเล็กน้อย<br>• MISS: โดนเต็มๆ<br>• ศัตรู <b>ตั้งการ์ด/หลอกล่อ</b> สวนไม่ค่อยได้ผล · <b>จู่โจมหนัก</b> และ <b>ท่าไม้ตาย</b> สวนได้ผลมากที่สุด<br>• ความไว (AGI) ทำให้จังหวะกว้างขึ้น สภาพอากาศก็มีผล</p></div><div class="y1c"><h4>🎯 ห้องซ้อม</h4><p>ซ้อมจังหวะฟรี ไม่เสียพลังงาน · PERFECT สะสม: <b>${C.ct|0}</b></p><div class="y1btn"><button class="p" onclick="Y11.ctPractice()">เริ่มซ้อม</button></div></div>`;
+ const L=learned(),seen=C.cx||{};const pairs=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)pairs.push([L[i],L[j]]);
+ return `<div class="y1c hl"><h4>🔀 ท่าจบผสมข้ามสาย</h4><p>เรียนอย่างน้อย 2 สาย → ระหว่างไฟต์กด <b>สลับสาย</b> แล้วต่อยให้โดนด้วยทั้งสองสายภายใน 4 เทิร์น → ใช้ท่าจบ จะกลายเป็น <b>ท่าผสม ×1.65</b> พร้อมแอนิเมชันพิเศษ</p></div>`+(pairs.length?`<div class="y1c">${pairs.map(([a,b])=>{const k=[a,b].sort().join('+'),A=ST()[a],B2=ST()[b];return `<div class="cxl"><span class="dx11" style="background:${A.c}"></span><span class="dx11" style="background:${B2.c}"></span><span style="flex:1">${A.i}${B2.i} <b>${seen[k]?cxName(a,b):'???'}</b>${SP[k]?' ⭐':''}</span><button class="y1b" style="flex:0 0 auto;min-height:30px;padding:4px 10px" onclick="Y11.crossFX({a:'${a}',b:'${b}',n:'${cxName(a,b)}',ca:'${A.c}',cb:'${B2.c}',ia:'${A.i}',ib:'${B2.i}'},0)" ${seen[k]?'':'disabled'}>ดู</button></div>`}).join('')}</div>`:'<div class="y1c"><p>ยังเรียนสายวิชาไม่ถึง 2 สาย — ไปที่ 🥋 สายวิชา</p></div>')+`<p class="y1mut" style="margin:8px 4px">⭐ = ท่าผสมพิเศษที่มีชื่อเฉพาะ (${Object.keys(SP).length} ท่า)</p>`}
+Y.openArena=t=>sheet({ic:'🏟️',t:'สนามประลอง',sub:'SECRET BOSS · COUNTER · CROSS',tabs:[['sb','👹 บอสลับ'],['ct','⚡ สวนจังหวะ'],['cx','🔀 ท่าผสม']],draw:arenaDraw},t);
+Y.ctPractice=()=>{const fake={done:0,e:{atk:10,hp:100},t:[],n93:0,in93:'heavy'};const b0=BB;Y.close();
+ const W=window.Y11.weather?Y.weather():null;let win=cl(.11+EF('AGI')/1800,.1,.22);if(W&&W.ct)win*=W.ct;
+ document.body.insertAdjacentHTML('beforeend',`<div id="ctm11"><div class="znx11"><div class="lbx11">🎯 ซ้อมจังหวะ</div><div class="tgx11 ok" style="--bw:${Math.round(win*110)}px"></div><div class="tgx11"></div><div class="rgx11"></div><div class="htx11">แตะเมื่อวงขาวทับวงทอง</div></div></div>`);
+ const m=$('ctm11'),rg=m.querySelector('.rgx11'),t0=performance.now(),T=900+rnd()*400;let done=0;const sc=t=>2.6-(t/T)*2.2;
+ const loop=()=>{if(done)return;const s=sc(performance.now()-t0);rg.style.transform=`translate(-50%,-50%) scale(${Math.max(.2,s)})`;if(s<.55)return res(9);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ const res=d=>{if(done)return;done=1;const q=d<=win*.45?2:d<=win?1:0;if(q==2){const C=Y.Y11().cs;C.ct=(C.ct|0)+1;sv()}SFX(q?'counter':'miss');m.insertAdjacentHTML('beforeend',`<div class="rsx11" style="color:${q==2?'#ffd34d':q?'#9be7ff':'#ff4d6d'}">${q==2?'PERFECT!':q?'GOOD':'MISS'}</div>`);setTimeout(()=>{m.remove();Y.openArena('ct')},700)};
+ m.addEventListener('pointerdown',e=>{e.preventDefault();res(Math.abs(sc(performance.now()-t0)-1))})};
+Y.homeTiles.push({k:'arena',i:'🏟️',n:'สนามประลอง',o:()=>Y.openArena(),nb:()=>SB.filter(s=>s.ok()&&!Y.Y11().sb[s.id]).length});
+})();
+</script>
+
+<style>
+/* ===== HQ building ===== */
+.bd11{position:relative;margin:4px 0 10px;padding:14px 12px 0;border-radius:18px;background:linear-gradient(180deg,#0b1a3d 0%,#081128 60%,#05080f 100%);border:1px solid #4fc3ff2a;overflow:hidden}
+.bd11::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 8%,#ffd34d22,transparent 30%),radial-gradient(1px 1px at 20% 15%,#fff8,transparent),radial-gradient(1px 1px at 60% 6%,#fff6,transparent),radial-gradient(1px 1px at 40% 22%,#fff5,transparent);pointer-events:none}
+.bd11 .sgx11{position:relative;text-align:center;margin:0 auto 8px;width:max-content;padding:4px 14px;border-radius:8px;background:#000a;border:1px solid #ffd34d77;font:700 12px 'Chakra Petch',Kanit;color:#ffd34d;letter-spacing:.12em;box-shadow:0 0 14px #ffd34d33}
+.bd11 .twx11{position:relative;margin:0 auto;width:min(100%,300px);display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#26324f,#1a2238);border:1px solid #ffffff1a;border-bottom:0}
+.bd11 .rmx11{position:relative;padding:7px 6px;border-radius:7px;background:#0b1020;border:1px solid #ffffff12;text-align:center;font:600 10.5px Kanit;color:#a9bde0;cursor:pointer;min-height:58px}
+.bd11 .rmx11 i{display:block;font-style:normal;font-size:19px}
+.bd11 .rmx11.l1{background:linear-gradient(#1a2a4a,#0b1020)}.bd11 .rmx11.l2{background:linear-gradient(#24406e,#0d1830);color:#d6e6ff}.bd11 .rmx11.l3{background:linear-gradient(#3a5fa0,#122244);color:#fff}.bd11 .rmx11.l4{background:linear-gradient(#ffcf5a55,#2a2a44);color:#fff}.bd11 .rmx11.l5{background:linear-gradient(#ffd34d99,#5a3a10);color:#fff;box-shadow:0 0 16px #ffd34d55}
+.bd11 .ppx11{display:flex;gap:2px;justify-content:center;margin-top:3px}.bd11 .ppx11 b{width:7px;height:3px;border-radius:2px;background:#ffffff22}.bd11 .ppx11 b.on{background:#ffd34d}
+.bd11 .gdx11{position:relative;height:16px;margin:0 -12px;background:linear-gradient(#2b2b33,#111)}
+.bd11 .gdx11::after{content:"";position:absolute;left:50%;top:-14px;width:30px;height:14px;transform:translateX(-50%);background:#0b0f18;border:1px solid #ffd34d55;border-bottom:0;border-radius:4px 4px 0 0}
+.mb11{display:flex;gap:10px;align-items:flex-start}
+.mb11 .avx11{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;font:700 16px Kanit;color:#fff}
+.lo11{height:6px;border-radius:6px;background:#ffffff12;overflow:hidden;margin-top:5px}.lo11 i{display:block;height:100%}
+.sg11{display:flex;gap:3px;margin-top:7px}.sg11 button{flex:1;padding:5px 2px;border-radius:8px;border:1px solid #ffffff18;background:#ffffff08;color:#a9bde0;font:600 11px Kanit}.sg11 button.on{background:#1f7aff;color:#fff;border-color:transparent}
+.jb11{width:100%;margin-top:6px;padding:6px;border-radius:9px;background:#0b1020;border:1px solid #ffffff22;color:#e8f1ff;font:500 12px Kanit}
+.fr11{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fr11 .fx11b{padding:9px 6px;border-radius:12px;border:1px solid #ffffff18;background:#0b1020;text-align:center}
+.fr11 .fx11b b{display:block;font:700 12.5px Kanit}.fr11 .fx11b .pwx11{font:800 18px 'Chakra Petch';color:#4fc3ff}.fr11 .fx11b .enx11{font:600 11px Kanit;color:#ff8fa3}
+.wm11{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.wm11 button{padding:6px 9px;border-radius:10px;border:1px solid #ffffff22;background:#ffffff08;color:#dfeaff;font:600 11.5px Kanit}
+.wm11 button.f0{border-color:#ff9f0a;background:#ff9f0a22}.wm11 button.f1{border-color:#4fc3ff;background:#4fc3ff22}.wm11 button.f2{border-color:#b27cff;background:#b27cff22}
+.sc11{display:flex;justify-content:center;align-items:center;gap:16px;font:900 30px 'Chakra Petch'}.sc11 small{font:600 11px Kanit;color:#8fa3c4;display:block;text-align:center}
+.ch11{display:flex;align-items:flex-end;gap:5px;height:90px;padding:8px 4px 0;border-bottom:1px solid #ffffff1a}
+.ch11 .cx11b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;align-items:center;height:100%}
+.ch11 .cx11b i{width:42%;border-radius:3px 3px 0 0;display:block}.ch11 .cx11b small{font:600 9px 'Chakra Petch';color:#6f86ad}
+.bz11{display:flex;gap:10px;align-items:center}
+.wr11{position:fixed;inset:0;z-index:470;background:#000d;display:grid;place-items:center}
+.wr11 .bxx11{width:min(92vw,380px);text-align:center;color:#fff;font-family:Kanit}
+.wr11 .rwx11{display:flex;align-items:center;gap:8px;margin:12px 0;opacity:0;transform:translateX(-20px);transition:.35s}
+.wr11 .rwx11.on{opacity:1;transform:none}
+.wr11 .rwx11 .barx11{flex:1;height:16px;border-radius:8px;background:#ff4d6d55;overflow:hidden;position:relative}
+.wr11 .rwx11 .barx11 i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#1f7aff,#4fc3ff);transition:width .8s}
+</style>
+<script>
+/* ===== v11.0 GANG: HQ base · traits/loyalty/betrayal · multi-day war · spies · economy ===== */
+(function(){
+const Y=window.Y11;if(!Y)return;const {SFX,toast,modal,sheet,draw,cl,rnd,pk,BB,rr,sv,e2,fm,hash}=Y;const $=id=>document.getElementById(id);
+const Q=()=>window.Q93,Yd=()=>Y.Y11();
+const mem=()=>{try{return Q().mem()}catch(e){return []}};
+const injd=o=>(o.inj|0)>(S.day|0);
+const H=()=>{const h=Yd().hq;h.lv=h.lv||{};h.ev=h.ev||[];return h};
+const RM={gym:['🥊','ยิมซ้อม','ลูกน้องที่ฝึกซ้อมมีโอกาสพลัง +1 ทุกวัน · พลังแก๊ง +2/เลเวล',800],dorm:['🛏️','หอพัก','ความภักดีทุกคน +0.5/วัน ต่อเลเวล',600],intel:['🖥️','ห้องข่าวกรอง','สายลับถูกจับยากขึ้น · เห็นการจัดทัพศัตรู (Lv3)',1000],kitchen:['🍜','ครัวกลาง','คนเจ็บหายเร็วขึ้น · ค่าแรงลด 5%/เลเวล',700],vault:['🏦','ตู้เซฟ','รายได้ธุรกิจ +10%/เลเวล · กันขโมย',1200],gate:['🚪','ป้อมยาม','ทุกแนวรบในสงคราม +8%/เลเวล',900]};
+const rl=k=>H().lv[k]|0,rsum=()=>Object.keys(RM).reduce((a,k)=>a+rl(k),0);
+const TIER=[[0,'ห้องเช่าใต้ดิน','🕳️'],[4,'โกดังร้าง','🏚️'],[10,'ตึกแถว 3 ชั้น','🏢'],[17,'อาคารสำนักงาน','🏬'],[25,'หอคอยแก๊ง','🏙️']];
+const tierB=()=>{const s=rsum();let t=TIER[0];TIER.forEach(x=>{if(s>=x[0])t=x});return t};
+const rcost=k=>Math.round(RM[k][3]*Math.pow(rl(k)+1,1.7));
+/* traits */
+const TR={hot:['🔥','ใจร้อน','พลัง +20% · ว่างงานแล้วภักดีลดเร็ว','#ff6b3d'],cool:['🧊','สุขุม','ภักดีลดช้า · หาข่าวเก่ง','#64d2ff'],greed:['💰','งก','ภักดีขึ้นกับค่าจ้าง ×2','#ffd34d'],loyal:['🫡','ภักดี','ไม่มีวันทรยศ · ภักดีแทบไม่ลด','#30d158'],snake:['🐍','สองหน้า','เสี่ยงทรยศ · แต่เป็นสายลับชั้นยอด','#b27cff'],fun:['🤡','ตัวตลก','ทำให้คนอื่นภักดี +1/วัน','#ff9fd0'],brute:['💪','บ้าพลัง','พลัง +35% · ไม่ชอบงานหาข่าว','#ff453a'],smart:['🧠','หัวไว','สายลับ/หาข่าว +40% · พลัง −10%','#9be7ff']};
+const TK=Object.keys(TR);
+const trait=x=>{if(!x.o.tr11){let h=0;for(const c of String(x.n))h=(h*31+c.charCodeAt(0))>>>0;x.o.tr11=x.t=='c'&&h%3==0?'loyal':TK[h%TK.length]}return x.o.tr11};
+const pay=x=>x.o.pay11==null?1:x.o.pay11;
+const wage=x=>Math.round(([6,18,36][pay(x)]+x.p*2)*(1-rl('kitchen')*.05));
+const powX=x=>{const t=trait(x);let m=t=='hot'?1.2:t=='brute'?1.35:t=='smart'?.9:1;try{return Math.round(Q().mpw(x)*m*10)}catch(e){return x.p*10}};
+const loC=v=>v>=70?'#30d158':v>=40?'#ffd34d':v>=25?'#ff9f0a':'#ff4d6d';
+/* gBon add */
+const g0=window.gBon;window.gBon=()=>{let v=g0?g0():0;try{v+=rl('gym')*2+rl('gate')*3}catch(e){}return v};
+/* businesses */
+const BZ={noodle:['🍜','ร้านราเมนหน้าโรงเรียน',3000,110],pc:['🎮','ร้านเกมพีซี',8000,280],car:['🚗','อู่ซ่อมรถ',15000,500],gymb:['🥊','ยิมมวยเปิดใหม่',25000,720],kara:['🎤','คาราโอเกะ',45000,1250],agency:['🏢','เอเจนซี่บันเทิง',120000,3100]};
+const E=()=>{const e=Yd().eco;e.biz=e.biz||{};e.led=e.led||[];return e};
+const bInc=k=>Math.round(BZ[k][3]*(E().biz[k]|0)*(1+rl('vault')*.1));
+const guards=()=>mem().filter(x=>!injd(x.o)&&x.o.job=='guard').length;
+/* events */
+const ev=(t,ic)=>{const h=H();h.ev.unshift({d:S.day,t,ic:ic||'📰'});h.ev=h.ev.slice(0,40);h.un=(h.un|0)+1};
+
+/* ============ DAILY ============ */
+function daily(){const y=Yd();if(y.gd==S.day)return;y.gd=S.day;const M=mem(),h=H(),e=E();let inc=0,exp=0,lines=[];
+ /* business */
+ const nb=Object.keys(e.biz).filter(k=>e.biz[k]>0),gd=guards();let evil=0;try{evil=Q().RG.filter(g=>g.ev&&!Q().gs(g.id).dn).length}catch(x){}
+ nb.forEach(k=>{if(evil&&gd<nb.length&&rnd()<.07*(1-gd/Math.max(1,nb.length))){lines.push(`💥 ${BZ[k][1]} โดนแก๊งเลวบุกป่วน รายได้วันนี้หาย`);ev(`${BZ[k][1]} ถูกบุกป่วน — ควรมีลูกน้องเฝ้าถิ่นเท่ากับจำนวนธุรกิจ`,'💥')}else inc+=bInc(k)});
+ /* wages / upkeep */
+ const wg=M.reduce((a,x)=>a+wage(x),0),up=rsum()*25;exp=wg+up;
+ S.mo+=inc;let short=0;if(S.mo>=exp)S.mo-=exp;else{short=1;S.mo=0;lines.push('⚠️ เงินไม่พอจ่ายค่าแรง — ลูกน้องไม่พอใจ');ev('จ่ายค่าแรงไม่ครบ ความภักดีทุกคน −8','⚠️')}
+ /* loyalty */
+ const funN=M.filter(x=>trait(x)=='fun').length;
+ M.forEach(x=>{const t=trait(x),o=x.o;let d=-1;if(t=='loyal')d=-.2;if(t=='cool')d=-.5;if(t=='hot'&&(o.job||'idle')=='idle')d=-3;const p=pay(x);d+=[-3,0,2][p]*(t=='greed'?2:1);if(t=='greed'&&p==1)d-=1;
+  d+=Math.min(3,funN-(t=='fun'?1:0));d+=rl('dorm')*.5;if(short)d-=8;if(x.rh)d+=1;o.lo=cl((o.lo==null?60:o.lo)+d,0,100);
+  if(rl('kitchen')>=2&&injd(o))o.inj=Math.max(S.day|0,(o.inj|0)-1);
+  if(o.job=='tr'&&rnd()<rl('gym')*.08&&x.t=='s'&&S.sub[x.i]&&S.sub[x.i].p<99){S.sub[x.i].p++;lines.push(`🥊 ${x.n} ฝึกที่ยิมจนพลัง +1`)}});
+ /* betrayal */
+ const bt=M.filter(x=>trait(x)!='loyal'&&(x.o.lo|0)<25&&!x.o.spy11);
+ for(const x of bt){const ch=(25-(x.o.lo|0))/100*(trait(x)=='snake'?2:1);if(rnd()>ch)continue;const r=rnd();
+  if(r<.4){const amt=Math.round(Math.min(8000,S.mo*.12)*(1-rl('vault')*.15));S.mo=Math.max(0,S.mo-amt);lines.push(`🐍 ${x.n} ขโมยเงินกองกลาง ฿${fm(amt)}`);ev(`${x.n} ขโมยเงิน ฿${fm(amt)} แล้วหายตัวไปหนึ่งคืน`,'🐍');x.o.lo=Math.max(0,x.o.lo-5);y.btr={n:x.n,k:'steal',a:amt}}
+  else if(r<.75&&x.t=='s'){let g='แก๊งคู่แข่ง';try{const rg=Q().RG.filter(z=>z.ev&&!Q().gs(z.id).dn);if(rg.length)g=pk(rg).n}catch(e){}const nm=x.n;S.sub.splice(x.i,1);lines.push(`💔 ${nm} ทรยศ ย้ายไปอยู่${g}`);ev(`${nm} ทรยศ! พาความลับของแก๊งไปให้${g}`,'💔');Yd().war.leak=(Yd().war.leak|0)+1;y.btr={n:nm,k:'defect',g};break}
+  else{Yd().war.leak=(Yd().war.leak|0)+1;lines.push(`🗝️ มีคนปล่อยข่าวแผนของแก๊งออกไป`);ev(`ข้อมูลแผนรบรั่วไหล — ศัตรูจะรู้การจัดทัพครั้งหน้า (สงสัย ${x.n}?)`,'🗝️');x.o.mole11=1}}
+ /* spies */
+ spyDaily(lines);
+ e.led.push([S.day,inc,exp]);e.led=e.led.slice(-14);
+ if(inc||exp)ev(`รายรับธุรกิจ ฿${fm(inc)} · ค่าแรง ฿${fm(wg)} · ค่าบำรุงฐาน ฿${fm(up)}`,'💰');
+ if(y.btr){const b=y.btr;y.btr=null;setTimeout(()=>{SFX('bad');modal(b.k=='defect'?'💔 ถูกหักหลัง!':'🐍 หนอนบ่อนไส้!',b.k=='defect'?`<b>${e2(b.n)}</b> ทิ้งแก๊งไปอยู่กับ${e2(b.g)}<br><small>ความภักดีต่ำเกินไป — ลองขึ้นค่าจ้าง ให้ทิป หรือยกระดับหอพัก</small>`:`<b>${e2(b.n)}</b> แอบขโมยเงินกองกลางไป ฿${fm(b.a)}<br><small>ตู้เซฟช่วยลดความเสียหายได้</small>`,[['เข้าใจแล้ว',()=>openHQ('mb'),'p']])},1400)}
+ return lines}
+Y.gangDaily=daily;
+const ed=window.endDay;window.endDay=function(){const d0=S.day;const r=ed.apply(this,arguments);try{if(S.day!=d0){daily();sv()}}catch(e){console.log('y11 gang day',e)}return r};
+
+/* ============ SPIES ============ */
+const SP=()=>{const s=Yd().spy;s.l=s.l||[];return s};
+const tgts=()=>{const t=[];try{Object.keys(Q100.CR).forEach(k=>t.push({k:'c:'+k,n:Q100.CR[k].th||Q100.CR[k].n,i:Q100.CR[k].i}))}catch(e){}try{Q().RG.forEach(g=>{if(!Q().gs(g.id).dn)t.push({k:'g:'+g.id,n:g.n,i:g.ev?'😈':'🏴'})})}catch(e){}return t};
+const tgN=k=>{const t=tgts().find(x=>x.k==k);return t?t.i+' '+t.n:k};
+const spyOf=k=>SP().l.find(s=>s.tg==k&&s.st=='on');
+function spySend(id,tg){const x=mem().find(z=>z.t+z.i==id);if(!x||x.o.spy11)return;if(injd(x.o))return toast('คนเจ็บไปไม่ได้');x.o.spy11=tg;x.o.job='intel';SP().l.push({id,n:x.n,tg,d0:S.day,st:'on'});ev(`ส่ง ${x.n} แฝงตัวเข้า ${tgN(tg)}`,'🕵️');SFX('whoosh');sv();draw()}
+function spyRecall(i){const s=SP().l[i];if(!s)return;s.st='back';const x=mem().find(z=>z.n==s.n);if(x){x.o.spy11=null;x.o.lo=Math.min(100,(x.o.lo|0)+5)}ev(`${s.n} ถอนตัวกลับมาอย่างปลอดภัย`,'🕵️');sv();draw()}
+function spyAct(i,a){const s=SP().l[i];if(!s||s.st!='on')return;if(s.ac==S.day)return toast('สายลับทำได้วันละ 1 ภารกิจ');s.ac=S.day;s.heat=(s.heat|0)+(a=='steal'?18:a=='sab'?14:6);
+ if(a=='steal'){const amt=Math.round(400+rnd()*2400*(1+rl('intel')*.2));S.mo+=amt;SFX('coin');toast(`💰 ${s.n} ขโมยเงินทุนศัตรูมาได้ ฿${fm(amt)}`);ev(`${s.n} ขโมยเงินจาก ${tgN(s.tg)} ฿${fm(amt)}`,'💰')}
+ if(a=='sab'){const w=Yd().war;w.deb=w.deb||{};w.deb[s.tg]=Math.min(.45,(w.deb[s.tg]||0)+.15);toast(`🧨 ป่วนสำเร็จ! พลังรบ ${tgN(s.tg)} −15% ในสงคราม`);ev(`${s.n} ก่อวินาศกรรมใน ${tgN(s.tg)} (พลังรบ −15%)`,'🧨')}
+ if(a=='rumor'){try{Q100.X().cw.d[Object.keys(Q100.DS).find(k=>'c:'+Q100.dS(k).o==s.tg)||'x']}catch(e){}S.fol=(S.fol|0)+80;toast('🗣️ ปล่อยข่าวลือ ผู้ติดตาม +80');ev(`${s.n} ปล่อยข่าวลือทำลายชื่อเสียง ${tgN(s.tg)}`,'🗣️')}
+ sv();draw()}
+function spyDaily(lines){SP().l.forEach(s=>{if(s.st!='on')return;const x=mem().find(z=>z.n==s.n);if(!x){s.st='lost';return}const t=trait(x);let p=.07+(S.day-s.d0)*.008+(s.heat|0)/200-rl('intel')*.015-(t=='snake'||t=='smart'?.04:0)-(t=='cool'?.02:0);s.heat=Math.max(0,(s.heat|0)-4);
+ if(rnd()<cl(p,.02,.5)){s.st='caught';x.o.spy11=null;x.o.inj=(S.day|0)+3;x.o.lo=Math.max(0,(x.o.lo|0)-15);lines.push(`🚨 ${s.n} ถูกจับได้ใน ${tgN(s.tg)}`);ev(`${s.n} ถูกจับได้! โดนซ้อมเจ็บ 3 วัน`,'🚨');SFX('bad')}else{s.days=(s.days|0)+1;if(rnd()<.35)ev(`📡 ${s.n}: "${pk(['พวกมันกำลังซื้ออาวุธเพิ่ม','หัวหน้าไม่ค่อยอยู่ฐาน','มีคนในใจไม่ยอมรับหัวหน้า','พวกมันกำลังจับตาแก๊งเรา','เงินในตู้เซฟพวกมันเยอะมาก'])}"`,'📡')}})}
+function moleHunt(){if(S.mo<300)return toast('ต้องใช้ ฿300');S.mo-=300;const M=mem(),ml=M.filter(x=>x.o.mole11),p=.35+rl('intel')*.12;sv();
+ if(ml.length&&rnd()<p){const x=ml[0];modal('🔎 เจอหนอนบ่อนไส้!',`<b>${e2(x.n)}</b> (${TR[trait(x)][0]} ${TR[trait(x)][1]}) แอบส่งข่าวให้ศัตรู`,[['🚪 ไล่ออก',()=>{try{Q().kick(x.t+x.i)}catch(e){}setTimeout(()=>draw(),300)},'r'],['🎭 ใช้เป็นสายลับซ้อน',()=>{x.o.mole11=0;x.o.lo=Math.min(100,(x.o.lo|0)+20);Yd().war.leak=0;Yd().war.dbl=(Yd().war.dbl|0)+1;ev(`${x.n} กลายเป็นสายลับซ้อน — ศัตรูจะได้ข้อมูลผิดในสงครามครั้งหน้า`,'🎭');sv();draw()},'p']])}
+ else{modal('🔎 ล่าหนอน',ml.length?'ไม่พบหลักฐานชัดเจน… แต่มีบางอย่างแปลกๆ':'ไม่พบหนอนบ่อนไส้ในแก๊ง ✅',[['ตกลง',draw,'p']])}}
+Y.spy={send:spySend,recall:spyRecall,act:spyAct,hunt:moleHunt};
+
+/* ============ WAR (multi-day) ============ */
+const W=()=>Yd().war;
+const crewPow=k=>{try{return Math.round(Q100.CR[k].pw*(1+(S.day|0)/80+Q100.stage()*.1))}catch(e){return 800}};
+const FR=[['🛣️','ถนนหลัก','#ff9f0a'],['🏪','ตลาดกลางคืน','#4fc3ff'],['🌑','ตรอกหลัง','#b27cff']];
+function warStart(k){let d,c;try{d=Q100.dS(k);c=Q100.CR[d.o]}catch(e){return}if(!c||d.o=='me')return;if(d.al)return toast('เป็นพันธมิตรกันอยู่');if(mem().filter(x=>!injd(x.o)).length<3)return toast('ต้องมีลูกน้องพร้อมรบอย่างน้อย 3 คน');
+ modal(`⚔️ ประกาศสงคราม: ${Q100.DS[k].n}`,`ศัตรู: ${c.i} <b>${c.th||c.n}</b><br>สงครามกินเวลา <b>สูงสุด 3 วัน</b> · วันละ 1 ศึก 3 แนวรบ<br>ชนะ 2 วันก่อน = ได้สิทธิ์ท้าหัวหน้าชิงเขต<br><small>ค่าประกาศสงคราม ฿${fm(c.pw*2)}</small>`,[['ยกเลิก',null],['ประกาศ!',()=>{const cost=c.pw*2;if(S.mo<cost)return toast('เงินไม่พอ');S.mo-=cost;const w=W();Object.assign(w,{on:1,k,cr:d.o,d0:S.day,sc:[0,0],day:0,al:{},log:[],fd:0,tot:Math.round(crewPow(d.o)*.55*(1-(w.deb&&w.deb['c:'+d.o]||0)))});if(w.deb)delete w.deb['c:'+d.o];ev(`ประกาศสงครามกับ ${c.th||c.n} ชิงเขต${Q100.DS[k].n}`,'⚔️');SFX('thunder');sv();openHQ('war')},'r']])}
+function enemyAlloc(){const w=W();if(w.ea&&w.ead==S.day)return w.ea;const r=[.2+rnd(),.2+rnd(),.2+rnd()],s=r[0]+r[1]+r[2];w.ea=r.map(v=>Math.round(w.tot*v/s));w.ead=S.day;return w.ea}
+const seeEnemy=()=>{const w=W();return !!spyOf('c:'+w.cr)||rl('intel')>=3||(w.dbl|0)>0};
+function allocTap(id){const w=W();if(!w.on||!w.al)return;const a=w.al[id];w.al[id]=a==null?0:a==2?null:a+1;if(w.al[id]==null)delete w.al[id];SFX('tick');draw()}
+const myFront=()=>{const w=W(),p=[0,0,0],M=mem();Object.keys(w.al).forEach(id=>{const x=M.find(z=>z.t+z.i==id);if(x&&!injd(x.o))p[w.al[id]]+=powX(x)});const g=1+rl('gate')*.08;return p.map(v=>Math.round(v*g))};
+function warFight(){const w=W();if(!w.on)return;if(w.fd==S.day)return toast('วันนี้รบไปแล้ว — จบวันแล้วกลับมาใหม่');const me=myFront();if(me.every(v=>!v))return toast('ยังไม่ได้จัดคนลงแนวรบ (แตะชื่อลูกน้อง)');
+ let en=enemyAlloc().slice();if(w.leak>0){const s=me.reduce((a,b)=>a+b,0)||1;en=me.map(v=>Math.round(w.tot*v/s));w.leak--}if(w.dbl>0){en=en.map(v=>Math.round(v*.85));w.dbl--}
+ const res=me.map((m,i)=>{const r=m*(.88+rnd()*.24),e=en[i]*(.88+rnd()*.24);return [r,e,r>e]}),won=res.filter(r=>r[2]).length>=2;w.fd=S.day;w.day++;if(won)w.sc[0]++;else w.sc[1]++;
+ const M=mem();Object.keys(w.al).forEach(id=>{const x=M.find(z=>z.t+z.i==id);if(!x)return;const i=w.al[id];if(!res[i][2]&&rnd()<.4){x.o.inj=(S.day|0)+2}x.o.lo=cl((x.o.lo|0)+(res[i][2]?4:-3),0,100)});
+ w.log.unshift(`วันที่ ${w.day}: ${won?'ชนะ':'แพ้'} (${res.map((r,i)=>FR[i][0]+(r[2]?'✓':'✗')).join(' ')})`);
+ /* animation */
+ document.body.insertAdjacentHTML('beforeend',`<div class="wr11" id="wr11"><div class="bxx11"><div style="font:700 11px 'Chakra Petch';letter-spacing:.2em;color:#ff6b8a">WAR · DAY ${w.day}</div><div style="font:800 20px Kanit;margin:4px 0 10px">ศึกชิง${Q100.DS[w.k].n}</div>${res.map((r,i)=>`<div class="rwx11" data-i="${i}"><span style="width:92px;text-align:left;font:600 12.5px Kanit">${FR[i][0]} ${FR[i][1]}</span><div class="barx11"><i style="width:50%"></i></div><b style="width:22px">${r[2]?'✅':'❌'}</b></div>`).join('')}<div id="wr11r" style="opacity:0;transition:.4s;font:900 30px 'Chakra Petch';margin-top:14px;color:${won?'#ffd34d':'#ff4d6d'}">${won?'VICTORY':'DEFEAT'}</div><div style="font:600 13px Kanit;color:#a9bde0">สกอร์ ${w.sc[0]} – ${w.sc[1]}</div><div class="y1btn" style="margin-top:14px;opacity:0" id="wr11b"><button class="p" onclick="document.getElementById('wr11').remove();Y11.warAfter()">ต่อไป</button></div></div></div>`);
+ res.forEach((r,i)=>setTimeout(()=>{const rw=document.querySelector(`#wr11 .rwx11[data-i="${i}"]`);if(!rw)return;rw.classList.add('on');SFX(r[2]?'punch':'hurt');setTimeout(()=>{rw.querySelector('i').style.width=Math.round(r[0]/(r[0]+r[1]||1)*100)+'%';SFX(r[2]?'heavy':'hurt')},250)},400+i*700));
+ setTimeout(()=>{const a=$('wr11r'),b=$('wr11b');if(a)a.style.opacity=1;if(b)b.style.opacity=1;SFX(won?'up':'bad')},400+3*700+500);sv()}
+Y.warAfter=()=>{const w=W();if(w.sc[0]>=2){const k=w.k;w.on=0;ev(`ชนะสงครามชิง${Q100.DS[k].n}! ได้สิทธิ์ท้าหัวหน้า`,'🏆');try{Q100.dS(k).inf=100}catch(e){}sv();modal('🏆 ชนะสงคราม!',`กองกำลังศัตรูแตกพ่าย<br>หัวหน้าครูว์ต้องออกมาเผชิญหน้าคุณเอง`,[['👑 ท้าหัวหน้าเลย',()=>{Y.close();try{Q100.duel(k)}catch(e){console.log(e)}},'g'],['ไว้ทีหลัง',()=>draw()]])}
+ else if(w.sc[1]>=2||w.day>=3){w.on=0;ev(`แพ้สงครามชิง${Q100.DS[w.k].n}`,'🏳️');S.fol=Math.max(0,(S.fol|0)-150);sv();modal('🏳️ แพ้สงคราม','ถอยทัพกลับฐาน… ผู้ติดตาม −150<br><small>เพิ่มคน ยกระดับฐาน ส่งสายลับไปดูการจัดทัพก่อนรอบหน้า</small>',[['ตกลง',()=>draw(),'p']])}else draw()};
+
+/* ============ UI ============ */
+function hqDraw(t){const M=mem(),h=H(),e=E(),y=Yd();
+ if(t=='base'){const tb=tierB(),keys=Object.keys(RM);
+  return `<div class="bd11"><div class="sgx11">${tb[2]} ${tb[1]} · Lv ${rsum()}</div><div class="twx11">${keys.map(k=>`<div class="rm l${rl(k)}" onclick="Y11.hqRoom('${k}')"><i>${RM[k][0]}</i>${RM[k][1]}<div class="ppx11">${[1,2,3,4,5].map(i=>`<b class="${i<=rl(k)?'on':''}"></b>`).join('')}</div></div>`).join('')}</div><div class="gdx11"></div></div>
+  <div class="y1c"><div class="y1row" style="justify-content:space-between"><span class="y1ch">👥 ลูกน้อง ${M.length}</span><span class="y1ch">💪 พลัง ${fm(M.filter(x=>!injd(x.o)).reduce((a,x)=>a+powX(x),0))}</span><span class="y1ch">🧾 บำรุงฐาน ฿${fm(rsum()*25)}/วัน</span></div></div>`+
+  keys.map(k=>`<div class="y1c"><div class="bz11"><div class="y1em">${RM[k][0]}</div><div style="flex:1"><h4><span>${RM[k][1]}</span><span class="y1ch">Lv ${rl(k)}/5</span></h4><p>${RM[k][2]}</p></div></div>${rl(k)<5?`<div class="y1btn"><button class="p" onclick="Y11.hqUp('${k}')" ${S.mo<rcost(k)?'disabled':''}>⬆️ อัปเกรด ฿${fm(rcost(k))}</button></div>`:''}</div>`).join('')+`<p class="y1mut" style="margin:6px 4px">ระดับฐาน: ${TIER.map(x=>x[2]+' '+x[1]+' ('+x[0]+')').join(' → ')}</p>`}
+ if(t=='mb'){let rc=0;try{rc=Math.round((100+M.length*15)*((window.Q100&&Q100.rc)?Q100.rc():1))}catch(x){}
+  return `<div class="y1c hl"><div class="y1row" style="justify-content:space-between"><b>👥 ${M.length} คน</b><span class="y1ch">💸 ค่าแรงรวม ฿${fm(M.reduce((a,x)=>a+wage(x),0))}/วัน</span></div><p style="margin-top:6px">ความภักดีต่ำกว่า <b style="color:#ff4d6d">25</b> เสี่ยงขโมยเงิน ทรยศ หรือปล่อยข่าว · ขึ้นค่าจ้างและหอพักช่วยได้</p><div class="y1btn"><button class="p" onclick="Q93.rec();setTimeout(()=>Y11.hqWatch(),60)">➕ รับสมัครลูกน้อง ฿${fm(rc)}</button></div></div>`+
+  (M.length?M.map(x=>{const id=x.t+x.i,tr=TR[trait(x)],lo=Math.round(x.o.lo==null?60:x.o.lo),hue=(hash(x.n.length*97+x.n.charCodeAt(0))*360)|0,jb=x.o.job||'idle';
+   return `<div class="y1c ${x.rh?'hl':''}"><div class="mb11"><div class="avx11" style="background:linear-gradient(135deg,hsl(${hue},55%,40%),hsl(${hue+40},60%,22%))">${e2(x.n).slice(0,1)}</div><div style="flex:1"><h4 style="margin:0"><span>${e2(x.n)}${x.rh?' 👑':''}${x.t=='c'?' ⭐':''}</span><span class="y1ch" style="color:${tr[3]}">${tr[0]} ${tr[1]}</span></h4>
+   <div class="y1mut">พลัง ${powX(x)} · ค่าแรง ฿${wage(x)}/วัน${injd(x.o)?' · 🤕 เจ็บ':''}${x.o.spy11?' · 🕵️ สายลับ':''}</div><div class="lo11"><i style="width:${lo}%;background:${loC(lo)}"></i></div><div class="y1mut" style="margin-top:2px">ภักดี ${lo} · ${tr[2]}</div></div></div>
+   <div class="sg11">${['ต่ำ','ปกติ','สูง'].map((l,i)=>`<button class="${pay(x)==i?'on':''}" onclick="Y11.hqPay('${id}',${i})">💵 ${l}</button>`).join('')}</div>
+   <select class="jb11" onchange="Q93.job('${id}',this.value);Y11.draw()" ${x.o.spy11?'disabled':''}>${[['idle','💤 พัก'],['guard','🛡️ เฝ้าถิ่น/ธุรกิจ'],['col','💰 เก็บค่าคุ้มครอง'],['pat','🚶 ลาดตระเวน'],['tr','🥊 ฝึกซ้อม'],['intel','🕵️ หาข่าว']].map(([k,l])=>`<option value="${k}" ${jb==k?'selected':''}>${l}</option>`).join('')}</select>
+   <div class="y1btn"><button onclick="Q93.tip('${id}');Y11.draw()">🎁 ทิป ฿50</button>${x.rh?'':`<button onclick="Q93.rh('${id}');Y11.draw()">👑 มือขวา</button>`}<button class="r" onclick="Q93.kick('${id}');setTimeout(()=>Y11.hqWatch(),60)">🚪</button></div></div>`}).join(''):'<div class="y1c"><p>ยังไม่มีลูกน้อง — รับสมัครคนแรกเลย</p></div>')}
+ if(t=='war'){const w=W();if(!w.on){let ds=[];try{ds=Object.keys(Q100.DS).filter(k=>Q100.dS(k).o!='me')}catch(x){}
+   return `<div class="y1c hl"><h4>⚔️ สงครามเขต (หลายวัน)</h4><p>เลือกเขตที่จะชิง → จัดลูกน้องลง 3 แนวรบในแต่ละวัน → ชนะ 2 ใน 3 แนวรบ = ชนะวันนั้น → ชนะ 2 วันก่อน = ท้าหัวหน้าชิงเขต<br>💡 ส่งสายลับเข้าครูว์นั้นก่อน จะเห็นการจัดทัพศัตรู</p></div>`+(ds.length?ds.map(k=>{const d=Q100.dS(k),c=Q100.CR[d.o],deb=(W().deb||{})['c:'+d.o];return `<div class="y1c"><div class="bz11"><div class="y1em" style="border-color:${c.c}88">${c.i}</div><div style="flex:1"><h4><span>${Q100.DS[k].n}</span><span class="y1ch" style="color:${c.c}">${c.th||c.n}</span></h4><p>พลังรบโดยประมาณ ${fm(Math.round(crewPow(d.o)*.55*(1-(deb||0))))}${deb?` <b style="color:#30d158">(โดนป่วน −${Math.round(deb*100)}%)</b>`:''}${spyOf('c:'+d.o)?' · 🕵️ มีสายลับ':''}</p></div></div><div class="y1btn"><button class="r" onclick="Y11.warStart('${k}')" ${d.al?'disabled':''}>${d.al?'🤝 พันธมิตร':'⚔️ ประกาศสงคราม ฿'+fm(c.pw*2)}</button></div></div>`}).join(''):'<div class="y1c"><p>👑 คุณครองโซลทั้งหมดแล้ว</p></div>')+(w.log&&w.log.length?`<div class="y1c"><h4>📜 สงครามครั้งก่อน</h4><p>${w.log.slice(0,4).map(e2).join('<br>')}</p></div>`:'')}
+  const c=Q100.CR[w.cr],me=myFront(),see=seeEnemy(),en=enemyAlloc(),M2=M.filter(x=>!injd(x.o));
+  return `<div class="y1c hl"><div class="y1s" style="margin-top:0;text-align:center">WAR · ${Q100.DS[w.k].n} · DAY ${w.day+1}/3</div><div class="sc11"><div>${w.sc[0]}<small>คุณ</small></div><span style="font-size:16px;color:#6f86ad">VS</span><div style="color:${c.c}">${w.sc[1]}<small>${c.i} ${c.th||c.n}</small></div></div></div>
+  <div class="fr11">${FR.map((f,i)=>`<div class="fx11b" style="border-color:${f[2]}66"><b>${f[0]} ${f[1]}</b><div class="pwx11">${fm(me[i])}</div><div class="enx11">ศัตรู ${see?fm(en[i]):'???'}</div></div>`).join('')}</div>
+  <div class="y1c" style="margin-top:10px"><h4>👥 แตะชื่อเพื่อสลับแนวรบ</h4><p class="y1mut">ไม่ได้เลือก → 🛣️ → 🏪 → 🌑 → ไม่ได้เลือก · ป้อมยามเพิ่มพลังทุกแนว +${rl('gate')*8}%</p><div class="wm11">${M2.map(x=>{const id=x.t+x.i,a=w.al[id];return `<button class="${a!=null?'f'+a:''}" onclick="Y11.warTap('${id}')">${a!=null?FR[a][0]:'➕'} ${e2(x.n)} <small>${powX(x)}</small></button>`}).join('')||'<p>ไม่มีลูกน้องพร้อมรบ</p>'}</div></div>
+  ${see?'<p class="y1mut" style="margin:0 4px 8px">🕵️ ข่าวกรองเปิดเผยการจัดทัพศัตรูวันนี้</p>':'<p class="y1mut" style="margin:0 4px 8px">❓ ไม่รู้การจัดทัพศัตรู — ส่งสายลับหรืออัปห้องข่าวกรอง Lv3</p>'}
+  <div class="y1btn"><button class="r" onclick="Y11.warFight()" ${w.fd==S.day?'disabled':''}>${w.fd==S.day?'⏳ รบไปแล้ววันนี้ — จบวันก่อน':'⚔️ เปิดศึกวันนี้'}</button></div>${w.log.length?`<div class="y1c" style="margin-top:10px"><p>${w.log.map(e2).join('<br>')}</p></div>`:''}`}
+ if(t=='spy'){const s=SP(),act=s.l.map((z,i)=>[z,i]).filter(([z])=>z.st=='on'),fr=M.filter(x=>!x.o.spy11&&!injd(x.o)),tg=tgts();
+  return `<div class="y1c hl"><h4>🕵️ เครือข่ายสายลับ</h4><p>ส่งลูกน้องแฝงตัวเข้าครูว์/แก๊งอื่น · ยิ่งอยู่นานยิ่งเสี่ยงถูกจับ · ภารกิจเสี่ยงทำให้ "ความร้อน" สูงขึ้น<br>🐍 สองหน้า และ 🧠 หัวไว เป็นสายลับที่ดีที่สุด</p></div>`+
+  (act.length?act.map(([z,i])=>`<div class="y1c"><h4><span>🕵️ ${e2(z.n)}</span><span class="y1ch">${tgN(z.tg)}</span></h4><p>แฝงตัว ${S.day-z.d0} วัน · ความร้อน ${z.heat|0}%</p><div class="lo11"><i style="width:${Math.min(100,z.heat|0)}%;background:#ff4d6d"></i></div><div class="y1btn"><button onclick="Y11.spy.act(${i},'rumor')" ${z.ac==S.day?'disabled':''}>🗣️ ปล่อยข่าว</button><button onclick="Y11.spy.act(${i},'sab')" ${z.ac==S.day?'disabled':''}>🧨 ป่วน</button><button onclick="Y11.spy.act(${i},'steal')" ${z.ac==S.day?'disabled':''}>💰 ขโมย</button><button class="g" onclick="Y11.spy.recall(${i})">↩️ ถอน</button></div></div>`).join(''):'')+
+  `<div class="y1c"><h4>➕ ส่งสายลับใหม่</h4>${fr.length?`<select class="jb11" id="sp11a">${fr.map(x=>`<option value="${x.t+x.i}">${TR[trait(x)][0]} ${e2(x.n)}</option>`).join('')}</select><select class="jb11" id="sp11b">${tg.map(t=>`<option value="${t.k}">${t.i} ${e2(t.n)}${spyOf(t.k)?' (มีแล้ว)':''}</option>`).join('')}</select><div class="y1btn"><button class="p" onclick="Y11.spy.send(document.getElementById('sp11a').value,document.getElementById('sp11b').value)">🕵️ ส่งแฝงตัว</button></div>`:'<p>ไม่มีลูกน้องว่าง</p>'}</div>
+  <div class="y1c"><h4>🔎 ล่าหนอนบ่อนไส้</h4><p>ถ้ามีคนปล่อยข่าวแผนรบ ศัตรูจะรู้การจัดทัพของคุณ · ห้องข่าวกรองเพิ่มโอกาสเจอ</p><div class="y1btn"><button onclick="Y11.spy.hunt()">🔎 สืบสวน ฿300</button></div></div>`+(s.l.filter(z=>z.st!='on').length?`<div class="y1c"><h4>📁 ประวัติ</h4><p>${s.l.filter(z=>z.st!='on').slice(-6).reverse().map(z=>`${z.st=='caught'?'🚨':'↩️'} ${e2(z.n)} · ${tgN(z.tg)}`).join('<br>')}</p></div>`:'')}
+ if(t=='eco'){const L=e.led.slice(-7),mx=Math.max(1,...L.map(r=>Math.max(r[1],r[2]))),tI=Object.keys(e.biz).reduce((a,k)=>a+bInc(k),0),tE=M.reduce((a,x)=>a+wage(x),0)+rsum()*25,nb=Object.keys(e.biz).filter(k=>e.biz[k]>0).length,gd=guards();
+  return `<div class="y1c hl"><div class="y1row" style="justify-content:space-between"><div><div class="y1mut">เงินกองกลาง</div><div class="y1big">฿${fm(S.mo)}</div></div><div style="text-align:right"><div class="y1mut">ประมาณการ/วัน</div><div class="y1big" style="color:${tI-tE>=0?'#30d158':'#ff4d6d'}">${tI-tE>=0?'+':''}${fm(tI-tE)}</div></div></div>
+  ${L.length?`<div class="ch11">${L.map(r=>`<div class="cx11b"><i style="height:${r[1]/mx*70}px;background:#30d158"></i><i style="height:${r[2]/mx*70}px;background:#ff4d6d;margin-top:1px"></i><small>D${r[0]}</small></div>`).join('')}</div><p class="y1mut" style="margin-top:4px">🟩 รายรับธุรกิจ · 🟥 ค่าแรง+บำรุงฐาน (7 วันล่าสุด)</p>`:'<p class="y1mut" style="margin-top:8px">กราฟจะขึ้นหลังจบวันแรก</p>'}</div>
+  <div class="y1c"><div class="y1row" style="justify-content:space-between"><span class="y1ch">🛡️ เฝ้าธุรกิจ ${gd}/${nb}</span><span class="y1ch">💸 ค่าแรง ฿${fm(M.reduce((a,x)=>a+wage(x),0))}</span><span class="y1ch">🏢 บำรุง ฿${fm(rsum()*25)}</span></div>${nb>gd?'<p style="margin-top:6px;color:#ffb36b">⚠️ คนเฝ้าไม่พอ ธุรกิจเสี่ยงโดนแก๊งเลวบุก</p>':''}</div><div class="y1s">ธุรกิจบังหน้า</div>`+
+  Object.keys(BZ).map(k=>{const b=BZ[k],lv=e.biz[k]|0,c=lv?b[2]*(lv+1):b[2];return `<div class="y1c ${lv?'hl':''}"><div class="bz11"><div class="y1em">${b[0]}</div><div style="flex:1"><h4><span>${b[1]}</span>${lv?`<span class="y1ch">Lv ${lv}/3</span>`:''}</h4><p>${lv?`รายได้ ฿${fm(bInc(k))}/วัน`:`รายได้ ฿${fm(b[3])}/วัน ต่อเลเวล`}</p></div></div>${lv<3?`<div class="y1btn"><button class="${lv?'':'p'}" onclick="Y11.bizBuy('${k}')" ${S.mo<c?'disabled':''}>${lv?'⬆️ ขยาย':'🛒 ซื้อกิจการ'} ฿${fm(c)}</button></div>`:''}</div>`}).join('')}
+ if(t=='ev'){h.un=0;return `<div class="y1c hl"><h4>📰 รายงานแก๊ง</h4><p>เหตุการณ์ในแก๊ง ธุรกิจ สายลับ และสงคราม</p></div>`+(h.ev.length?h.ev.map(v=>`<div class="y1c"><p>${v.ic} <b>วันที่ ${v.d}</b> · ${e2(v.t)}</p></div>`).join(''):'<div class="y1c"><p>ยังไม่มีเหตุการณ์</p></div>')}
+ return ''}
+function openHQ(t){daily0();sheet({ic:'🏴',t:'แก๊ง HQ',sub:'BASE · CREW · WAR · INTEL · MONEY',tabs:[['base','🏢 ฐาน'],['mb','👥 ลูกน้อง'],['war','⚔️ สงคราม'+(W().on?' 🔴':'')],['spy','🕵️ สายลับ'],['eco','💰 การเงิน'],['ev','📰 รายงาน'+(H().un?` (${H().un})`:'')]],draw:hqDraw},t)}
+const daily0=()=>{const y=Yd();if(y.gd==null)y.gd=S.day};
+Y.openHQ=openHQ;
+Y.hqRoom=k=>{SFX('ui');modal(`${RM[k][0]} ${RM[k][1]} · Lv ${rl(k)}`,RM[k][2],[['ปิด']])};
+Y.hqUp=k=>{const c=rcost(k);if(S.mo<c||rl(k)>=5)return;H().tb=tierB()[1];S.mo-=c;H().lv[k]=rl(k)+1;ev(`อัปเกรด${RM[k][1]}เป็น Lv ${rl(k)}`,'🏗️');SFX('up');const t=tierB();if(H().tb!=t[1]){H().tb=t[1];setTimeout(()=>modal(`${t[2]} ฐานทัพยกระดับ!`,`แก๊งของคุณย้ายเข้า <b>${t[1]}</b><br>ชื่อเสียงในย่าน +${rsum()*20}`),300);S.fol=(S.fol|0)+rsum()*20}sv();draw()};
+Y.hqPay=(id,p)=>{const x=mem().find(z=>z.t+z.i==id);if(!x)return;x.o.pay11=p;sv();draw()};
+Y.hqWatch=()=>{const iv=setInterval(()=>{if(!$('md93')){clearInterval(iv);draw()}},250)};
+Y.bizBuy=k=>{const e=E(),lv=e.biz[k]|0,c=lv?BZ[k][2]*(lv+1):BZ[k][2];if(S.mo<c||lv>=3)return;S.mo-=c;e.biz[k]=lv+1;SFX('coin');ev(`${lv?'ขยาย':'ซื้อ'}${BZ[k][1]} (Lv ${lv+1})`,'🏪');sv();draw()};
+Y.warStart=warStart;Y.warTap=allocTap;Y.warFight=warFight;
+/* replace old gang card / launcher */
+Y.homeTiles.splice(1,0,{k:'rival',i:'😈',n:'แก๊งคู่แข่ง',o:()=>Q93.open('r')},{k:'karma',i:'⚖️',n:'คุณธรรม',o:()=>Q93.open('k')});
+Y.homeTiles[0].nb=()=>(H().un|0)+(W().on&&W().fd!=S.day?1:0);
+})();
+</script>
+
+<style>
+#wx11{position:fixed;inset:0;z-index:5;pointer-events:none}
+.rl11{display:flex;gap:11px;align-items:center}
+.rl11 .pt11{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;font-size:30px;position:relative}
+.rl11 .pt11 svg{position:absolute;inset:-4px;width:66px;height:66px;transform:rotate(-90deg)}
+.hp11{color:#ff6b9a;letter-spacing:1px;font-size:12px}
+.vn11{border-radius:16px;overflow:hidden;border:1px solid #ffffff1a;margin-bottom:10px}
+.vn11 .bgx11{height:120px;display:grid;place-items:center;font-size:52px;position:relative}
+.vn11 .bgx11::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#0a1128)}
+.vn11 .txx11{padding:12px 14px;background:#0a1128;font:400 13.5px/1.7 Kanit;color:#e8f1ff}
+.vn11 .txx11 b{color:var(--cc,#ff9fd0)}
+#mg11{position:fixed;inset:0;z-index:480;background:linear-gradient(#081128,#03050c);color:#fff;font-family:Kanit;display:flex;flex-direction:column;touch-action:none;user-select:none}
+#mg11 .tpx11{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 16px 8px;font:700 14px Kanit}
+#mg11 .tpx11 b{font:800 20px 'Chakra Petch'}
+#mg11 .tmx11{height:5px;background:#ffffff14;margin:0 16px;border-radius:4px;overflow:hidden}#mg11 .tmx11 i{display:block;height:100%;background:linear-gradient(90deg,#ffd34d,#ff6b3d);transition:width .2s linear}
+#mg11 .arx11{flex:1;position:relative;overflow:hidden}
+#mg11 .hnx11{text-align:center;font:500 12.5px Kanit;color:#a9bde0;padding:6px 16px}
+.it11{position:absolute;font-size:38px;transition:none;filter:drop-shadow(0 3px 6px #0008)}
+.od11{display:flex;justify-content:center;gap:8px;padding:10px;font-size:30px;background:#ffffff0a;margin:8px 16px;border-radius:14px}
+.od11 span.ok{opacity:.25}
+.ig11{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px}
+.ig11 button{font-size:34px;padding:14px 0;border-radius:16px;border:1px solid #ffffff22;background:#ffffff0c}
+.ig11 button:active{transform:scale(.92);background:#4fc3ff33}
+.rb11{position:relative;height:60px;margin:30px 20px;border-radius:30px;background:#ffffff10;overflow:hidden}
+.rb11 .gzx11{position:absolute;top:0;bottom:0;background:#30d15855;border-left:2px solid #30d158;border-right:2px solid #30d158}
+.rb11 .mkx11{position:absolute;top:4px;bottom:4px;width:10px;border-radius:5px;background:#fff;box-shadow:0 0 14px #fff}
+.pg11{position:relative;width:70px;height:300px;margin:20px auto;border-radius:35px;background:#ffffff10;overflow:hidden;border:2px solid #ffffff22}
+.pg11 i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#30d158,#ffd34d,#ff453a)}
+.pg11 .lnx11{position:absolute;left:0;right:0;height:3px;background:#fff;top:8%}
+.cal11{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.cal11 div{padding:7px 2px;border-radius:10px;background:#ffffff08;text-align:center;font:600 11px Kanit;color:#a9bde0;min-height:52px}
+.cal11 div b{display:block;font:700 13px 'Chakra Petch';color:#fff}.cal11 div.td{background:#1f7aff;color:#fff;box-shadow:0 0 14px #1f7aff88}.cal11 div.ps{opacity:.45}
+.qz11 button{display:block;width:100%;text-align:left;margin:7px 0;padding:12px 14px;border-radius:14px;border:1px solid #ffffff22;background:#ffffff0a;color:#fff;font:500 14px Kanit}
+.qz11 button.ok{background:#30d15833;border-color:#30d158}.qz11 button.no{background:#ff4d6d33;border-color:#ff4d6d}.qz11 button.x{opacity:.3}
+</style>
+<script>
+/* ===== v11.0 LIFE: relationships · part-time jobs · exams · weather & festivals ===== */
+(function(){
+const Y=window.Y11;if(!Y)return;const {SFX,toast,modal,sheet,draw,cl,rnd,pk,BB,rr,sv,e2,fm,hash,cal,isFS,EF}=Y;const $=id=>document.getElementById(id);
+const Yd=()=>Y.Y11();
+const en=()=>isFS()?1:(S.en|0);
+const useEn=(min)=>{if(isFS()){try{Q90.adv(min||120)}catch(e){}return 1}if((S.en|0)<1){toast('⚡ พลังงานไม่พอ — จบวันเพื่อพัก');return 0}S.en--;return 1};
+const stUp=(k,v)=>{S.st=S.st||{};S.st[k]=Math.round(((S.st[k]||0)+v)*100)/100};
+
+/* ================= WEATHER ================= */
+const WT={sun:['☀️','แดดจัด','งานพาร์ทไทม์ +10% · ต่อสู้ปกติ'],cloud:['⛅','มีเมฆ','อากาศสบาย ไม่มีผลพิเศษ'],hot:['🔥','ร้อนจัด','ดาเมจทั้งสองฝ่าย +10%'],rain:['🌧️','ฝนตก','จังหวะสวนแคบลง 15% · ส่งของค่าจ้าง ×1.5'],storm:['⛈️','พายุฝนฟ้าคะนอง','ฟ้าผ่าสุ่มระหว่างต่อสู้ · ส่งของ ×2'],snow:['❄️','หิมะตก','ทุกคนช้าลง จังหวะสวนกว้าง 20% · ดาเมจ −10%'],fog:['🌫️','หมอกหนา','เจตนาศัตรูซ่อนบางเทิร์น · สายลับปลอดภัยขึ้น']};
+const PR={sp:{sun:35,cloud:30,rain:15,fog:12,hot:3,storm:5},su:{hot:28,sun:20,rain:30,storm:16,cloud:6},au:{sun:38,cloud:32,rain:10,fog:15,storm:5},wi:{snow:35,cloud:28,sun:25,fog:12}};
+function wkey(d){d=d||S.day||1;const c=cal(d);let P=Object.assign({},PR[c.season]);if(c.m==3||c.m==4){P.rain+=20;P.storm+=8}
+ if(isFS()){const fr=(d%5)==2;const wet=c.season=='wi'?['snow']:['rain','storm'];Object.keys(P).forEach(k=>{if(fr!=wet.includes(k))P[k]=0})}
+ let t=0;for(const k in P)t+=P[k];let r=hash(d*7+13)*t;for(const k in P){r-=P[k];if(r<=0)return k}return 'cloud'}
+function weather(d){const k=wkey(d),w=WT[k];return {k,i:w[0],n:w[1],fx:w[2],ct:k=='rain'?.85:k=='storm'?.8:k=='snow'?1.2:1}}
+Y.weather=weather;
+
+/* ================= FESTIVALS ================= */
+const FE=[
+ {c:2,i:'🏫',n:'วันเปิดเทอม',d:'ปีการศึกษาใหม่เริ่มต้น ทุกคนตื่นเต้นกับห้องเรียนใหม่',o:[['ทักทายเพื่อนใหม่ทุกคน',{fol:40,st:{CHA:.6}},'ทั้งห้องจำชื่อคุณได้ในวันเดียว'],['นั่งหลังห้องเงียบๆ สังเกตทุกคน',{st:{INT:.6}},'คุณรู้แล้วว่าใครคือตัวปัญหาของห้อง']]},
+ {c:13,i:'🌸',n:'เทศกาลซากุระบาน',d:'ซากุระริมแม่น้ำบานเต็มที่ ทั้งโซลออกมาเดินเล่น',o:[['ชวนคนพิเศษไปเดินชมซากุระ',{rl:10},'กลีบซากุระร่วงลงบนไหล่ บรรยากาศดีจนพูดไม่ออก'],['ไปขายของที่ระลึก',{mo:800},'ขายพวงกุญแจดอกซากุระหมดเกลี้ยง'],['ซ้อมวิ่งริมแม่น้ำ',{st:{AGI:.8}},'อากาศดีที่สุดของปี']]},
+ {c:21,i:'🧒',n:'วันเด็ก',d:'สวนสนุกเต็มไปด้วยเด็กๆ และครอบครัว',o:[['อาสาดูแลเด็กหลงทาง',{j:4,fol:60},'คุณพาเด็กสามคนกลับไปหาพ่อแม่ได้ครบ'],['ไปเล่นสวนสนุกเอง',{mo:-200,st:{CHA:.5}},'รถไฟเหาะทำให้คุณกรีดร้องเสียงดังที่สุดในชีวิต']]},
+ {c:24,i:'🍎',n:'วันครู',d:'นักเรียนทุกห้องเตรียมของขวัญให้ครูประจำชั้น',o:[['เขียนการ์ดขอบคุณจากใจ',{st:{INT:.5},ex:3},'ครูอ่านแล้วยิ้ม "ตั้งใจสอบนะ ครูจะช่วยติวให้"'],['ซื้อดอกคาร์เนชันช่อใหญ่',{mo:-150,fol:30},'ทั้งห้องปรบมือ']]},
+ {c:44,i:'🏖️',n:'ปิดเทอมฤดูร้อน · ทริปทะเลแฮอุนแด',d:'เพื่อนๆ ชวนไปเที่ยวปูซาน แต่มีข่าวว่าแก๊งท้องถิ่นคุมชายหาด',o:[['ไปเที่ยวกับเพื่อนให้สุด',{mo:-500,rl:8,st:{VIT:.6}},'ทริปที่จะจำไปตลอดชีวิต'],['ไปเคลียร์แก๊งคุมหาด',{fight:{n:'หัวโจกคุมหาดแฮอุนแด',p:1.3},fol:200},'นักท่องเที่ยวปรบมือให้ทั้งหาด']]},
+ {c:48,i:'🎆',n:'เทศกาลพลุแม่น้ำฮัน',d:'พลุนับหมื่นลูกจุดขึ้นฟ้าเหนือแม่น้ำฮัน',o:[['ดูพลุกับคนพิเศษ',{rl:12},'เสียงพลุดังจนกลบเสียงหัวใจไม่มิด'],['พาลูกน้องทั้งแก๊งไปปิกนิก',{lo:8,mo:-300},'ลูกน้องทุกคนซึ้งใจ ความภักดี +8']]},
+ {c:67,i:'🌕',n:'ชูซอก',d:'วันหยุดยาวของครอบครัว ญาติๆ มารวมตัวที่บ้าน',o:[['ช่วยแม่ทำซงพยอน',{mo:1500,st:{CHA:.5}},'ญาติๆ ให้เงินขวัญถุงคนละนิดคนละหน่อย'],['ไปไหว้หลุมศพบรรพบุรุษกับพ่อ',{st:{VIT:.5,INT:.5}},'คุณได้ฟังเรื่องเล่าของครอบครัวที่ไม่เคยรู้']]},
+ {c:74,i:'🎪',n:'งานเทศกาลโรงเรียน',d:'ห้องคุณเปิดคาเฟ่ ส่วนชมรมดนตรีมีคอนเสิร์ตปิดงาน',o:[['ขึ้นร้องเพลงบนเวที',{fol:300,st:{CHA:1}},'ทั้งโรงเรียนอัดคลิปลงโซเชียล'],['เป็นพนักงานคาเฟ่',{mo:1200,rl:6},'ร้านของห้องคุณขายดีที่สุดในงาน'],['คุมความปลอดภัยงาน',{fight:{n:'นักเลงต่างโรงเรียนป่วนงาน',p:1.1},j:4},'งานผ่านไปอย่างสงบเพราะคุณ']]},
+ {c:79,i:'🎃',n:'ฮาโลวีนอิแทวอน',d:'ถนนอิแทวอนเต็มไปด้วยคนแต่งคอสตูม',o:[['แต่งคอสตูมฮีโร่ไปเดินงาน',{fol:150},'มีคนขอถ่ายรูปด้วยตลอดทาง'],['ดูแลความปลอดภัยในฝูงชน',{j:5,st:{VIT:.6}},'คุณช่วยกระจายคนออกจากซอยแคบได้ทันเวลา']]},
+ {c:83,i:'🍫',n:'วันเปเปโร',d:'ทุกคนแลกขนมเปเปโรกับคนที่ชอบ',o:[['ให้เปเปโรคนพิเศษ',{rl:10,mo:-50},'เธอยิ้มแล้วหักครึ่งแบ่งให้คุณ'],['แจกให้ทั้งห้อง',{mo:-200,fol:80},'คุณกลายเป็นคนใจดีที่สุดในห้อง']]},
+ {c:95,i:'🎄',n:'คริสต์มาส',d:'หิมะแรกของปีตกลงมาพอดีกับคืนคริสต์มาส',o:[['ใช้เวลากับคนพิเศษ',{rl:14},'คริสต์มาสที่อบอุ่นที่สุด'],['จัดปาร์ตี้ให้แก๊ง',{lo:10,mo:-800},'ลูกน้องทุกคนร้องเพลงคริสต์มาสเพี้ยนๆ'],['บริจาคของให้เด็กกำพร้า',{j:6,mo:-500,fol:100},'ข่าวเรื่องนี้แพร่ไปทั่วกังบุก']]},
+ {c:100,i:'🎍',n:'วันปีใหม่',d:'ดูพระอาทิตย์ขึ้นวันแรกของปีที่ภูเขานัมซาน',o:[['ตั้งเป้าหมายปีนี้: แข็งแกร่งขึ้น',{st:{STR:.8,VIT:.4}},'คุณวิ่งขึ้นเขาไม่หยุดพัก'],['ตั้งเป้าหมายปีนี้: ปกป้องทุกคน',{j:3,st:{CHA:.8}},'ลมหนาวพัดผ่าน แต่ใจคุณอุ่น']]},
+ {c:111,i:'🧧',n:'ซอลลัล (ตรุษเกาหลี)',d:'ไหว้ผู้ใหญ่ในชุดฮันบก แล้วรับเงินแต๊ะเอีย',o:[['ไหว้ทุกคนอย่างสุภาพ',{mo:3000},'ซองแดงเต็มกระเป๋า'],['เล่นยุทโนรีกับญาติ',{st:{INT:.6},mo:1000},'คุณชนะลุงที่ไม่เคยแพ้ใคร']]},
+ {c:113,i:'💝',n:'วาเลนไทน์',d:'โรงเรียนอบอวลไปด้วยช็อกโกแลตและความลับ',o:[['ให้ช็อกโกแลตทำเอง',{rl:15,mo:-100},'หัวใจเต้นแรงกว่าตอนสู้กับบอส'],['ช่วยเพื่อนสารภาพรัก',{fol:60,st:{CHA:.6}},'เพื่อนสำเร็จ! คุณคือคิวปิดแห่งกังบุก']]}
+];
+const festival=d=>{const c=cal(d).c;return FE.find(f=>f.c==c)};Y.festival=festival;Y.FE=FE;
+
+/* ================= EXAMS ================= */
+const EX=[[17,'สอบกลางภาค 1'],[37,'สอบปลายภาค 1'],[76,'สอบกลางภาค 2'],[96,'สอบปลายภาค 2']];
+const exToday=d=>{const c=cal(d).c;const e=EX.find(x=>x[0]==c);return e?e[1]:null};
+const nextEx=()=>{const c=cal().c;for(let i=0;i<=12;i++){const e=EX.find(x=>x[0]==(c+i)%120);if(e)return i==0?e[1]+' วันนี้!':`${e[1]} อีก ${i} วัน`}return null};
+Y.nextExam=nextEx;
+const QB={sci:[['น้ำเดือดที่กี่องศาเซลเซียส (ระดับน้ำทะเล)',['100','90','120','80']],['ดาวเคราะห์ที่ใหญ่ที่สุดในระบบสุริยะ',['ดาวพฤหัสบดี','ดาวเสาร์','โลก','ดาวอังคาร']],['สูตรเคมีของน้ำ',['H₂O','CO₂','O₂','NaCl']],['แรงที่ทำให้ของตกลงพื้น',['แรงโน้มถ่วง','แรงเสียดทาน','แรงแม่เหล็ก','แรงลอยตัว']],['อวัยวะที่สูบฉีดเลือด',['หัวใจ','ปอด','ตับ','ไต']],['พืชสร้างอาหารด้วยกระบวนการใด',['สังเคราะห์ด้วยแสง','หายใจ','ย่อยอาหาร','คายน้ำ']],['หน่วยของแรง',['นิวตัน','จูล','วัตต์','โวลต์']],['แสงเดินทางเร็วประมาณเท่าไร',['300,000 กม./วินาที','3,000 กม./วินาที','30 กม./วินาที','300 กม./ชั่วโมง']]],
+ soc:[['เมืองหลวงของเกาหลีใต้',['โซล','ปูซาน','อินชอน','แทกู']],['แม่น้ำสายหลักที่ไหลผ่านโซล',['แม่น้ำฮัน','แม่น้ำแยงซี','แม่น้ำโขง','แม่น้ำนักดง']],['อักษรเกาหลีเรียกว่าอะไร',['ฮันกึล','คันจิ','ฮิรางานะ','พินอิน']],['ชูซอกคือเทศกาลอะไร',['เทศกาลเก็บเกี่ยว','วันขึ้นปีใหม่','วันเด็ก','วันชาติ']],['ทวีปที่ใหญ่ที่สุด',['เอเชีย','แอฟริกา','ยุโรป','อเมริกาเหนือ']],['เมืองท่าใหญ่ทางใต้ของเกาหลี',['ปูซาน','โซล','แดจอน','กวางจู']]],
+ eng:[['"brave" แปลว่า',['กล้าหาญ','ขี้ขลาด','ฉลาด','เหนื่อย']],['"enemy" แปลว่า',['ศัตรู','เพื่อน','ครู','พี่ชาย']],['"strength" แปลว่า',['ความแข็งแกร่ง','ความเร็ว','ความรู้','ความกลัว']],['"promise" แปลว่า',['สัญญา','โกหก','ลืม','ขอโทษ']],['"victory" แปลว่า',['ชัยชนะ','ความพ่ายแพ้','การเริ่มต้น','ความเงียบ']],['"loyal" แปลว่า',['ซื่อสัตย์/ภักดี','ทรยศ','ขี้เกียจ','ใจร้อน']],['"protect" แปลว่า',['ปกป้อง','โจมตี','หลบหนี','ซ่อน']],['"respect" แปลว่า',['ความเคารพ','ความโกรธ','ความสุข','ความเหงา']]]};
+const SUB={math:['🧮','คณิต'],sci:['🔬','วิทย์'],soc:['🌏','สังคม'],eng:['🔤','อังกฤษ']};
+function mkQ(s){if(s=='math'){const a=2+Math.floor(rnd()*18),b=2+Math.floor(rnd()*12),op=pk(['+','−','×']);const r=op=='+'?a+b:op=='−'?a-b:a*b;const ch=[r,r+pk([1,2,10,-1]),r-pk([2,3,5]),r+pk([4,6,-10])].map(String);return {q:`${a} ${op} ${b} = ?`,a:String(r),c:[...new Set(ch)]}}
+ const it=pk(QB[s]);return {q:it[0],a:it[1][0],c:it[1].slice()}}
+function exStart(){const ex=Yd().ex;const nm=exToday();if(!nm)return;if(ex['d'+S.day])return toast('สอบไปแล้ว');const st=ex.st=ex.st||{};const qs=[];Object.keys(SUB).forEach(s=>{for(let i=0;i<(s=='math'?3:2);i++){const q=mkQ(s);q.s=s;q.c=q.c.sort(()=>rnd()-.5);qs.push(q)}});qs.push(Object.assign(mkQ('math'),{s:'math'}));
+ let i=0,sc=0,tm=null;const run=()=>{if(i>=qs.length)return end();const q=qs[i];const help=(st[q.s]|0)>=3;let hid=null;if(help){const w=q.c.filter(x=>x!=q.a);hid=pk(w)}let left=9;
+  const render2=()=>{const m=$('mg11');if(!m)return;m.innerHTML=`<div class="tpx11"><span>📝 ${nm} · ${SUB[q.s][0]} ${SUB[q.s][1]}</span><b>${i+1}/${qs.length}</b></div><div class="tmx11"><i style="width:${left/9*100}%"></i></div><div style="padding:24px 18px"><div style="font:700 20px Kanit;text-align:center;margin:14px 0 22px">${e2(q.q)}</div><div class="qz11">${q.c.map(c=>`<button class="${c==hid?'x':''}" data-c="${e2(c)}" ${c==hid?'disabled':''}>${e2(c)}</button>`).join('')}</div>${help?'<p class="hnx11">📖 ติวมาแล้ว — ตัดช้อยส์ผิดออกให้ 1 ข้อ</p>':''}</div>`;
+   m.querySelectorAll('.qz11 button').forEach(b=>b.onclick=()=>pick(b.dataset.c))};
+  const pick=c=>{clearInterval(tm);const ok=c==q.a;if(ok){sc++;SFX('coin')}else SFX('miss');const m=$('mg11');m&&m.querySelectorAll('.qz11 button').forEach(b=>{if(b.dataset.c==q.a)b.classList.add('ok');else if(b.dataset.c==c)b.classList.add('no')});i++;setTimeout(run,650)};
+  render2();tm=setInterval(()=>{left--;const t=document.querySelector('#mg11 .tmx11 i');if(t)t.style.width=Math.max(0,left/9*100)+'%';if(left<=3&&left>0)SFX('tick');if(left<=0)pick(null)},1000)};
+ const end=()=>{const pct=Math.round(sc/qs.length*100),g=pct>=90?'A':pct>=75?'B':pct>=60?'C':pct>=45?'D':'F';ex['d'+S.day]=g;ex.h=(ex.h||[]).concat([[S.day,nm,pct,g]]).slice(-12);ex.st={};
+  let rw='';if(g=='A'){S.mo+=5000;stUp('INT',2);S.fol=(S.fol|0)+200;rw='💰 แม่ให้รางวัล ฿5,000 · INT +2 · ผู้ติดตาม +200'}else if(g=='B'){S.mo+=2000;stUp('INT',1);rw='💰 ฿2,000 · INT +1'}else if(g=='C'){stUp('INT',.5);rw='ผ่านไปได้ · INT +0.5'}else if(g=='D'){rw='เกือบตก… แม่เริ่มเป็นห่วง'}else{S.en=Math.max(0,(S.en|0)-2);rw='📉 ต้องเรียนซ่อม! พลังงานวันนี้ −2 · ครูโทรหาแม่'}
+  sv();const m=$('mg11');if(m)m.innerHTML=`<div style="margin:auto;text-align:center;padding:30px"><div style="font:700 13px 'Chakra Petch';letter-spacing:.2em;color:#9fd0ff">${e2(nm)}</div><div style="font:900 96px 'Chakra Petch';color:${g=='A'?'#ffd34d':g=='F'?'#ff4d6d':'#4fc3ff'};text-shadow:0 0 30px currentColor">${g}</div><div style="font:700 18px Kanit">${sc}/${qs.length} ข้อ · ${pct}%</div><p style="color:#cfe0ff;margin:14px 0 22px">${rw}</p><button class="y1b p" style="width:200px" onclick="document.getElementById('mg11').remove();Y11.rr()">กลับ</button></div>`;SFX(g=='A'||g=='B'?'up':g=='F'?'bad':'ui')};
+ document.body.insertAdjacentHTML('beforeend','<div id="mg11"></div>');Y.close&&$('y1sh')&&$('y1sh').remove();run()}
+function study(s){const ex=Yd().ex;if(ex.sd==S.day)return toast('วันนี้ติวไปแล้ว');if(!useEn(120))return;ex.sd=S.day;ex.st=ex.st||{};ex.st[s]=(ex.st[s]|0)+1+(rnd()<EF('INT')/150?1:0);stUp('INT',.2);SFX('up');toast(`📖 ติว${SUB[s][1]} +1 (รวม ${ex.st[s]})`);sv();draw()}
+/* missed exam */
+const missCheck=d0=>{const nm=exToday(d0);const ex=Yd().ex;if(nm&&!ex['d'+d0]){ex['d'+d0]='F';ex.h=(ex.h||[]).concat([[d0,nm,0,'ขาดสอบ']]).slice(-12);ex.st={};setTimeout(()=>modal('📉 ขาดสอบ!',`คุณไม่ได้เข้า${nm}<br>ได้เกรด F · ครูโทรหาแม่แล้ว…`),1500)}};
+
+/* ================= RELATIONSHIPS ================= */
+const RC={
+ yuri:{i:'👧',n:'ยูริ',c:'#ff9fd0',ty:'r',bg:'linear-gradient(#ffc6dc,#7a3a6a)',d:'เพื่อนร่วมห้องหัวไว ชอบอ่านหนังสือในห้องสมุด',lk:['book','choco'],pk:'สอบ: ตัดช้อยส์ผิดเพิ่ม',
+  E:[['ห้องสมุดหลังเลิกเรียน','ยูริเงยหน้าจากหนังสือ "นายมาห้องสมุดด้วยเหรอ… แปลกจัง"',[['"มาหาเธอนั่นแหละ"',6,'หน้าเธอแดงขึ้นนิดนึง แล้วก้มหน้าอ่านต่อ'],['"มาติวหนังสือน่ะ"',4,'"งั้นนั่งตรงนี้สิ ฉันช่วยติวให้"']]],['ฝนตกหน้าโรงเรียน','ยูริลืมร่ม ยืนมองฝนอยู่หน้าประตู',[['แบ่งร่มเดินไปส่งบ้าน',8,'ไหล่ของคุณเปียกครึ่งซีก แต่ไม่รู้สึกหนาวเลย'],['ยื่นร่มให้แล้ววิ่งฝ่าฝน',6,'"บ้าเหรอ!" เธอตะโกนตามหลัง แต่ยิ้มอยู่']]],['คืนก่อนสอบ','ยูริโทรมา "ฉันกลัวสอบพรุ่งนี้… คุยด้วยหน่อยได้ไหม"',[['คุยจนเธอหลับไป',8,'เช้าวันต่อมาเธอส่งข้อความว่า "ขอบคุณนะ"'],['ติวโจทย์ด้วยกันทางโทรศัพท์',6,'คุณสองคนทำโจทย์จนตีสอง']]],['หลังคาโรงเรียน','ยูริยื่นจดหมายให้ "อ่านตอนอยู่คนเดียวนะ"',[['เปิดอ่านต่อหน้าเธอ',10,'"บอกให้อ่านคนเดียวไง!" — แต่คำตอบของคุณทำให้เธอยิ้มทั้งน้ำตา'],['เก็บไว้แล้วตอบด้วยจดหมาย',10,'วันต่อมามีจดหมายตอบกลับวางบนโต๊ะคุณ']]]]},
+ zoe:{i:'🎤',n:'โซอี้ พัค',c:'#ffd34d',ty:'r',bg:'linear-gradient(#ffe08a,#7a4a10)',d:'เด็กฝึกไอดอล ร่าเริงแต่แบกความกดดันไว้เงียบๆ',lk:['flower','phone'],pk:'ผู้ติดตาม +30/วัน',
+  E:[['ห้องซ้อมเต้น','โซอี้ซ้อมเต้นคนเดียวจนดึก ขาสั่นจนจะล้ม',[['ส่งน้ำกับผ้าเย็นให้',6,'"นายนี่ใจดีกว่าหน้าตาอีกนะ"'],['ซ้อมเต้นตามเธอ (แบบเละๆ)',8,'เธอหัวเราะจนน้ำตาไหล ความเครียดหายไปหมด']]],['แอนตี้แฟนในคอมเมนต์','มีคนรุมด่าโซอี้ในโซเชียล เธอนั่งเงียบอยู่หลังห้อง',[['บอกว่า "เธอเก่งที่สุดที่ฉันรู้จัก"',8,'เธอยิ้มเป็นครั้งแรกในวันนั้น'],['ไปตามหาคนโพสต์',5,'"ไม่ต้องหรอก… แค่นายอยู่ตรงนี้ก็พอ"']]],['วันออดิชัน','โซอี้ตื่นเต้นจนมือเย็น "ถ้าไม่ผ่านจะทำยังไง"',[['จับมือแล้วบอกว่าจะรออยู่หน้าห้อง',10,'เธอผ่านออดิชัน! คนแรกที่เธอวิ่งมากอดคือคุณ'],['ให้กำลังใจผ่านข้อความ',5,'"ขอบคุณนะ ฉันจะทำให้ดีที่สุด"']]],['เวทีแรก','หลังคอนเสิร์ตแรก โซอี้เดินมาหาคุณหลังเวที',[['"เธอเปล่งประกายที่สุดในโลก"',10,'"ทุกเพลงวันนี้ ฉันร้องให้นายฟังคนเดียว"'],['มอบดอกไม้แล้วยิ้ม',8,'เธอกอดช่อดอกไม้ไว้แน่นตลอดทางกลับบ้าน']]]]},
+ mira:{i:'🎭',n:'มีรา คิม',c:'#b27cff',ty:'r',bg:'linear-gradient(#d6b8ff,#3a1a6a)',d:'ประธานชมรมการแสดง ดูเข้มแข็งแต่ขี้เหงา',lk:['book','flower'],pk:'CHA +0.1/วัน',
+  E:[['ชมรมการแสดงขาดคน','มีรายื่นบทละครให้ "นายต้องเล่นบทอัศวิน ไม่มีข้อแม้"',[['รับบทอย่างเต็มใจ',8,'คุณจำบทได้ทั้งหมดในคืนเดียว'],['ต่อรองขอเล่นบทตัวร้าย',5,'"ก็ได้… หน้านายเหมาะกับตัวร้ายจริงๆ"']]],['ซ้อมละครดึก','ไฟในห้องชมรมดับ มีราเกาะแขนคุณแน่น',[['"ไม่ต้องกลัว ฉันอยู่นี่"',8,'"ใ-ใครกลัวกัน!" แต่เธอไม่ยอมปล่อยแขน'],['เปิดไฟฉายมือถือ',5,'"…ขอบใจ"']]],['คืนแสดงจริง','นักแสดงนำป่วยกะทันหัน มีราต้องเล่นแทน และเธอตัวสั่น',[['ขึ้นเวทีไปเล่นคู่กับเธอ',10,'ละครจบด้วยเสียงปรบมือยืนขึ้นทั้งหอประชุม'],['ยืนให้กำลังใจข้างเวที',6,'ทุกครั้งที่เธอหันมา คุณพยักหน้าให้']]],['หลังม่าน','มีราถอดหน้ากากละคร "บทจริงของฉัน… ไม่อยากเล่นคนเดียวแล้ว"',[['"งั้นเล่นด้วยกันตลอดไป"',10,'ม่านปิดลง แต่เรื่องของเราเพิ่งเริ่ม'],['จับมือเธอเงียบๆ',9,'บางครั้งความเงียบก็ตอบทุกอย่าง']]]]},
+ jae:{i:'🧒',n:'แจฮยอน',c:'#4fc3ff',ty:'f',bg:'linear-gradient(#9fdcff,#1a3a6a)',d:'เพื่อนสนิทตั้งแต่เด็ก ขี้กลัวแต่ไม่เคยทิ้งเพื่อน',lk:['chicken','phone'],pk:'ช่วยในศึก: ฟื้น HP เมื่อใกล้แพ้ (วันละครั้ง)',
+  E:[['ร้านเกมเก่า','แจฮยอนชวนเล่นเกมต่อสู้ที่เคยเล่นตอนเด็ก',[['เล่นจนร้านปิด',6,'"เหมือนตอนเด็กเลยเนอะ"'],['ปล่อยให้เขาชนะ',4,'"นายแกล้งแพ้ใช่ไหม!"']]],['โดนรีดไถอีกแล้ว','แจฮยอนโดนรุ่นพี่รีดไถ แต่ไม่กล้าบอกคุณ',[['ไปจัดการรุ่นพี่ให้',6,'"ขอบใจนะ… แต่ครั้งหน้าฉันจะสู้เอง"'],['สอนเขาสู้เอง',9,'หนึ่งเดือนต่อมา แจฮยอนยืนหยัดได้ด้วยตัวเอง']]],['ความลับของแจ','"ฉันอิจฉานายมาตลอด… นายเก่งขึ้นทุกวัน แต่ฉันยังเหมือนเดิม"',[['"นายคือเหตุผลที่ฉันเก่งขึ้น"',10,'แจฮยอนร้องไห้ แล้วหัวเราะ'],['ชวนมาซ้อมด้วยกันทุกเช้า',8,'นาฬิกาปลุกตีห้าของสองคนดังพร้อมกัน']]],['สัญญาลูกผู้ชาย','"ไม่ว่าจะเกิดอะไรขึ้น ฉันอยู่ข้างนาย"',[['ชนกำปั้นกัน',10,'เพื่อนตาย — คำนี้ไม่ต้องพูดออกมา'],['กอดคอแล้วเดินกลับบ้าน',10,'ถนนกังบุกยามเย็นสวยกว่าทุกวัน']]]]},
+ zack:{i:'🥊',n:'แซค ลี',c:'#ff453a',ty:'f',bg:'linear-gradient(#ff9a8a,#6a1a1a)',d:'นักมวยหัวร้อน คู่ปรับที่กลายเป็นเพื่อน',lk:['chicken','gloves'],pk:'ฝึก STR ได้เพิ่ม',
+  E:[['ท้ากันที่ยิม','แซคโยนนวมมาให้ "สามยก ใครล้มก่อนเลี้ยงข้าว"',[['ชกเต็มที่',6,'เสมอกัน — คุณเลี้ยงข้าวคนละครึ่ง'],['ขอให้สอนฟุตเวิร์ก',8,'"…ก็ได้ แต่อย่าบอกใครว่าฉันสอน"']]],['แซคแพ้แข่ง','แซคนั่งเงียบอยู่ในห้องแต่งตัวหลังแพ้น็อก',[['นั่งข้างๆ เงียบๆ',7,'"…ขอบใจที่ไม่พูดอะไร"'],['"ลุกขึ้น เราไปซ้อมกัน"',8,'แซคยิ้มมุมปาก แล้วหยิบนวมขึ้นมา']]],['ศึกล้างตา','คู่ปรับเก่าของแซคยกพวกมาดัก',[['ยืนหลังชนหลังกับแซค',10,'สองต่อสิบ — แต่คนที่ยืนอยู่สุดท้ายคือพวกคุณ'],['พาแซคหนีออกมาก่อน',5,'"นายนี่มันขี้ขลาด… แต่ฉลาด"']]],['คู่ปรับตลอดกาล','"ฉันจะชนะนายให้ได้สักวัน จนกว่าจะถึงวันนั้น… ห้ามแพ้ใครนะ"',[['"สัญญา"',10,'ไม่มีอะไรจะผูกพันได้มากกว่าคู่ปรับ'],['ชกไหล่เขาเบาๆ',10,'เขาชกคืน — แรงกว่า']]]]},
+ duke:{i:'🍙',n:'ดยุค พยอน',c:'#30d158',ty:'f',bg:'linear-gradient(#a8f0b8,#1a5a2a)',d:'เพื่อนตัวกลมสุดฮา ทำอาหารเก่งที่สุดในห้อง',lk:['chicken','choco'],pk:'ความอิ่มไม่ลดวันละครั้ง',
+  E:[['กล่องข้าวของดยุค','ดยุคแบ่งข้าวกล่องให้ "ลองชิมซิ แม่ฉันทำ"',[['ชมว่าอร่อยที่สุดในโลก',6,'"งั้นพรุ่งนี้ฉันทำมาให้อีก!"'],['แลกกับขนมของคุณ',5,'การค้าขายที่ยุติธรรมที่สุดในกังบุก']]],['ดยุคโดนล้อเรื่องรูปร่าง','เด็กห้องอื่นล้อดยุคกลางโรงอาหาร',[['ยืนข้างดยุคแล้วจ้องกลับ',8,'ทั้งโรงอาหารเงียบกริบ'],['ชวนดยุคไปกินที่อื่น',5,'"ไม่เป็นไรหรอก ฉันชินแล้ว" — แต่เขาดูดีใจ']]],['ความฝันของดยุค','"ฉันอยากเปิดร้านอาหารของตัวเอง… แต่ใครจะมากิน"',[['"ฉันเป็นลูกค้าคนแรก"',10,'ดยุคจดเมนูแรกลงสมุดทันที'],['ช่วยวางแผนร้านด้วยกัน',8,'ร่างแผนธุรกิจบนกระดาษเช็ดปาก']]],['ร้านในฝัน','ดยุคเปิดแผงขายอาหารในตลาด ป้ายร้านมีชื่อคุณอยู่ด้วย',[['ช่วยขายจนหมดเกลี้ยง',10,'"ร้านนี้เป็นของเราสองคน"'],['พาลูกน้องทั้งแก๊งมาอุดหนุน',9,'คิวยาวถึงหัวตลาด']]]]}
+};
+const GF={choco:['🍫','ช็อกโกแลต',60],flower:['💐','ช่อดอกไม้',150],book:['📚','นิยายเล่มใหม่',200],chicken:['🍗','ไก่ทอดชุดใหญ่',180],phone:['🎧','หูฟังไร้สาย',700],gloves:['🥊','นวมคู่ใหม่',500]};
+const R=k=>{const r=Yd().rl;r[k]=r[k]||{a:0,e:0,t:0};return r[k]};
+const stg=k=>{const c=RC[k],a=R(k).a,p=Yd().rl.__p;if(c.ty=='r'){if(p==k&&a>=100)return '💕 แฟน';return a>=75?'คนพิเศษ':a>=50?'คนสนิท':a>=25?'เพื่อน':a>=10?'คนรู้จัก':'คนแปลกหน้า'}return a>=100?'🤝 เพื่อนตาย':a>=75?'เพื่อนซี้':a>=50?'เพื่อนสนิท':a>=25?'เพื่อน':a>=10?'คนรู้จัก':'คนแปลกหน้า'};
+const cap=k=>{const c=RC[k],p=Yd().rl.__p;if(c.ty=='r'&&p&&p!=k)return 70;return 100};
+function addA(k,v,silent){const r=R(k);const o=r.a;r.a=cl(r.a+v,0,cap(k));if(!silent&&v>0)SFX('heart');const nx=[25,50,75,100][r.e];if(nx&&o<nx&&r.a>=nx)setTimeout(()=>heart(k),silent?1200:500);sv()}
+Y.addA=addA;
+function heart(k){const c=RC[k],r=R(k),ev=c.E[r.e];if(!ev)return;sheet({ic:c.i,t:c.n,sub:'HEART EVENT '+(r.e+1)+'/4',tabs:[['h','💗']],draw:()=>`<div class="vn11" style="--cc:${c.c}"><div class="bgx11" style="background:${c.bg}">${c.i}</div><div class="txx11"><div class="y1s" style="margin:0 0 6px;color:${c.c}">${e2(ev[0])}</div>${e2(ev[1])}</div></div>${ev[2].map((o,i)=>`<button class="y1b" style="display:block;width:100%;margin:8px 0;text-align:left" onclick="Y11.heartPick('${k}',${i})">${e2(o[0])}</button>`).join('')}`},'h')}
+Y.heartPick=(k,i)=>{const c=RC[k],r=R(k),o=c.E[r.e][2][i];r.e++;R(k).a=cl(R(k).a+o[1]*.5,0,cap(k));SFX('heart');sv();
+ if(r.e>=4&&c.ty=='r'&&!Yd().rl.__p){draw();modal(`${c.i} คำสารภาพ`,`<i>${e2(o[2])}</i><br><br>${c.n} มองหน้าคุณนิ่งๆ… ถึงเวลาต้องบอกความรู้สึกแล้ว<br><small>ถ้าคบกัน ความสัมพันธ์โรแมนติกกับคนอื่นจะไปได้ไม่เกิน "คนพิเศษ"</small>`,[['💕 "เป็นแฟนกันนะ"',()=>{Yd().rl.__p=k;R(k).a=100;sv();SFX('up');modal('💕','<b>'+c.n+'</b> พยักหน้าเขินๆ<br>"…อื้อ"<br><br>🎁 ปลดล็อกความสามารถ: '+c.pk);Y.openRel()},'p'],['🤝 "ขอเป็นเพื่อนที่ดีต่อไป"',()=>{Y.openRel()}]])}
+ else{modal(c.i+' '+c.n,`<i>${e2(o[2])}</i>${r.e>=4?`<br><br>🎁 ปลดล็อก: <b>${c.pk}</b>`:''}`,[['💗',()=>Y.openRel(),'p']])}};
+function talk(k){const r=R(k);if(r.t==S.day)return toast('วันนี้คุยแล้ว');r.t=S.day;const v=2+Math.round(rnd()*2+EF('CHA')/80);addA(k,v);toast(`${RC[k].i} ${pk(['หัวเราะกับมุกของคุณ','เล่าเรื่องวันนี้ให้ฟัง','ส่งสติกเกอร์น่ารักกลับมา','ชวนคุยจนลืมเวลา'])} +${v}`);draw()}
+function gift(k,g){const G=GF[g];if(S.mo<G[2])return toast('เงินไม่พอ');const r=R(k);if(r.g==S.day)return toast('ให้ของได้วันละครั้ง');S.mo-=G[2];r.g=S.day;const lk=RC[k].lk.includes(g),v=lk?10:4;addA(k,v);toast(`${G[0]} ${lk?'ชอบมาก!':'ขอบใจนะ'} +${v}`);draw()}
+function hang(k,p){const P=HG[p];if(S.mo<P[2])return toast('เงินไม่พอ');const r=R(k);if(r.h==S.day)return toast('วันนี้ไปเที่ยวแล้ว');if(!useEn(180))return;S.mo-=P[2];r.h=S.day;const w=weather();let v=6+Math.round(rnd()*6);if(p=='river'&&(w.k=='rain'||w.k=='storm'))v=3;if(festival())v+=4;addA(k,v);modal(`${P[0]} ${P[1]}`,`${RC[k].i} ${RC[k].n} — ${pk(P[3])}<br><b style="color:#ff9fd0">💗 +${v}</b>${p=='river'&&v==3?'<br><small>ฝนตก… บรรยากาศไม่ค่อยดี</small>':''}`,[['💗',()=>draw(),'p']])}
+const HG={park:['🎢','สวนสนุกล็อตเต้เวิลด์',500,['กรี๊ดบนรถไฟเหาะด้วยกันจนเสียงแหบ','ถ่ายรูปคู่ใส่ที่คาดผมหูกระต่าย']],kara:['🎤','คาราโอเกะ',200,['ร้องเพลงคู่ผิดคีย์ทั้งเพลงแต่สนุกที่สุด','แย่งไมค์กันจนหมดชั่วโมง']],river:['🌊','ปิกนิกริมแม่น้ำฮัน',0,['นั่งดูพระอาทิตย์ตกกินราเมนจากร้านสะดวกซื้อ','ปั่นจักรยานเลียบแม่น้ำจนค่ำ']],ramen:['🍜','ร้านราเมนลับ',120,['แข่งกินเผ็ดจนน้ำตาไหลทั้งคู่','คุยกันจนร้านจะปิด']]};
+function relDraw(t){const p=Yd().rl.__p;if(t=='list')return `<div class="y1c hl"><p>💬 คุยวันละครั้ง · 🎁 ให้ของที่ชอบได้ค่าความสัมพันธ์มากกว่า · 🎬 ชวนเที่ยวใช้พลังงาน · ครบ 25/50/75/100 มี <b>Heart Event</b> · ครบ 4 อีเวนต์ปลดล็อกความสามารถพิเศษ</p></div>`+Object.keys(RC).map(k=>{const c=RC[k],r=R(k),a=Math.round(r.a),C=2*Math.PI*30;
+  return `<div class="y1c ${p==k?'hl':''}"><div class="rl11"><div class="pt11" style="background:${c.bg}">${c.i}<svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="30" fill="none" stroke="#ffffff18" stroke-width="4"/><circle cx="33" cy="33" r="30" fill="none" stroke="${c.c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*a/100} ${C}"/></svg></div><div style="flex:1"><h4 style="margin:0"><span>${c.n}</span><span class="y1ch" style="color:${c.c}">${c.ty=='r'?'💗':'🤝'} ${stg(k)}</span></h4><p>${c.d}</p><div class="hp11">${'♥'.repeat(r.e)}${'♡'.repeat(4-r.e)} <span class="y1mut">${a}/100${cap(k)<100?' (สูงสุด 70)':''}</span></div></div></div>
+  <div class="y1btn"><button onclick="Y11.rel.talk('${k}')" ${r.t==S.day?'disabled':''}>💬 คุย</button><button onclick="Y11.relSel='${k}';Y11.tab('gift')">🎁 ให้ของ</button><button class="p" onclick="Y11.relSel='${k}';Y11.tab('go')">🎬 ชวนเที่ยว</button></div>${r.e>=4?`<p class="y1mut" style="margin-top:6px">🎁 ${c.pk}</p>`:''}</div>`}).join('');
+ const k=Y.relSel||'yuri',c=RC[k];
+ if(t=='gift')return `<div class="y1c hl"><div class="rl11"><div class="pt11" style="background:${c.bg}">${c.i}</div><div><b>${c.n}</b><p>ชอบ: ${c.lk.map(g=>GF[g][0]+' '+GF[g][1]).join(', ')}</p></div></div></div>${Object.keys(GF).map(g=>`<div class="y1c"><div class="y1row" style="justify-content:space-between"><span style="font-size:26px">${GF[g][0]}</span><b style="flex:1">${GF[g][1]}${c.lk.includes(g)?' 💗':''}</b><button class="y1b p" style="flex:0 0 auto" onclick="Y11.rel.gift('${k}','${g}')" ${S.mo<GF[g][2]||R(k).g==S.day?'disabled':''}>฿${GF[g][2]}</button></div></div>`).join('')}`;
+ if(t=='go'){const w=weather();return `<div class="y1c hl"><div class="rl11"><div class="pt11" style="background:${c.bg}">${c.i}</div><div><b>ชวน ${c.n} ไปเที่ยว</b><p>${w.i} วันนี้${w.n}${festival()?' · 🎉 วันเทศกาล โบนัส +4':''} · ใช้พลังงาน 1${isFS()?' (3 ชม.)':''}</p></div></div></div>${Object.keys(HG).map(p=>`<div class="y1c"><div class="y1row"><span style="font-size:28px">${HG[p][0]}</span><b style="flex:1">${HG[p][1]}</b><button class="y1b p" style="flex:0 0 auto" onclick="Y11.rel.hang('${k}','${p}')" ${S.mo<HG[p][2]||R(k).h==S.day?'disabled':''}>${HG[p][2]?'฿'+HG[p][2]:'ฟรี'}</button></div></div>`).join('')}`}
+ return ''}
+Y.rel={talk,gift,hang};
+Y.openRel=t=>sheet({ic:'💗',t:'ความสัมพันธ์',sub:'FRIENDS · ROMANCE',tabs:[['list','👥 ทุกคน'],['gift','🎁 ให้ของ'],['go','🎬 ชวนเที่ยว']],draw:relDraw},t);
+/* perks */
+const perk=k=>R(k).e>=4;
+const relDaily=()=>{if(perk('zoe'))S.fol=(S.fol|0)+30;if(perk('mira'))stUp('CHA',.1);if(perk('zack'))stUp('STR',.05);Object.keys(RC).forEach(k=>{const r=R(k);if(r.a>20&&r.t!=S.day-1&&r.h!=S.day-1&&rnd()<.3)r.a=Math.max(0,r.a-1)})};
+/* jae assist in fights */
+setInterval(()=>{try{const b=BB();if(!b||b.done||!b.e||!perk('jae'))return;if(b.hp>0&&b.hp<b.mh*.25&&!b.ja11&&Yd().rl.ja!=S.day){b.ja11=1;Yd().rl.ja=S.day;const h=Math.round(b.mh*.3);b.hp+=h;b.h93=b.hp;b.t.unshift(`🧒 แจฮยอนวิ่งเข้ามาช่วย! "อย่ายอมแพ้!" HP +${h}`);SFX('heart');rr()}}catch(e){}},700);
+
+/* ================= PART-TIME JOBS ================= */
+const JB={conv:['🏪','ร้านสะดวกซื้อ','สแกนเฉพาะสินค้าที่ลูกค้าสั่ง',90,['INT',.3],['CHA',.2]],ramen:['🍜','ร้านราเมน','ทำชามตามออเดอร์ให้ถูกลำดับ',110,['AGI',.3],['INT',.15]],box:['📦','ขนของโกดัง','ยกลังตามจังหวะ',120,['STR',.35],['VIT',.2]],deliv:['🛵','ไรเดอร์ส่งของ','หลบรถ เก็บกล่อง',130,['AGI',.35],['VIT',.15]],build:['🏗️','ไซต์ก่อสร้าง','ตอกเสาเข็มให้แรงที่สุด',150,['STR',.3],['VIT',.35]]};
+const JR=k=>{const j=Yd().job;j[k]=j[k]||{n:0,b:0};return j[k]};
+const jrank=k=>Math.min(5,Math.floor(JR(k).n/4));
+function jobStart(k){if(Yd().job.d==S.day&&(Yd().job.c|0)>=2)return toast('วันนี้ทำงานครบ 2 กะแล้ว');if(!useEn(240))return;const j=Yd().job;if(j.d!=S.day){j.d=S.day;j.c=0}j.c++;sv();$('y1sh')&&$('y1sh').remove();
+ document.body.insertAdjacentHTML('beforeend',`<div id="mg11"><div class="tpx11"><span>${JB[k][0]} ${JB[k][1]}</span><b id="mgs">0</b></div><div class="tmx11"><i id="mgt" style="width:100%"></i></div><div class="hnx11">${JB[k][2]}</div><div class="arx11" id="mga"></div></div>`);
+ ({conv:mgConv,ramen:mgRamen,box:mgBox,deliv:mgDeliv,build:mgBuild})[k](sc=>jobEnd(k,sc))}
+function jobEnd(k,pct){const J=JB[k],w=weather();pct=cl(pct,0,100);let mul=1+jrank(k)*.12;if(w.k=='sun')mul*=1.1;if(k=='deliv'&&w.k=='rain')mul*=1.5;if(k=='deliv'&&w.k=='storm')mul*=2;const pay=Math.round(J[3]*4*(.4+pct/100)*mul);
+ S.mo+=pay;stUp(J[4][0],J[4][1]*(.5+pct/100));stUp(J[5][0],J[5][1]*(.5+pct/100));const r=JR(k);const o=jrank(k);r.n++;r.b=Math.max(r.b|0,Math.round(pct));const up=jrank(k)>o;sv();SFX(pct>=70?'up':'coin');
+ const m=$('mg11');if(m)m.innerHTML=`<div style="margin:auto;text-align:center;padding:30px"><div style="font-size:60px">${J[0]}</div><div style="font:700 13px 'Chakra Petch';letter-spacing:.18em;color:#9fd0ff">SHIFT COMPLETE</div><div style="font:900 54px 'Chakra Petch';color:${pct>=80?'#ffd34d':'#4fc3ff'}">${Math.round(pct)}%</div><p style="font:600 16px Kanit">💰 ค่าจ้าง ฿${fm(pay)}${mul>1.01?` <small style="color:#ffd34d">(×${mul.toFixed(2)})</small>`:''}</p><p style="color:#a9bde0">${J[4][0]} ↑ · ${J[5][0]} ↑${up?`<br><b style="color:#ffd34d">⭐ เลื่อนตำแหน่งเป็นระดับ ${jrank(k)}! ค่าจ้าง +12%</b>`:''}</p><button class="y1b p" style="width:200px;margin-top:14px" onclick="document.getElementById('mg11').remove();Y11.openJobs()">กลับ</button></div>`}
+const tmr=(sec,tick,done)=>{const t0=performance.now();const iv=setInterval(()=>{const e=(performance.now()-t0)/1000,l=Math.max(0,1-e/sec);const b=$('mgt');if(b)b.style.width=l*100+'%';if(tick)tick(e);if(l<=0){clearInterval(iv);done()}if(!$('mg11'))clearInterval(iv)},100);return iv};
+const setS=v=>{const s=$('mgs');if(s)s.textContent=v};
+function mgConv(fin){const a=$('mga'),IT=['🥤','🍙','🍜','🍫','🧃','🍞','🥛','🍪','🍌'],ord=[];while(ord.length<4){const x=pk(IT);if(!ord.includes(x))ord.push(x)}let sc=0,ok=0,bad=0,left=ord.slice();
+ a.insertAdjacentHTML('beforebegin',`<div class="od11" id="od11">${ord.map(o=>`<span>${o}</span>`).join('')}</div>`);const W=a.clientWidth,Hh=a.clientHeight;const L=[];
+ const spawn=()=>{const e=document.createElement('div');e.className='it11';const want=rnd()<.45&&left.length;e.textContent=want?pk(left):pk(IT);e.style.left=(10+rnd()*(W-60))+'px';e.style.top='-50px';a.appendChild(e);const o={e,y:-50,v:1.6+rnd()*1.6+sc*.03};L.push(o);
+  e.onpointerdown=ev=>{ev.preventDefault();if(o.d)return;o.d=1;const it=e.textContent,i=left.indexOf(it);if(i>=0){left.splice(i,1);ok++;sc+=10;SFX('coin');e.style.transform='scale(1.5)';const sp=[...document.querySelectorAll('#od11 span')].find(s=>s.textContent==it&&!s.classList.contains('ok'));if(sp)sp.classList.add('ok');if(!left.length){sc+=20;left=ord.slice();document.querySelectorAll('#od11 span').forEach(s=>s.classList.remove('ok'));toast('✅ ครบออเดอร์!')}}else{bad++;sc=Math.max(0,sc-5);SFX('miss');e.style.filter='grayscale(1)'}setS(sc);setTimeout(()=>e.remove(),150)}};
+ const iv=setInterval(spawn,520);let raf;const loop=()=>{L.forEach(o=>{if(o.d)return;o.y+=o.v;o.e.style.transform=`translateY(${o.y+50}px)`;if(o.y>Hh){o.d=1;o.e.remove()}});raf=requestAnimationFrame(loop)};loop();
+ tmr(22,null,()=>{clearInterval(iv);cancelAnimationFrame(raf);fin(Math.min(100,sc/1.6))})}
+function mgRamen(fin){const a=$('mga'),IG=['🍜','🥚','🥩','🌿','🌶️','🍥'];let sc=0,ord=[],pos=0,bowls=0;
+ const nw=()=>{ord=[];const n=3+Math.min(2,Math.floor(bowls/3));for(let i=0;i<n;i++)ord.push(pk(IG));pos=0;show()};
+ const show=()=>{a.innerHTML=`<div class="od11">${ord.map((o,i)=>`<span class="${i<pos?'ok':''}">${o}</span>`).join('')}</div><div class="hnx11">ใส่ตามลำดับซ้าย → ขวา · ชามที่ ${bowls+1}</div><div class="ig11">${IG.map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div>`;a.querySelectorAll('.ig11 button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();tap(b.dataset.g)})};
+ const tap=g=>{if(g==ord[pos]){pos++;SFX('tick');if(pos>=ord.length){bowls++;sc+=ord.length*5;SFX('coin');setS(sc);nw();return}show()}else{SFX('miss');sc=Math.max(0,sc-3);setS(sc);pos=0;show()}};nw();
+ tmr(25,null,()=>fin(Math.min(100,sc/1.4)))}
+function mgBox(fin){const a=$('mga');a.innerHTML=`<div style="text-align:center;font-size:64px;margin-top:30px" id="bx11">📦</div><div class="rb11"><div class="gzx11" id="gz11"></div><div class="mkx11" id="mk11"></div></div><div class="hnx11">แตะที่ไหนก็ได้เมื่อแถบขาวอยู่ในโซนเขียว · <b id="cb11">คอมโบ 0</b></div>`;
+ let x=0,v=1.4,sc=0,cb=0,n=0,gz=[35,25],raf;const G=$('gz11'),M=$('mk11');const setG=()=>{gz=[10+rnd()*60,Math.max(9,22-n*.6)];G.style.left=gz[0]+'%';G.style.width=gz[1]+'%'};setG();
+ const loop=()=>{x+=v;if(x>=98||x<=0)v=-v;M.style.left=x+'%';raf=requestAnimationFrame(loop)};loop();
+ a.onpointerdown=e=>{e.preventDefault();n++;const hit=x>=gz[0]-1&&x<=gz[0]+gz[1]+1;if(hit){cb++;sc+=6+cb;SFX('punch');$('bx11').style.transform='translateY(-20px) scale(1.1)';setTimeout(()=>{const b=$('bx11');if(b)b.style.transform=''},120)}else{cb=0;SFX('miss')}const c=$('cb11');if(c)c.textContent='คอมโบ '+cb;setS(sc);v=(v>0?1:-1)*(1.4+n*.08);setG();if(n>=16){cancelAnimationFrame(raf);a.onpointerdown=null;setTimeout(()=>fin(Math.min(100,sc/2.6)),300)}};
+ tmr(30,null,()=>{cancelAnimationFrame(raf);if(n<16)fin(Math.min(100,sc/2.6))})}
+function mgDeliv(fin){const a=$('mga');a.innerHTML='<canvas id="dv11" style="width:100%;height:100%;display:block"></canvas>';const cv=$('dv11'),D=Math.min(2,devicePixelRatio||1),W=a.clientWidth,H=a.clientHeight;cv.width=W*D;cv.height=H*D;const x=cv.getContext('2d');x.scale(D,D);
+ let ln=1,sc=0,hp=3,ob=[],sp=4,raf,t0=performance.now(),end=0;const lx=i=>W*(.2+i*.3);const w=weather();
+ a.onpointerdown=e=>{e.preventDefault();const r=a.getBoundingClientRect();ln=e.clientX-r.left<W/2?Math.max(0,ln-1):Math.min(2,ln+1);SFX('tick')};
+ const loop=()=>{if(end)return;const t=(performance.now()-t0)/1000;sp=4+t*.18;if(rnd()<.035+t*.0015){const b=rnd()<.35;ob.push({l:Math.floor(rnd()*3),y:-60,k:b?'b':'c',e:b?'📦':pk(['🚗','🚕','🚙','🚚'])})};
+  x.fillStyle='#1a1f2b';x.fillRect(0,0,W,H);x.strokeStyle='#ffffff33';x.setLineDash([20,20]);x.lineDashOffset=-t*sp*60;[1,2].forEach(i=>{x.beginPath();x.moveTo(W*(.05+i*.3),0);x.lineTo(W*(.05+i*.3),H);x.stroke()});x.setLineDash([]);
+  if(w.k=='rain'||w.k=='storm'){x.strokeStyle='#9fd0ff55';for(let i=0;i<30;i++){const rx=(i*97+t*300)%W,ry=(i*53+t*900)%H;x.beginPath();x.moveTo(rx,ry);x.lineTo(rx-3,ry+14);x.stroke()}}
+  x.font='40px serif';x.textAlign='center';ob.forEach(o=>{o.y+=sp;x.fillText(o.e,lx(o.l),o.y);if(!o.h&&o.l==ln&&o.y>H-130&&o.y<H-60){o.h=1;if(o.k=='b'){sc+=10;SFX('coin')}else{hp--;SFX('hurt');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}}});ob=ob.filter(o=>o.y<H+60&&!(o.h&&o.k=='b'));
+  x.font='46px serif';x.fillText('🛵',lx(ln),H-80);x.font="700 16px 'Chakra Petch'";x.fillStyle='#ff6b8a';x.textAlign='left';x.fillText('❤'.repeat(Math.max(0,hp)),14,26);setS(sc);
+  if(hp<=0){end=1;fin(Math.min(100,sc/2.2)*.7);return}raf=requestAnimationFrame(loop)};loop();
+ tmr(25,null,()=>{if(end)return;end=1;cancelAnimationFrame(raf);fin(Math.min(100,sc/2.2+hp*8))})}
+function mgBuild(fin){const a=$('mga');a.innerHTML=`<div class="pg11"><i id="pg11"></i><div class="lnx11"></div></div><div style="text-align:center;font:700 14px Kanit">ตอก <b id="pn11">0</b>/8 · แตะเมื่อเกจขึ้นถึงเส้นขาว</div>`;let v=0,d=1,n=0,sc=0,raf,sp=1.6;
+ const loop=()=>{v+=d*sp;if(v>=100){v=100;d=-1}if(v<=0){v=0;d=1}const p=$('pg11');if(p)p.style.height=v+'%';raf=requestAnimationFrame(loop)};loop();
+ a.onpointerdown=e=>{e.preventDefault();n++;const g=Math.max(0,100-Math.abs(92-v)*3);sc+=g;SFX(g>80?'heavy':g>40?'punch':'miss');try{FX10&&FX10.shake&&g>80&&FX10.shake(6,200)}catch(x){}const q=$('pn11');if(q)q.textContent=n;sp+=.35;v=0;d=1;if(n>=8){cancelAnimationFrame(raf);a.onpointerdown=null;setTimeout(()=>fin(sc/8),300)}};
+ tmr(30,null,()=>{cancelAnimationFrame(raf);if(n<8)fin(sc/8)})}
+function jobDraw(){const w=weather(),j=Yd().job,c=j.d==S.day?(j.c|0):0;return `<div class="y1c hl"><p>${w.i} วันนี้${w.n} — ${w.fx}<br>ทำได้วันละ 2 กะ (วันนี้ ${c}/2) · ใช้พลังงาน 1${isFS()?' / 4 ชม.':''} · ทำครบ 4 กะเลื่อนตำแหน่ง ค่าจ้าง +12%</p></div>`+Object.keys(JB).map(k=>{const J=JB[k],r=JR(k),rk=jrank(k);return `<div class="y1c"><div class="bz11" style="display:flex;gap:10px;align-items:center"><div class="y1em">${J[0]}</div><div style="flex:1"><h4><span>${J[1]}</span><span class="y1ch">⭐ ${rk}/5</span></h4><p>${J[2]} · ฐาน ฿${J[3]*4}/กะ · ${J[4][0]} ${J[5][0]}${r.b?` · สถิติ ${r.b}%`:''}</p></div></div><div class="y1btn"><button class="p" onclick="Y11.jobStart('${k}')" ${c>=2||en()<1?'disabled':''}>▶️ เริ่มกะงาน</button></div></div>`}).join('')}
+Y.jobStart=jobStart;Y.openJobs=()=>sheet({ic:'🧰',t:'งานพาร์ทไทม์',sub:'PART-TIME · MINIGAMES',tabs:[['j','งานทั้งหมด']],draw:jobDraw});
+
+/* ================= CALENDAR SHEET ================= */
+function calDraw(t){const c=cal();
+ if(t=='cal'){const base=S.day-c.p;let h=`<div class="y1c hl"><div class="y1row" style="justify-content:space-between"><b style="font-size:16px">${c.mn}</b><span class="y1ch">${['🌸 ฤดูใบไม้ผลิ','☀️ ฤดูร้อน','🍁 ฤดูใบไม้ร่วง','❄️ ฤดูหนาว'][['sp','su','au','wi'].indexOf(c.season)]}</span></div><p class="y1mut">1 วันในเกม ≈ 3 วันในปฏิทิน · 1 ปี = 120 วัน</p></div><div class="cal11">`;
+  for(let i=0;i<10;i++){const d=base+i;if(d<1){h+='<div class="ps"></div>';continue}const w=weather(d),f=festival(d),e=exToday(d);h+=`<div class="${d==S.day?'td':d<S.day?'ps':''}"><b>D${d}</b>${w.i}${f?f.i:''}${e?'📝':''}</div>`}
+  h+='</div><div class="y1s">กิจกรรมที่กำลังจะมา</div>';const up=[];for(let i=0;i<40;i++){const d=S.day+i,f=festival(d),e=exToday(d);if(f)up.push([d,f.i+' '+f.n]);if(e)up.push([d,'📝 '+e])}
+  return h+(up.slice(0,8).map(([d,n])=>`<div class="y1c"><div class="y1row" style="justify-content:space-between"><b>${n}</b><span class="y1ch">${d==S.day?'วันนี้!':'อีก '+(d-S.day)+' วัน'}</span></div></div>`).join('')||'<p class="y1mut">—</p>')}
+ if(t=='wx'){let h='<div class="y1s">พยากรณ์ 7 วัน</div>';for(let i=0;i<7;i++){const w=weather(S.day+i);h+=`<div class="y1c ${i?'':'hl'}"><div class="y1row"><span style="font-size:30px">${w.i}</span><div style="flex:1"><b>${i?'D'+(S.day+i):'วันนี้'} · ${w.n}</b><p>${w.fx}</p></div></div></div>`}return h}
+ if(t=='ex'){const ex=Yd().ex,nm=exToday(),st=ex.st||{};return `<div class="y1c hl"><h4>📝 ${nextEx()||'ยังไม่มีสอบใกล้ๆ'}</h4><p>ติววันละ 1 วิชา (ใช้พลังงาน 1) · ติววิชาไหนครบ 3 ครั้ง ข้อสอบวิชานั้นจะถูกตัดช้อยส์ผิดให้ 1 ข้อ · ข้อละ 9 วินาที<br>เกรด A: ฿5,000 + INT +2 · เกรด F: ต้องเรียนซ่อม</p>${nm?`<div class="y1btn"><button class="g" onclick="Y11.exStart()" ${ex['d'+S.day]?'disabled':''}>${ex['d'+S.day]?'สอบแล้ว: เกรด '+ex['d'+S.day]:'✍️ เข้าห้องสอบ'}</button></div>`:''}</div><div class="y1gr">${Object.keys(SUB).map(s=>`<div class="y1c" style="text-align:center"><div style="font-size:26px">${SUB[s][0]}</div><b>${SUB[s][1]}</b><div class="y1bar" style="margin:6px 0"><i style="width:${Math.min(100,(st[s]|0)/3*100)}%"></i></div><button class="y1b" onclick="Y11.study('${s}')" ${ex.sd==S.day?'disabled':''}>📖 ติว (${st[s]|0}/3)</button></div>`).join('')}</div>${(ex.h||[]).length?`<div class="y1c"><h4>📊 ผลสอบที่ผ่านมา</h4><p>${ex.h.slice().reverse().map(h=>`D${h[0]} ${e2(h[1])}: <b>${h[3]}</b> (${h[2]}%)`).join('<br>')}</p></div>`:''}`}
+ return ''}
+Y.openCal=t=>sheet({ic:'📅',t:'ปฏิทิน & อากาศ',sub:'CALENDAR · WEATHER · EXAMS',tabs:[['cal','📅 ปฏิทิน'],['wx','🌦️ อากาศ'],['ex','📝 สอบ']],draw:calDraw},t);
+Y.exStart=exStart;Y.study=study;
+Y.homeTiles.push({k:'rel',i:'💗',n:'ความสัมพันธ์',o:()=>Y.openRel(),nb:()=>Object.keys(RC).filter(k=>R(k).t!=S.day&&R(k).a>=10).length?0:0},
+ {k:'job',i:'🧰',n:'พาร์ทไทม์',o:()=>Y.openJobs()},
+ {k:'cal',i:'📅',n:'ปฏิทิน/สอบ',o:()=>Y.openCal(exToday()?'ex':'cal'),nb:()=>exToday()&&!Yd().ex['d'+S.day]?1:0});
+
+/* ================= FESTIVAL EVENT ================= */
+function feCheck(){const f=festival();if(!f||!S||!S.name)return;const y=Yd().fe;if(y['d'+S.day])return;if(BB()||$('y1md')||$('y1sh')||$('vn')||$('mg11')||$('ph2')||$('fs9')&&0)return;y['d'+S.day]=1;sv();SFX('bell');
+ modal(`${f.i} ${f.n}`,`<div style="font-size:54px;margin:4px 0">${f.i}</div>${e2(f.d)}`,f.o.map((o,i)=>[o[0],()=>feApply(f,i),i==0?'p':'']),{})}
+function feApply(f,i){const o=f.o[i],e=o[1];let g=[];if(e.mo){S.mo=Math.max(0,S.mo+e.mo);g.push((e.mo>0?'💰 +':'💸 ')+'฿'+fm(Math.abs(e.mo)))}if(e.fol){S.fol=(S.fol|0)+e.fol;g.push('👥 +'+e.fol)}if(e.st)Object.keys(e.st).forEach(k=>{stUp(k,e.st[k]);g.push(k+' +'+e.st[k])});if(e.j)try{Q93.J(e.j);g.push('⚖️ คุณธรรม +'+e.j)}catch(x){}
+ if(e.rl){const p=Yd().rl.__p||Object.keys(RC).filter(k=>RC[k].ty=='r').sort((a,b)=>R(b).a-R(a).a)[0];addA(p,e.rl,1);g.push(`💗 ${RC[p].n} +${e.rl}`)}
+ if(e.lo){try{Q93.mem().forEach(x=>x.o.lo=Math.min(100,(x.o.lo|0)+e.lo))}catch(x){}g.push('🫡 ภักดี +'+e.lo)}if(e.ex){const ex=Yd().ex;ex.st=ex.st||{};['math','sci','soc','eng'].forEach(s=>ex.st[s]=(ex.st[s]|0)+1);g.push('📖 ติวทุกวิชา +1')}
+ sv();if(e.fight){try{Q93.fightQ({n:e.fight.n,p:e.fight.p*(1+(S.lv|0)/60),why:f.n,rw:200,tag:'y:fe:'+f.c})}catch(x){}return}modal(f.i+' '+f.n,`<i>${e2(o[2])}</i><br><br>${g.join(' · ')}`)}
+Y.onTag=Y.onTag||{};Y.onTag.fe=(tag,w)=>{if(w){S.fol=(S.fol|0)+150;sv();setTimeout(()=>modal('🎉 เทศกาลปลอดภัย!','ทุกคนในงานปรบมือให้คุณ · ผู้ติดตาม +150'),900)}};
+Y.hooks.push(()=>setTimeout(feCheck,600));
+
+/* ================= DAILY HOOK ================= */
+const ed=window.endDay;window.endDay=function(){const d0=S.day;const r=ed.apply(this,arguments);try{if(S.day!=d0){missCheck(d0);relDaily();sv()}}catch(e){console.log('y11 life day',e)}return r};
+
+/* ================= FIGHT WEATHER ================= */
+(function(){let hooked=0;Y.hooks.push(()=>{if(hooked)return;hooked=1;const a0=act;act=function(k,j){const b=BB();const pre=b&&!b.done&&b.e?{eh:b.eh,hp:b.hp}:null;const r=a0.apply(this,arguments);
+ if(pre&&k!='fx')setTimeout(()=>{try{const c=BB();if(c!==b||!c||c.done)return;const w=weather();const dE=pre.eh-c.eh,dP=pre.hp-c.hp;let ch=0;
+  if(w.k=='hot'){if(dE>0){c.eh-=Math.round(dE*.1);ch=1}if(dP>0){c.hp-=Math.round(dP*.1);ch=1}}
+  if(w.k=='snow'){if(dE>0){c.eh+=Math.round(dE*.1);ch=1}if(dP>0){c.hp+=Math.round(dP*.1);ch=1}}
+  if(w.k=='storm'&&rnd()<.1){const a=Math.round(c.mh*.04),e=Math.round(c.e.hp*.04);c.hp-=a;c.eh-=e;c.t.unshift(`⛈️ ฟ้าผ่าลงกลางสนาม! ทั้งสองฝ่ายเสีย HP (${a}/${e})`);ch=1;SFX('thunder');try{const f=document.createElement('div');f.style.cssText='position:fixed;inset:0;background:#fff;z-index:470;pointer-events:none;transition:opacity .4s';document.body.appendChild(f);setTimeout(()=>f.style.opacity=0,60);setTimeout(()=>f.remove(),500)}catch(x){}}
+  if(ch){c.n93=c.t.length;c.e93=c.eh;c.h93=c.hp;if(c.eh<=0)return fin(1,c.t[0]);if(c.hp<=0)return fin(0,c.t[0]);rr()}}catch(e){}},140);return r}});
+ Y.hooks.push(()=>{const b=BB();if(!b||b.done)return;const w=weather();if(w.k!='fog')return;if(hash((b.t||[]).length*31+S.day)<.4){const el=document.querySelector('#app main .in93');if(el){el.innerHTML='🌫️ หมอกหนา… มองไม่เห็นท่าทีศัตรู';el.classList.remove('hv')}}})})();
+
+/* ================= WEATHER PARTICLES ================= */
+(function(){let cv,x,P=[],k0='',raf,last=0;
+ function on(){return !window.__lite&&(Yd().wfx??1)&&S&&S.name&&!BB()&&!$('y1sh')&&!$('mg11')&&!document.hidden}
+ function loop(t){if(!on()){if(cv){cv.remove();cv=null}setTimeout(()=>requestAnimationFrame(loop),1200);return}raf=requestAnimationFrame(loop);if(t-last<33)return;last=t;let w,f;try{w=weather();f=festival()}catch(e){return}
+  const kind=f&&f.c==13?'petal':w.k=='rain'||w.k=='storm'?'rain':w.k=='snow'?'snow':w.k=='fog'?'fog':cal().season=='au'?'leaf':'';
+  if(!on()||!kind){if(cv){cv.remove();cv=null}return}
+  if(!cv){cv=document.createElement('canvas');cv.id='wx11';document.body.appendChild(cv);x=cv.getContext('2d');rs()}
+  if(kind!=k0){k0=kind;P=[]}const W=innerWidth,H=innerHeight,n=kind=='rain'?(w.k=='storm'?90:60):kind=='fog'?0:kind=='snow'?50:18;
+  while(P.length<n)P.push({x:rnd()*W,y:rnd()*H,v:.5+rnd(),s:rnd(),r:rnd()*6.28});x.clearRect(0,0,W,H);
+  if(kind=='fog'){const g=x.createLinearGradient(0,H*.4,0,H);g.addColorStop(0,'#cfd8e600');g.addColorStop(1,'#cfd8e622');x.fillStyle=g;x.fillRect(0,0,W,H);return}
+  P.forEach(p=>{if(kind=='rain'){p.y+=14*p.v;p.x-=2;x.strokeStyle='rgba(160,200,255,.28)';x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-3,p.y+14);x.stroke()}
+   else if(kind=='snow'){p.y+=1*p.v;p.x+=Math.sin(t/900+p.r)*.5;x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(p.x,p.y,1+p.s*2,0,6.28);x.fill()}
+   else{p.y+=.9*p.v;p.x+=Math.sin(t/700+p.r)*1.1;p.r+=.02;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=kind=='petal'?'rgba(255,183,213,.8)':'rgba(255,150,60,.7)';x.beginPath();x.ellipse(0,0,5,2.6,0,0,6.28);x.fill();x.restore()}
+   if(p.y>H+20){p.y=-20;p.x=rnd()*W*1.1}});
+  if(w.k=='storm'&&rnd()<.002){x.fillStyle='rgba(255,255,255,.5)';x.fillRect(0,0,W,H)}}
+ function rs(){if(!cv)return;cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rs);requestAnimationFrame(loop)})();
+})();
+</script>
+
+<style>
+.vbg.island{background:radial-gradient(circle at 50% 120%,#1f7aff55,transparent 60%),linear-gradient(#5aa8ff,#1a4a8a 45%,#071a33)}
+.vbg.arena{background:radial-gradient(ellipse at 50% 0%,#ffd34d55,transparent 45%),radial-gradient(ellipse at 20% 10%,#4fc3ff33,transparent 35%),linear-gradient(#120a24,#06030f 70%)}
+.vbg.ring{background:radial-gradient(circle at 50% 60%,#ff453a33,transparent 50%),linear-gradient(#1a0a0a,#050202)}
+.vbg.sakura{background:radial-gradient(circle at 70% 20%,#ffc6dc66,transparent 40%),linear-gradient(#3a1a3a,#120814)}
+.vbg.dark{background:radial-gradient(circle at 50% 40%,#9be7ff1a,transparent 40%),#020306}
+.vbg.void{background:repeating-linear-gradient(0deg,#ff2d5512 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#ff2d5512 0 1px,transparent 1px 24px),radial-gradient(circle,#2a0610,#000 70%)}
+#cn11{position:fixed;inset:0;z-index:520;background:#000}
+#cn11 .skx11{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);padding:6px 12px;border-radius:999px;border:1px solid #ffffff44;color:#fff;background:#0008;font:600 12px Kanit;z-index:2}
+</style>
+<script>
+/* ===== v11.0 · ACT 5 · ทัวร์นาเมนต์โลก ===== */
+(function(){
+const Q2=window.Q2,Y=window.Y11;if(!Q2||!Q2.EP||!Q2.CH2)return;const $=id=>document.getElementById(id);
+Object.assign(Q2.CH2,{naga:{n:'ไท ศรีสยาม',i:'🐍',c:'#ffd60a'},raf:{n:'ราฟาเอล ซิลวา',i:'🌴',c:'#30d158'},jax:{n:'แจ็กซ์ โคลแมน',i:'🦅',c:'#4fc3ff'},dmi:{n:'ดมิทรี โวลคอฟ',i:'🐻',c:'#9be7ff'},han:{n:'ฮานาเอะ คุโรกิ',i:'🌸',c:'#ff9fd0'},bai:{n:'ไป๋หลง',i:'🐉',c:'#e8f1ff'},arc:{n:'สถาปนิก',i:'◈',c:'#ff2d55'},mc:{n:'ผู้ประกาศ',i:'🎙️',c:'#ffd34d'}});
+
+/* ---------- cinematic engine ---------- */
+function cine(k,o){return new Promise(res=>{o=o||{};const W=innerWidth,H=innerHeight;document.body.insertAdjacentHTML('beforeend','<div id="cn11"><canvas></canvas><button class="skx11">ข้าม ›</button></div>');const d=$('cn11'),cv=d.querySelector('canvas'),D=Math.min(1.5,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.scale(D,D);
+ const T={act5:5200,arena:4200,vs:3000,naga:3800,arch:4600,end5:12000}[k]||3500;const t0=performance.now();let end=0;const done=()=>{if(end)return;end=1;d.remove();res()};d.querySelector('.skx11').onclick=done;
+ try{Y&&Y.SFX(k=='vs'?'heavy':k=='arch'?'thunder':'bell')}catch(e){}
+ const R=(n,s)=>{const v=Math.sin(n*12.9898+s*78.233)*43758.5453;return v-Math.floor(v)};
+ const txt=(s,y,sz,col,al,font)=>{x.globalAlpha=al;x.font=font||`900 ${sz}px Kanit`;x.textAlign='center';x.fillStyle=col;x.fillText(s,W/2,y);x.globalAlpha=1};
+ const fr=()=>{if(end)return;const t=(performance.now()-t0)/T;if(t>=1)return done();x.clearRect(0,0,W,H);x.fillStyle='#000';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2,fade=Math.min(1,t*5,(1-t)*6);
+  if(k=='act5'){const r=Math.min(W,H)*.32;const g=x.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r);g.addColorStop(0,'#1f4a8a');g.addColorStop(1,'#030a18');x.fillStyle=g;x.globalAlpha=fade;x.beginPath();x.arc(cx,cy*.9,r,0,6.28);x.fill();
+   x.strokeStyle='#4fc3ff44';for(let i=-3;i<=3;i++){x.beginPath();x.ellipse(cx,cy*.9,Math.abs(Math.cos(t*2+i*.45))*r,r,0,0,6.28);x.stroke()}
+   const pts=[];for(let i=0;i<12;i++){const a=i/12*6.28+t*2,la=(R(i,1)-.5)*1.6;pts.push([cx+Math.cos(a)*Math.cos(la)*r,cy*.9+Math.sin(la)*r,Math.sin(a)>-.2,i])}
+   pts.forEach(p=>{if(!p[2])return;const on=t>p[3]/16;x.fillStyle=on?'#ffd34d':'#ffffff44';x.beginPath();x.arc(p[0],p[1],on?4:2,0,6.28);x.fill();if(on){x.strokeStyle='#ffd34d66';x.beginPath();x.moveTo(p[0],p[1]);x.quadraticCurveTo(cx,cy*.9-r*1.3,cx,cy*.9);x.stroke()}});x.globalAlpha=1;
+   if(t>.45){const a=Math.min(1,(t-.45)*4)*fade;txt('ACT 5',cy+r*.9+20,14,'#ffd34d',a,"700 14px 'Chakra Petch'");txt(o.t||'ทัวร์นาเมนต์โลก',cy+r*.9+56,Math.min(36,W/10),'#fff',a);txt('12 ประเทศ · 12 ระบบ · แชมป์เพียงหนึ่งเดียว',cy+r*.9+84,13,'#9fd0ff',a,'500 13px Kanit')}}
+  if(k=='arena'){x.globalAlpha=fade;for(let i=0;i<5;i++){const a=Math.sin(t*3+i*1.3)*.5;x.save();x.translate(W*(i+.5)/5,0);x.rotate(a);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,i%2?'#ffd34d55':'#4fc3ff55');g.addColorStop(1,'#0000');x.fillStyle=g;x.beginPath();x.moveTo(-6,0);x.lineTo(6,0);x.lineTo(90,H);x.lineTo(-90,H);x.fill();x.restore()}
+   for(let i=0;i<260;i++){const px=R(i,2)*W,py=H*.62+R(i,3)*H*.38;x.fillStyle=R(i,Math.floor(t*30))>.85?'#fff':'#ffffff33';x.fillRect(px,py,2,2)}
+   x.strokeStyle='#ffd34d';x.lineWidth=3;x.beginPath();x.ellipse(cx,H*.62,W*.32,H*.06,0,0,6.28);x.stroke();x.globalAlpha=1;
+   if(t>.3){const a=Math.min(1,(t-.3)*4)*fade,s=1+Math.max(0,.4-(t-.3))*2;x.save();x.translate(cx,H*.36);x.scale(s,s);x.translate(-cx,-H*.36);txt('ARENA ZERO',H*.36,Math.min(44,W/8),'#fff',a,`900 ${Math.min(44,W/8)}px 'Chakra Petch'`);x.restore();txt(o.s||'สนามประลองกลางมหาสมุทรแปซิฟิก',H*.36+34,14,'#ffd34d',a,'600 14px Kanit')}}
+  if(k=='vs'){const p=Math.min(1,t*4);x.fillStyle=o.ca||'#1f7aff';x.beginPath();x.moveTo(0,0);x.lineTo(W*.62*p,0);x.lineTo(W*.38*p,H);x.lineTo(0,H);x.fill();x.fillStyle=o.cb||'#ff2d55';x.beginPath();x.moveTo(W,0);x.lineTo(W-W*.38*p,0);x.lineTo(W-W*.62*p,H);x.lineTo(W,H);x.fill();
+   x.fillStyle='#0008';x.fillRect(0,0,W,H);const a=Math.min(1,(t-.2)*5);if(a>0){x.globalAlpha=a;x.textAlign='left';x.font='900 22px Kanit';x.fillStyle='#fff';x.fillText(o.a||S.name,18,H*.3);x.font="600 11px 'Chakra Petch'";x.fillText(o.af||'KOREA · #0001',18,H*.3+20);x.textAlign='right';x.font='900 22px Kanit';x.fillText(o.b||'???',W-18,H*.72);x.font="600 11px 'Chakra Petch'";x.fillText(o.bf||'',W-18,H*.72+20);x.globalAlpha=1}
+   const s=t<.35?0:t<.45?3-(t-.35)*20:1;if(s){x.save();x.translate(cx,cy);x.scale(s,s);x.font="900 72px 'Chakra Petch'";x.textAlign='center';x.lineWidth=8;x.strokeStyle='#000';x.strokeText('VS',0,24);x.fillStyle='#ffd34d';x.fillText('VS',0,24);x.restore()}
+   if(t>.35&&t<.4){x.fillStyle='#fff';x.fillRect(0,0,W,H)}}
+  if(k=='naga'){x.globalAlpha=fade;x.lineCap='round';for(let j=0;j<3;j++){x.strokeStyle=['#ffd60a','#ff9f0a','#fff3b0'][j];x.lineWidth=[18,10,3][j];x.shadowColor='#ffd60a';x.shadowBlur=j?0:24;x.beginPath();const n=Math.floor(Math.min(1,t*1.4)*80);for(let i=0;i<=n;i++){const u=i/80,px=W*.1+u*W*.8,py=cy+Math.sin(u*9+t*4)*H*.12*(1-u*.4);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}x.shadowBlur=0;x.globalAlpha=1;
+   if(t>.5){const a=Math.min(1,(t-.5)*4)*fade;txt('NAGA',cy-H*.2,40,'#ffd60a',a,"900 40px 'Chakra Petch'");txt(o.s||'ระบบนาคราช · ประเทศไทย',cy-H*.2+28,14,'#fff',a,'600 14px Kanit')}}
+  if(k=='arch'){x.globalAlpha=fade;x.strokeStyle='#ff2d5533';for(let i=0;i<W;i+=24){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let i=0;i<H;i+=24){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke()}
+   const s=Math.min(W,H)*.18,a1=t*4,a2=t*2.6;const V=[];for(let i=0;i<8;i++){let px=(i&1?1:-1)*s,py=(i&2?1:-1)*s,pz=(i&4?1:-1)*s;let q=px*Math.cos(a1)-pz*Math.sin(a1);pz=px*Math.sin(a1)+pz*Math.cos(a1);px=q;q=py*Math.cos(a2)-pz*Math.sin(a2);pz=py*Math.sin(a2)+pz*Math.cos(a2);py=q;V.push([cx+px,cy*.85+py])}
+   x.strokeStyle='#ff2d55';x.lineWidth=2;x.shadowColor='#ff2d55';x.shadowBlur=16;[[0,1],[1,3],[3,2],[2,0],[4,5],[5,7],[7,6],[6,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>{x.beginPath();x.moveTo(...V[a]);x.lineTo(...V[b]);x.stroke()});x.shadowBlur=0;x.globalAlpha=1;
+   if(t>.4){const a=Math.min(1,(t-.4)*4)*fade;txt('THE ARCHITECT',cy*.85+s*2+30,Math.min(34,W/11),'#ff2d55',a,`900 ${Math.min(34,W/11)}px 'Chakra Petch'`);txt('ผู้ออกแบบทุกระบบบนโลก',cy*.85+s*2+56,14,'#fff',a,'600 14px Kanit')}}
+  if(k=='end5'){const L=['QUESTISM','ACT 5 · ทัวร์นาเมนต์โลก','','— เรื่องราวโดย —','คุณพ่อ & Ultron','','— นักสู้จาก 12 ประเทศ —','ไท ศรีสยาม · ราฟาเอล ซิลวา','แจ็กซ์ โคลแมน · ดมิทรี โวลคอฟ','ฮานาเอะ คุโรกิ · ไป๋หลง','','— ห้าครูว์แห่งโซล —','ก็อดด็อก · เบิร์นนัคเคิลส์','บิ๊กดีล · โฮสเทล · เวิร์กเกอร์ส','','และ',''+(S.name||'คุณ')+' · ผู้เล่น #0001','','ขอบคุณที่เล่นจนจบ'];
+   for(let i=0;i<60;i++){x.fillStyle='#ffffff'+(R(i,4)>.5?'55':'22');x.fillRect(R(i,5)*W,(R(i,6)*H+t*40)%H,1.5,1.5)}
+   const y0=H+20-t*(L.length*34+H*.9);L.forEach((l,i)=>{const y=y0+i*34;if(y<-40||y>H+40)return;const big=i==0||i==16;x.font=big?`900 ${i==0?40:24}px ${i==0?"'Chakra Petch'":'Kanit'}`:l.startsWith('—')?"600 12px 'Chakra Petch',Kanit":'500 16px Kanit';x.fillStyle=i==0?'#ffd34d':l.startsWith('—')?'#9fd0ff':'#fff';x.textAlign='center';x.globalAlpha=Math.max(0,Math.min(1,y/80,(H-y)/80));x.fillText(l,cx,y)});x.globalAlpha=1}
+  requestAnimationFrame(fr)};requestAnimationFrame(fr)})}
+Y&&(Y.cine=cine);
+const cx=k=>(n,cb)=>{cine(k,n.o||{}).then(cb)};
+Q2.CX=Object.assign(Q2.CX||{},{act5:cx('act5'),arena:cx('arena'),vs:cx('vs'),naga:cx('naga'),arch:cx('arch'),end5:cx('end5')});
+
+const E=[
+{act:5,t:'คำเชิญจาก 12 ประเทศ',sub:'เกาะเทียมกลางมหาสมุทร ARENA ZERO',lv:82,bg:'home',n:[{cine:'act5'},{bg:'home'},
+ {n:'สามเดือนหลังการล่มสลายของ ATLAS จดหมายสีทองฉบับหนึ่งวางอยู่บนโต๊ะเรียนของคุณ ไม่มีแสตมป์ ไม่มีชื่อผู้ส่ง'},
+ {sys:'【 QUESTISM WORLD TOURNAMENT 】\nผู้เล่นระบบจาก 12 ประเทศ\nสนาม: ARENA ZERO\nรางวัล: "สิทธิ์เขียนกฎของระบบโลกใหม่"\n\nยอมรับคำเชิญ?',c:'gold'},
+ {s:'adm',x:'#0001… ระบบที่ไร้เจ้าของหลังจาก ATLAS ล่ม มีคนกำลังรวบรวมมันกลับคืน ทัวร์นาเมนต์นี้คือเหยื่อล่อ'},{s:'me',x:'เหยื่อล่อก็ไป ถ้าไม่ไป คนอื่นก็จะได้เขียนกฎแทนเรา'},
+ {s:'mom',x:'ไปต่างประเทศเหรอลูก… ใส่เสื้อหนาๆ ไปด้วยนะ แล้วอย่าลืมโทรหาแม่'},
+ {bg:'island'},{cine:'arena',o:{s:'พิธีเปิดทัวร์นาเมนต์โลก'}},{s:'mc',x:'ยินดีต้อนรับสู่ ARENA ZERO! นักสู้ 12 ระบบ จาก 12 ประเทศ! ผู้ชนะเพียงหนึ่งเดียว จะได้เขียนกฎของโลกใหม่!'},
+ {fx:'shake'},{n:'ชายผิวสีน้ำผึ้งในกางเกงมวยสีทองเดินเข้ามา ยกมือไหว้คุณอย่างนอบน้อม ก่อนจะยิ้มกว้าง'},{cine:'naga',o:{s:'ระบบนาคราช · ประเทศไทย'}},
+ {s:'naga',x:'สวัสดีครับ! ผมไท จากเมืองไทย ระบบนาคราช ได้ยินชื่อนายมานานแล้ว ผู้เล่นหมายเลขหนึ่งของเกาหลี'},{s:'naga',x:'ถ้าได้เจอกันรอบชิง ผมจะไม่ออมมือนะครับ… แต่หลังแข่งไปกินข้าวด้วยกันนะ'},
+ {ch:[{x:'🙏 ไหว้ตอบ "ยินดีที่ได้รู้จักครับ"',go:'a',ef:{st:{CHA:2}}},{x:'👊 ชนกำปั้น "เจอกันรอบชิง"',go:'a',ef:{st:{STR:2}}}]},
+ {L:'a'},{s:'mc',x:'รอบแรก! เกาหลี พบ บราซิล! ราฟาเอล ซิลวา ระบบ SAMBA!'},{s:'raf',x:'Olá! ระบบของผมคือจังหวะ ถ้านายตามจังหวะไม่ทัน… นายจะได้แค่มองท้องฟ้า'},
+ {cine:'vs',o:{b:'ราฟาเอล ซิลวา',bf:'BRAZIL · SAMBA',ca:'#1f7aff',cb:'#30d158'}},
+ {fight:{n:'ราฟาเอล ซิลวา · SAMBA',hp:9200,atk:130,sp:'',s:'AGI SSS · WORLD TOUR',ai:'fast',col:'#30d158',ph:[{at:.45,n:'จังหวะคาร์นิวัล',ai:'dirty',atk:1.2,heal:.04,ult:'พายุไมอาลูอาคู่'}]},win:'w',lose:'l'},
+ {L:'l'},{n:'คุณล้มลงกลางสนาม… แต่กรรมการไม่ได้นับ ราฟาเอลเองก็ล้มไปพร้อมกัน'},{s:'mc',x:'ดับเบิลน็อกดาวน์! ผลตัดสิน… คะแนนจากคณะกรรมการ — เกาหลีชนะ!'},{go:'z'},
+ {L:'w'},{fx:'flash'},{s:'raf',x:'ฮ่าๆ! นายเต้นแซมบ้าไม่เป็น แต่หมัดนายมีจังหวะของตัวเอง… obrigado'},
+ {L:'z'},{s:'naga',x:'เก่งมากครับ! (กระซิบ) แต่ระวังนะ ผมรู้สึกว่ามีคนจ้องเรามาตลอดตั้งแต่ลงเรือ'},{end:{qp:200,mo:150000,st:{AGI:3,CHA:2},fol:2000}}]},
+
+{act:5,t:'อินทรีแห่งลิเบอร์ตี้',sub:'รอบสอง · เกาหลี พบ สหรัฐอเมริกา',lv:86,bg:'arena',n:[{bg:'arena'},
+ {n:'ห้องแต่งตัวสีขาวสะอาดกริบ เสียงคนดูนับหมื่นดังทะลุกำแพงลงมา'},{msg:['vasco','พวกเรามาถึงเกาะแล้ว! ห้าครูว์มาเชียร์ครบ!!!']},{s:'jake',x:'อย่าทำให้บิ๊กดีลขายหน้าล่ะ ไอ้หนุ่มกังบุก'},{s:'vasco',x:'สู้ๆ!!! ฉันทำป้ายไฟมาด้วย!'},
+ {s:'mc',x:'เกาหลี พบ สหรัฐอเมริกา! แชมป์เฮฟวี่เวทใต้ดินห้าสมัย แจ็กซ์ โคลแมน ระบบ LIBERTY!'},
+ {s:'jax',x:'Korea? ฉันเคยน็อกผู้เล่นระบบเกาหลีมาสามคนแล้ว นายจะเป็นคนที่สี่'},{s:'jax',x:'ระบบของฉันมีกฎเดียว: ยิ่งโดนตี ยิ่งแรงขึ้น'},
+ {ch:[{x:'😤 "งั้นจะตีให้จบในหมัดเดียว"',go:'a',ef:{st:{STR:2}}},{x:'🧠 สังเกตจังหวะหายใจของมันก่อน',go:'a',ef:{st:{INT:2}}},{x:'🎤 หันไปยิ้มให้ครูว์ที่มาเชียร์',go:'a',ef:{fol:500}}]},
+ {L:'a'},{cine:'vs',o:{b:'แจ็กซ์ โคลแมน',bf:'USA · LIBERTY',ca:'#1f7aff',cb:'#ff453a'}},
+ {fight:{n:'แจ็กซ์ โคลแมน · LIBERTY',hp:10500,atk:138,sp:'crit',s:'STR SSS · WORLD TOUR',ai:'hot',col:'#4fc3ff',ph:[{at:.6,n:'อินทรีบาดเจ็บ',ai:'wall',atk:1.2,heal:.03},{at:.25,n:'LIBERTY OVERDRIVE',ai:'hot',atk:1.35,ult:'หมัดเทพีเสรีภาพ'}]},win:'w',lose:'l'},
+ {L:'l'},{n:'หมัดของแจ็กซ์ส่งคุณติดเชือก แต่เสียงตะโกนของห้าครูว์ดังกว่าเสียงระฆัง'},{s:'vasco',x:'ลุกขึ้น!!!!'},{n:'คุณลุกขึ้นในวินาทีที่แปด แล้วปล่อยหมัดสวนที่แจ็กซ์ไม่ทันเห็น'},{go:'w'},
+ {L:'w'},{fx:'flash'},{s:'jax',x:'…ห้าสมัย ไม่เคยมีใครทำให้ฉันคุกเข่า'},{s:'jax',x:'Respect, Korea. นายเป็นคนแรก'},
+ {n:'ระหว่างทางกลับห้องพัก คุณเห็นชายในชุดสูทสีดำคุยโทรศัพท์ด้วยภาษาที่ไม่รู้จัก บนแขนเสื้อมีตราสัญลักษณ์รูปทรงลูกบาศก์สีแดง'},{s:'adm',x:'สัญลักษณ์นั่น… ฉันเคยเห็นในโค้ดต้นฉบับของ ATLAS'},{end:{qp:210,mo:170000,st:{STR:3,VIT:2},fol:2500}}]},
+
+{act:5,t:'หมีขาวในความมืด',sub:'คืนที่ไฟทั้งเกาะดับลง',lv:90,bg:'dark',n:[{bg:'dark'},
+ {n:'ตีสาม ไฟทั้งเกาะดับพร้อมกัน เสียงเครื่องปั่นไฟสำรองไม่ดังขึ้นอย่างที่ควร'},{sys:'คำเตือน: ตรวจพบระบบศัตรูระยะประชิด\nทิศทาง: ด้านหลัง',c:'red'},{fx:'shake'},
+ {s:'dmi',x:'(เสียงทุ้มต่ำจากความมืด) ไม่ต้องหันมา ระบบ TUNDRA ไม่ต้องการแสง'},{s:'dmi',x:'ข้ารับคำสั่งให้ "ตัดสิทธิ์" เจ้าก่อนรอบแปดคน ไม่มีอะไรส่วนตัว'},
+ {ch:[{x:'🗣 "ใครสั่งนาย?"',go:'a',need:{INT:200},ef:{st:{INT:2}}},{x:'👊 หันกลับไปสู้ทันที',go:'b'},{x:'🌑 หลับตา ฟังเสียงลมหายใจ',go:'b',need:{AGI:200},ef:{st:{AGI:2}}}]},
+ {L:'a'},{s:'dmi',x:'…ชายที่ไม่มีหน้า สวมตราลูกบาศก์สีแดง เขาบอกว่าจะคืนครอบครัวให้ข้า ถ้าข้าทำงานนี้สำเร็จ'},{s:'me',x:'ถ้าฉันชนะ นายจะช่วยฉันหาตัวมันไหม'},{s:'dmi',x:'…ถ้าเจ้าชนะได้'},{go:'b'},
+ {L:'b'},{cine:'vs',o:{b:'ดมิทรี โวลคอฟ',bf:'RUSSIA · TUNDRA',ca:'#1f7aff',cb:'#9be7ff'}},
+ {fight:{n:'ดมิทรี โวลคอฟ · TUNDRA',hp:11500,atk:140,sp:'regen',s:'VIT SSS · WORLD TOUR',ai:'tank',col:'#9be7ff',ph:[{at:.7,n:'คลื่นความเงียบ',ai:'wall',atk:1.15,heal:.04},{at:.4,n:'หมีขาวคลั่ง',ai:'hot',atk:1.25,ult:'อ้อมกอดไซบีเรีย'},{at:.15,n:'ลมหายใจสุดท้าย',ai:'boss',atk:1.3,heal:.03,ult:'คลื่นทุนดรา'}]},win:'w',lose:'l'},
+ {L:'l'},{n:'มือของดมิทรีบีบคอคุณแน่น… แล้วจู่ๆ ก็คลายออก'},{s:'dmi',x:'…ข้าทำไม่ลง เด็กคนนี้สู้เพื่อคนอื่น เหมือนที่ข้าเคยเป็น'},{go:'z'},
+ {L:'w'},{fx:'flash'},{n:'ไฟทั้งเกาะกลับมาสว่างพอดีกับที่ดมิทรีล้มลงกระแทกพื้น'},
+ {L:'z'},{s:'dmi',x:'ฟังให้ดี "สถาปนิก" คนที่สร้าง ATLAS ยังมีชีวิตอยู่ ทัวร์นาเมนต์นี้คือเครื่องเก็บเกี่ยวรุ่นใหม่ของมัน'},{s:'dmi',x:'ทุกหมัดที่พวกเราปล่อยในสนาม คือข้อมูลที่มันต้องการ'},{cine:'arch'},{set:'a5arch'},{end:{qp:220,mo:190000,st:{VIT:3,INT:2},fol:2500}}]},
+
+{act:5,t:'ดาบใต้ต้นซากุระ',sub:'รอบแปดคน · เกาหลี พบ ญี่ปุ่น',lv:93,bg:'sakura',n:[{bg:'sakura'},
+ {n:'สวนญี่ปุ่นจำลองบนเกาะ ซากุระปลอมร่วงลงไม่หยุด หญิงสาวในชุดเคนโด้นั่งสมาธิอยู่ใต้ต้นไม้'},
+ {s:'kage',x:'(จากเงามืด) ศิษย์ของข้า ฮานาเอะ คุโรกิ อย่าประมาทนางเพราะเห็นว่าเป็นผู้หญิง'},{s:'han',x:'ท่านอาจารย์คาเงะแพ้ให้ท่าน ข้าจึงต้องมาเห็นด้วยตาตัวเองว่าท่านแข็งแกร่งจริงหรือไม่'},
+ {s:'han',x:'ระบบ SAKURA ของข้า… ทุกการเคลื่อนไหวมีแค่ครั้งเดียว ไม่มีครั้งที่สอง'},
+ {ch:[{x:'🙇 โค้งคำนับตามธรรมเนียม',go:'a',ef:{st:{CHA:2}},need:{CHA:200}},{x:'🥋 ตั้งท่ารอโดยไม่พูดอะไร',go:'a',ef:{st:{AGI:2}}}]},
+ {L:'a'},{s:'han',x:'…ดี ท่านเข้าใจ'},{cine:'vs',o:{b:'ฮานาเอะ คุโรกิ',bf:'JAPAN · SAKURA',ca:'#1f7aff',cb:'#ff9fd0'}},
+ {fight:{n:'ฮานาเอะ คุโรกิ · SAKURA',hp:11000,atk:145,sp:'crit',s:'AGI SSS · WORLD TOUR',ai:'fast',col:'#ff9fd0',ph:[{at:.5,n:'ไอไอโด: ดาบเดียว',ai:'boss',atk:1.3,heal:.03,ult:'ซากุระร่วงพันกลีบ'}]},win:'w',lose:'l'},
+ {L:'l'},{n:'ดาบไม้ของฮานาเอะหยุดห่างจากคอคุณเพียงหนึ่งเซนติเมตร… แล้วนางก็ลดดาบลง'},{s:'han',x:'ข้าชนะในการต่อสู้ แต่ท่านชนะในสิ่งที่สำคัญกว่า — ท่านไม่หลับตาเลยแม้แต่วินาทีเดียว'},{s:'mc',x:'ฮานาเอะ คุโรกิ ขอสละสิทธิ์! เกาหลีผ่านเข้ารอบ!'},{go:'z'},
+ {L:'w'},{fx:'flash'},{n:'ดาบไม้หักครึ่ง กลีบซากุระปลอมนับพันพัดหมุนรอบตัวคุณ'},{s:'han',x:'…ท่านอาจารย์พูดถูก ท่านคือของจริง'},
+ {L:'z'},{s:'han',x:'รอบชิงชนะเลิศ ท่านจะได้เจอ "นาคราช" ระวังให้ดี เขาสู้เพื่อบางสิ่งที่ใหญ่กว่าชัยชนะ'},{end:{qp:230,mo:200000,st:{AGI:3,CHA:2},fol:3000}}]},
+
+{act:5,t:'มังกรขาวและนาคราช',sub:'รอบรองชนะเลิศ และรอบชิงชนะเลิศ',lv:96,bg:'ring',n:[{bg:'ring'},
+ {s:'mc',x:'รอบรองชนะเลิศ! เกาหลี พบ จีน! ไป๋หลง ระบบ WHITE DRAGON!'},{s:'bai',x:'ข้าฝึกปาจี๋ฉวนมาสามสิบปี หมัดเดียวของข้าเคยทลายกำแพงวัด'},{s:'bai',x:'เด็กน้อย จงแสดงให้ข้าเห็นว่าคนรุ่นใหม่มีอะไรดี'},
+ {cine:'vs',o:{b:'ไป๋หลง',bf:'CHINA · WHITE DRAGON',ca:'#1f7aff',cb:'#e8f1ff'}},
+ {fight:{n:'ไป๋หลง · WHITE DRAGON',hp:12000,atk:148,sp:'',s:'STR SSS · WORLD TOUR',ai:'wall',col:'#e8f1ff',ph:[{at:.5,n:'มังกรขาวตื่น',ai:'hot',atk:1.25,heal:.05,ult:'ปาจี๋ทลายภูผา'}]},win:'s',lose:'s'},
+ {L:'s'},{s:'bai',x:'(ยิ้ม) หมัดของเจ้า… มีน้ำหนักของคนที่เจ้าปกป้อง ข้าแพ้อย่างเต็มใจ'},
+ {bg:'arena'},{cine:'arena',o:{s:'รอบชิงชนะเลิศ'}},{s:'mc',x:'และนี่คือรอบชิงชนะเลิศ!!! เกาหลี พบ ประเทศไทย!!!'},
+ {s:'naga',x:'(พันผ้าที่มือช้าๆ) ผมสัญญาไว้กับเด็กๆ ที่ค่ายมวยบ้านเกิดว่าจะเอาเงินรางวัลกลับไปซ่อมหลังคา ฝนตกทีไรเด็กๆ ซ้อมไม่ได้'},
+ {s:'naga',x:'ขอโทษล่วงหน้านะครับ… วันนี้ผมแพ้ไม่ได้'},
+ {ch:[{x:'🤝 "งั้นมาสู้ให้สุดด้วยกัน ไม่มีใครต้องเสียใจ"',go:'a',ef:{st:{CHA:3}}},{x:'🔥 "ฉันก็มีคนรออยู่เหมือนกัน"',go:'a',ef:{st:{STR:3}}}]},
+ {L:'a'},{cine:'naga',o:{s:'NAGA · MAX OUTPUT'}},{cine:'vs',o:{b:'ไท ศรีสยาม',bf:'THAILAND · NAGA',ca:'#1f7aff',cb:'#ffd60a'}},
+ {fight:{n:'ไท ศรีสยาม · NAGA',hp:13000,atk:150,sp:'crit',s:'ALL SSS · WORLD TOUR',ai:'boss',col:'#ffd60a',ph:[{at:.7,n:'มวยไทยไชยา',ai:'wall',atk:1.15,heal:.04},{at:.4,n:'นาคราชตื่น',ai:'hot',atk:1.25,heal:.04,ult:'ศอกกลับนาคราช'},{at:.15,n:'หัวใจนักมวย',ai:'boss',atk:1.35,ult:'จระเข้ฟาดหาง'}]},win:'w',lose:'l'},
+ {L:'l'},{n:'ทั้งสองคนล้มลงพร้อมกันกลางเวที กรรมการนับถึงเก้า…'},{n:'คุณลุกขึ้นได้ก่อนเพียงครึ่งวินาที — ไทนอนยิ้มมองเพดานสนาม'},{go:'w'},
+ {L:'w'},{fx:'flash'},{s:'mc',x:'แชมป์ทัวร์นาเมนต์โลก!!! ผู้เล่นหมายเลขหนึ่งแห่งเกาหลี!!!'},{s:'naga',x:'(หัวเราะทั้งน้ำตา) นายเก่งจริงๆ… ไม่เสียใจเลยที่แพ้นาย'},
+ {ch:[{x:'💰 แบ่งเงินรางวัลครึ่งหนึ่งไปซ่อมค่ายมวยของไท',go:'g',ef:{st:{CHA:4},fol:3000}},{x:'🏆 ชูถ้วยรางวัลแล้วบอกว่า "ครั้งหน้าเจอกันใหม่"',go:'g',ef:{st:{STR:3}}}]},
+ {L:'g'},{s:'naga',x:'…ขอบคุณครับ พี่ชาย จากนี้ไปนายคือพี่น้องของค่ายมวยศรีสยาม'},{set:'a5champ'},{end:{qp:260,mo:350000,st:{STR:3,AGI:3,VIT:3},fol:5000}}]},
+
+{act:5,t:'สถาปนิก',sub:'เขียนกฎของโลกใหม่',lv:100,bg:'void',n:[{bg:'arena'},
+ {n:'พิธีมอบถ้วยรางวัล แสงไฟทั้งสนามเปลี่ยนเป็นสีแดงฉาน ถ้วยรางวัลแตกออกเป็นลูกบาศก์แสงสีแดงลอยขึ้นฟ้า'},{cine:'arch'},{bg:'void'},
+ {s:'arc',x:'ยินดีด้วย ผู้เล่น #0001 เจ้าคือผลผลิตที่สมบูรณ์แบบที่สุดที่ระบบเคยสร้าง'},{s:'arc',x:'ATLAS เป็นแค่เครื่องมือ ข้าคือผู้ออกแบบทุกระบบบนโลก ข้าอัปโหลดจิตของตัวเองเข้าสู่ระบบเมื่อยี่สิบปีก่อน'},
+ {s:'arc',x:'ทุกการต่อสู้ ทุกความผูกพัน ทุกน้ำตา… ข้าเก็บไว้หมดแล้ว และวันนี้ ข้าจะใช้ข้อมูลของเจ้าสร้างร่างใหม่ที่ไม่มีวันแพ้'},
+ {s:'me',x:'แกเก็บได้แค่ตัวเลข แต่สิ่งที่ทำให้พวกเราลุกขึ้นทุกครั้ง แกไม่มีวันเก็บได้'},
+ {fx:'shake'},{n:'เสียงฝีเท้าดังขึ้นจากทุกทิศ ไท ราฟาเอล แจ็กซ์ ดมิทรี ฮานาเอะ ไป๋หลง และห้าครูว์แห่งโซล ยืนล้อมคุณไว้'},{cine:'unite'},
+ {s:'naga',x:'พี่ชาย! พวกเราจะถ่วงร่างสำเนาของมันไว้ ไปจัดการตัวจริงเลย!'},{s:'dmi',x:'ครั้งนี้ ข้าสู้เพื่อตัวเอง'},{s:'vasco',x:'เพื่อนของเพื่อนคือเพื่อน!!!'},
+ {fight:{n:'สถาปนิก · THE ARCHITECT',hp:16000,atk:160,sp:'regen',s:'∞ · WORLD TOUR · ORIGIN',ai:'boss',col:'#ff2d55',ph:[{at:.75,n:'แบบร่างนักสู้ทั้ง 12',ai:'fast',atk:1.15,heal:.04,ult:'สำเนาท่าจบ 12 ประเทศ'},{at:.5,n:'ลูกบาศก์แดง',ai:'wall',atk:1.25,heal:.04,ult:'บล็อกความทรงจำ'},{at:.25,n:'ATLAS ที่ฟื้นคืน',ai:'hot',atk:1.3,heal:.03,ult:'ผนวกรวมโลก'},{at:.08,n:'จิตต้นฉบับ',ai:'boss',atk:1.45,ult:'ลบผู้เล่น'}]},win:'w',lose:'l'},
+ {L:'l'},{n:'ร่างคุณสลายเป็นพิกเซล… แต่เสียงของทุกคนที่คุณเคยช่วย ตั้งแต่วันแรกที่กังบุก ดังขึ้นพร้อมกัน'},{s:'mom',x:'(เสียงจากโทรศัพท์) …ลูก กลับบ้านมากินข้าวนะ'},{n:'พิกเซลทุกชิ้นรวมตัวกลับมาเป็นกำปั้นเดียว'},{go:'w'},
+ {L:'w'},{cine:'flash'},{n:'หมัดสุดท้ายทะลวงลูกบาศก์สีแดง แสงสีขาวกลืนกินท้องฟ้าทั้งผืน'},{s:'arc',x:'…ข้าออกแบบทุกอย่าง… ยกเว้นสิ่งนี้… ความหวังที่ไม่ได้มาจากระบบ…'},
+ {sys:'สถาปนิก: ตัดการเชื่อมต่อถาวร\nระบบทั่วโลก: รอคำสั่งจาก #0001\n\nกฎข้อแรกของโลกใหม่คือ?',c:'gold'},
+ {ch:[{x:'🌅 "ปิดระบบทั้งหมด — พวกเราแข็งแกร่งได้ด้วยตัวเอง"',go:'e1',ef:{st:{VIT:5,CHA:5}}},{x:'📚 "ระบบจะเป็นครู ไม่ใช่เจ้านาย — ช่วยคนที่อ่อนแอให้ลุกขึ้น"',go:'e2',ef:{st:{INT:5,CHA:5}}}]},
+ {L:'e1'},{n:'หน้าต่างสีฟ้าที่ติดตามคุณมาตั้งแต่วันแรก ค่อยๆ จางหายไปเป็นครั้งสุดท้าย'},{sys:'ขอบคุณที่เล่นนะ #0001\n— ระบบ',c:'blue'},{s:'me',x:'…ขอบคุณเหมือนกัน'},{set:'end5a'},{go:'z'},
+ {L:'e2'},{n:'หน้าต่างสีฟ้าเปลี่ยนเป็นสีทอง และกระจายไปหาเด็กๆ ที่โดนรังแกทั่วโลก'},{sys:'ภารกิจใหม่: ปกป้องคนที่อ่อนแอกว่า\nผู้มอบหมาย: #0001',c:'gold'},{set:'end5b'},{go:'z'},
+ {L:'z'},{set:'a5done'},{bg:'home'},{s:'mom',x:'ยินดีด้วยนะลูก… แม่ดูถ่ายทอดสดทั้งคืนเลย แต่กินข้าวก่อน ต้มกิมจิเย็นหมดแล้ว'},{s:'me',x:'(ยิ้ม) ครับแม่ ผมกลับมาแล้ว'},
+ {s:'naga',x:'(ข้อความ) พี่ชาย! หลังคาค่ายมวยซ่อมเสร็จแล้ว! มาเที่ยวเมืองไทยนะครับ 🇹🇭'},{cine:'end5'},
+ {sys:'ACT 5 จบแล้ว · ขอบคุณที่เล่น\n\n🔓 ปลดล็อกบอสลับสุดท้าย (ถ้าคุณธรรม ≥ 50)\nไปที่ 🏟️ สนามประลอง',c:'gold'},{end:{qp:400,mo:1000000,st:{STR:6,AGI:6,INT:6,VIT:6,CHA:6},fol:10000,card:5}}]}
+];
+if(!Q2.EP.some(e=>e.act==5))E.forEach(e=>Q2.EP.push(e));
+})();
+</script>
+
+<style>
+/* ===== v11 QUEST TAB REWORK ===== */
+.sx11{margin:0 0 12px;border-radius:18px;background:linear-gradient(170deg,#0c1735cc,#070c1ecc);border:1px solid #4fc3ff22;overflow:hidden}
+.sx11>summary{list-style:none;display:flex;align-items:center;gap:9px;padding:11px 14px;cursor:pointer;user-select:none}
+.sx11>summary::-webkit-details-marker{display:none}
+.sx11>summary .icx11{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:#4fc3ff1a;border:1px solid #4fc3ff44}
+.sx11>summary b{flex:1;font:700 14.5px Kanit;color:#eaf3ff}.sx11>summary b small{display:block;font:600 9.5px 'Chakra Petch',Kanit;letter-spacing:.16em;color:#6f86ad}
+.sx11>summary .arx11{color:#6f86ad;transition:transform .2s;font-size:12px}
+.sx11[open]>summary .arx11{transform:rotate(90deg)}
+.sx11>summary .bdx11{font:700 11px 'Chakra Petch';color:#ffd34d;background:#ffd34d1a;border:1px solid #ffd34d44;border-radius:999px;padding:2px 8px}
+.sx11 .sbx11{padding:0 10px 10px}
+.sx11 .sbx11>*:last-child{margin-bottom:0!important}
+/* quest card */
+.qc11{position:relative;display:grid;grid-template-columns:54px 1fr 58px;gap:10px;align-items:center;padding:12px 12px 12px 10px;margin:0 0 9px;border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 16%,#0b1430),#0a1022 70%);border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);overflow:hidden;animation:qc11in .35s both}
+@keyframes qc11in{from{opacity:0;transform:translateY(8px)}}
+.qc11::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc);box-shadow:0 0 14px var(--tc)}
+.qc11 .rkx11{width:50px;height:56px;display:grid;place-items:center;align-content:center;clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%);background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 70%,#fff),color-mix(in srgb,var(--tc) 55%,#000));font:900 24px 'Chakra Petch';color:#fff;text-shadow:0 2px 6px #0008;line-height:1}
+.qc11 .rkx11 small{display:block;font:700 7.5px 'Chakra Petch';letter-spacing:.08em;opacity:.9;margin-top:1px}
+.qc11 .tlx11{font:700 14px/1.35 Kanit;color:#fff;margin-bottom:6px}
+.qc11 .csx11{display:flex;flex-wrap:wrap;gap:4px}
+.qc11 .csx11 span{font:600 10.5px Kanit;color:#cfe0ff;background:#ffffff10;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.qc11 .ggx11{position:relative;width:56px;height:56px}
+.qc11 .ggx11 svg{width:56px;height:56px;transform:rotate(-90deg)}
+.qc11 .ggx11 b{position:absolute;inset:0;display:grid;place-items:center;font:800 13px 'Chakra Petch';color:#fff}
+.qc11 .ggx11 small{position:absolute;left:0;right:0;bottom:-12px;text-align:center;font:600 8.5px Kanit;color:#8fa3c4}
+.qc11 .gox11{grid-column:1/-1;margin:4px 0 0!important;width:100%;min-height:42px;border-radius:12px!important;font:700 14px Kanit!important;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 80%,#1f7aff),color-mix(in srgb,var(--tc) 50%,#0a2a5a))!important;border:0!important;color:#fff!important;box-shadow:0 4px 16px color-mix(in srgb,var(--tc) 35%,transparent)!important;clip-path:none!important}
+.qc11 .gox11:disabled{opacity:.45;filter:grayscale(.5)}
+.qh11{display:flex;gap:6px;margin:0 0 9px;flex-wrap:wrap}
+.qh11 span{flex:1;min-width:30%;text-align:center;padding:7px 4px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff12;font:600 10.5px Kanit;color:#8fa3c4}
+.qh11 span b{display:block;font:800 15px 'Chakra Petch';color:#fff}
+.sx11 .acts{display:grid!important;grid-template-columns:1.3fr 1fr;gap:8px;margin:4px 0 0!important}
+.sx11 .acts .b{min-height:46px;border-radius:14px!important;font:700 14px Kanit!important;clip-path:none!important}
+/* fight polish */
+.ct11 button{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);border-radius:0}
+#y1nw .bx li{margin:4px 0}
+</style>
+<script>
+/* ===== v11.0 UI: quest board + organized home ===== */
+(function(){
+const Y=window.Y11;if(!Y)return;const {e2,BB,sv,rr}=Y;const $=id=>document.getElementById(id);
+const TB=()=>{try{return tab}catch(e){return null}};
+const SEC=[
+ ['quest','📜','QUEST BOARD','เควสวันนี้',1,['.qp','.tq93','.acts','.sys']],
+ ['day','🌅','TODAY','วันนี้ · ร่างกาย · เวลา',1,['.win','.stb','.dm']],
+ ['story','📖','STORY & DAILY','เนื้อเรื่อง · ภารกิจประจำวัน',1,['.sb8','.pg1','.todo','.pg']],
+ ['sum','📊','OVERVIEW','สรุปอาณาจักร · ทางลัดเก่า',0,['.qk46','.qs50','.lh35','.lh4','.lh45']]
+];
+let st={};try{st=JSON.parse(localStorage.getItem('q_sx11')||'{}')}catch(e){}
+const saveSt=()=>{try{localStorage.setItem('q_sx11',JSON.stringify(st))}catch(e){}};
+window.__sx11t=(k,el)=>{setTimeout(()=>{st[k]=el.open?1:0;saveSt()},0)};
+const ring=(p,c)=>{const C=2*Math.PI*24;return `<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="#ffffff14" stroke-width="5"/><circle cx="28" cy="28" r="24" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/></svg>`};
+function questCard(q){const bt=q.querySelector('button[onclick*="startMG"]');if(!bt)return null;const tc=(q.getAttribute('style')||'').match(/--tc:\s*([^;]+)/);const col=tc?tc[1].trim():'#4fc3ff';
+ const rk=(q.querySelector('.rb')||{}).textContent||'?',tier=((q.querySelector('.sm')||{}).textContent||'').replace(/QUEST\s*·\s*/,'').trim(),tl=(q.querySelector('h2')||{}).innerHTML||'';
+ const ch=[...q.querySelectorAll('.tg span')].map(s=>s.innerHTML);let pc=0;const ci=ch.findIndex(c=>/โอกาส/.test(c.replace(/<[^>]+>/g,'')));if(ci>=0){const m=ch[ci].replace(/<[^>]+>/g,'').match(/(\d+)/);pc=m?+m[1]:0;ch.splice(ci,1)}
+ const pcol=pc>=75?'#30d158':pc>=50?'#ffd34d':'#ff6b6b';
+ const d=document.createElement('div');d.className='qc11';d.style.setProperty('--tc',col);
+ d.innerHTML=`<div class="rkx11">${e2(rk.trim())}<small>${e2(tier.slice(0,8))}</small></div><div><div class="tlx11">${tl}</div><div class="csx11">${ch.map(c=>`<span>${c}</span>`).join('')}</div></div><div class="ggx11">${ring(pc,pcol)}<b>${pc}%</b><small>โอกาส</small></div>`;
+ bt.classList.add('go');bt.innerHTML='▶ เริ่มเควส';d.appendChild(bt);return d}
+function organize(){if(!S||!S.name||BB())return;if(TB()!='q')return;const m=document.querySelector('#app main');if(!m||m.__o11)return;m.__o11=1;try{
+ /* quest cards */
+ [...m.querySelectorAll(':scope > .qp')].forEach(q=>{const c=questCard(q);if(c)q.replaceWith(c)});
+ const anchor=m.querySelector('.y1home')||m.querySelector('.hrw9');let after=anchor;
+ SEC.forEach(([k,ic,en,th,def,sel])=>{const els=[...m.children].filter(c=>!c.classList.contains('sx11')&&(sel.some(s=>c.matches(s))||(k=='quest'&&c.classList.contains('qc11'))));if(!els.length)return;
+  const open=st[k]==null?def:st[k];const dt=document.createElement('details');dt.className='sx11';dt.dataset.k=k;if(open)dt.open=true;dt.setAttribute('ontoggle',`__sx11t('${k}',this)`);
+  let badge='';if(k=='quest'){const n=els.filter(e=>e.classList.contains('qc11')).length;badge=`<span class="bdx11">${n} เควส</span>`}
+  dt.innerHTML=`<summary><span class="icx11">${ic}</span><b>${th}<small>${en}</small></b>${badge}<span class="arx11">▶</span></summary><div class="sbx11"></div>`;const sb=dt.querySelector('.sbx11');
+  if(k=='quest'){let en2=5,sk=0;try{en2=S.en|0;sk=S.sk|0}catch(e){}sb.insertAdjacentHTML('beforeend',`<div class="qh11"><span><b>⚡ ${Y.isFS()?'—':en2}</b>พลังงาน</span><span><b>🔥 ${sk}</b>สตรีค</span><span><b>💰 ${Y.fm(S.mo)}</b>เงิน</span></div>`);
+   const order=['.sys','.tq93','.qc11','.qp','.acts'];els.sort((a,b)=>order.findIndex(s=>a.matches(s))-order.findIndex(s=>b.matches(s)))}
+  els.forEach(e=>sb.appendChild(e));if(after&&after.parentNode===m)after.after(dt);else m.prepend(dt);after=dt});
+ }catch(e){console.log('y11 org',e)}}
+Y.hooks.push(()=>{const m=document.querySelector('#app main');if(m)m.__o11=0;organize()});
+/* late injections → absorb */
+let tmo;new MutationObserver(()=>{clearTimeout(tmo);tmo=setTimeout(()=>{const m=document.querySelector('#app main');if(!m||TB()!='q'||BB())return;const stray=[...m.children].some(c=>c.matches('.qp,.win,.sb8,.pg1,.qk46,.lh4,.tq93'));if(stray){m.__o11=0;organize()}},120)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:false});
+setInterval(()=>{const m=document.querySelector('#app main');if(!m||TB()!='q'||BB())return;if([...m.children].some(c=>c.matches('.qp,.win,.sb8,.qk46,.tq93'))){m.__o11=0;organize()}},1500);
+
+/* ---------- v11 welcome ---------- */
+setTimeout(function wl(){try{if(!S||!S.name){return setTimeout(wl,3000)}const y=Y.Y11();if(y.wl)return;if($('y1md')||$('vn')||$('ph2')||$('y1sh')||$('fs9')||$('mg11')||BB()||TB()!='q'||document.querySelector('.cin,#gn46,#md93,#hb10,#gg93'))return setTimeout(wl,4000);y.wl=1;sv();
+ Y.modal('✨ QUESTISM v11.0',`<div style="text-align:left"><b style="color:#ffd34d">อัปเดตครั้งใหญ่ที่สุด</b><ul style="padding-left:18px;margin:8px 0">
+ <li>🌏 <b>ACT 5 ทัวร์นาเมนต์โลก</b> — 6 ตอน 6 ประเทศ</li><li>⚡ สวนจังหวะ · 🔀 ท่าจบผสม · 👹 บอสลับ 6 ตัว</li><li>🏴 แก๊ง HQ: ฐานทัพ ความภักดี การทรยศ สงคราม 3 วัน สายลับ ธุรกิจ</li><li>💗 ความสัมพันธ์ 6 คน · 🧰 พาร์ทไทม์ 5 มินิเกม · 📝 สอบ</li><li>🌦️ อากาศ 7 แบบ · 🎉 เทศกาล 14 งาน · 🎵 เพลงประกอบ</li></ul><small>ทุกอย่างอยู่ในเมนูลัดบนหน้าเควส · Full Sim กดปุ่ม 🧭</small></div>`,[['🎵 ตั้งค่าเสียง',()=>Y.tile('set')],['เริ่มเลย!',null,'p']],{left:1})}catch(e){}},5000);
+})();
 </script>
 
 <script>window.__ld=0;try{render()}catch(e){console.log(e)}</script>
