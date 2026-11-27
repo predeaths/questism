@@ -10944,8 +10944,13 @@ if(!Q2.EP.some(e=>e.act==5))E.forEach(e=>Q2.EP.push(e));
 .qc11 .ggx11 svg{width:56px;height:56px;transform:rotate(-90deg)}
 .qc11 .ggx11 b{position:absolute;inset:0;display:grid;place-items:center;font:800 13px 'Chakra Petch';color:#fff}
 .qc11 .ggx11 small{position:absolute;left:0;right:0;bottom:-12px;text-align:center;font:600 8.5px Kanit;color:#8fa3c4}
-.qc11 .gox11{grid-column:1/-1;margin:4px 0 0!important;width:100%;min-height:42px;border-radius:12px!important;font:700 14px Kanit!important;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 80%,#1f7aff),color-mix(in srgb,var(--tc) 50%,#0a2a5a))!important;border:0!important;color:#fff!important;box-shadow:0 4px 16px color-mix(in srgb,var(--tc) 35%,transparent)!important;clip-path:none!important}
-.qc11 .gox11:disabled{opacity:.45;filter:grayscale(.5)}
+.qc11 button.gox11{grid-column:1/-1;position:relative;display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%!important;height:46px!important;min-height:46px;margin:6px 0 0!important;padding:0 16px!important;border-radius:14px!important;border:1px solid color-mix(in srgb,var(--tc) 55%,#fff 25%)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 28%,#3a8dff),color-mix(in srgb,var(--tc) 12%,#0f3f9a))!important;color:#fff!important;font:700 15px Kanit!important;letter-spacing:.04em;text-shadow:none!important;box-shadow:inset 0 1px 0 #ffffff30,0 4px 14px color-mix(in srgb,var(--tc) 28%,transparent)!important;clip-path:none!important;overflow:hidden;writing-mode:horizontal-tb!important;white-space:nowrap;filter:none!important;transition:transform .12s,box-shadow .12s}
+.qc11 button.gox11::before,.qc11 button.gox11::after{display:none!important}
+.qc11 button.gox11 .pl11{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tc);box-shadow:0 0 12px color-mix(in srgb,var(--tc) 70%,transparent)}
+.qc11 button.gox11 .pl11 svg{width:12px;height:12px;margin-left:2px;fill:#06142e}
+.qc11 button.gox11 .ar11{margin-left:auto;opacity:.7;font-size:18px}
+.qc11 button.gox11:active{transform:scale(.97)}
+.qc11 button.gox11:disabled{opacity:.45;filter:grayscale(.5)!important}
 .qh11{display:flex;gap:6px;margin:0 0 9px;flex-wrap:wrap}
 .qh11 span{flex:1;min-width:30%;text-align:center;padding:7px 4px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff12;font:600 10.5px Kanit;color:#8fa3c4}
 .qh11 span b{display:block;font:800 15px 'Chakra Petch';color:#fff}
@@ -10976,7 +10981,7 @@ function questCard(q){const bt=q.querySelector('button[onclick*="startMG"]');if(
  const pcol=pc>=75?'#30d158':pc>=50?'#ffd34d':'#ff6b6b';
  const d=document.createElement('div');d.className='qc11';d.style.setProperty('--tc',col);
  d.innerHTML=`<div class="rkx11">${e2(rk.trim())}<small>${e2(tier.slice(0,8))}</small></div><div><div class="tlx11">${tl}</div><div class="csx11">${ch.map(c=>`<span>${c}</span>`).join('')}</div></div><div class="ggx11">${ring(pc,pcol)}<b>${pc}%</b><small>โอกาส</small></div>`;
- bt.classList.add('go');bt.innerHTML='▶ เริ่มเควส';d.appendChild(bt);return d}
+ bt.classList.add('gox11');bt.innerHTML='<span class="pl11"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z"/></svg></span><span>เริ่มเควส</span><span class="ar11">›</span>';d.appendChild(bt);return d}
 function organize(){if(!S||!S.name||BB())return;if(TB()!='q')return;const m=document.querySelector('#app main');if(!m||m.__o11)return;m.__o11=1;try{
  /* quest cards */
  [...m.querySelectorAll(':scope > .qp')].forEach(q=>{const c=questCard(q);if(c)q.replaceWith(c)});
